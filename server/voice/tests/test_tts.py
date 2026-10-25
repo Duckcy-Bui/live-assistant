@@ -6,6 +6,7 @@ import numpy as np
 
 import httpx
 import pytest
+from wait_helpers import completed
 
 from server.voice.config import TtsConfig, VoiceConfig
 from server.voice.tts import FakeTts, FallbackTts, TtsError, make_engine
@@ -95,13 +96,15 @@ def test_cancel_stops_engine():
     async def go():
         e = FakeTts(ms_per_char=1000, chunk_ms=20)
         got = []
+        received, release = asyncio.Event(), asyncio.Event()
 
         async def consume():
             async for c in e.synth('abcdefghij'):
                 got.append(c)
-                await asyncio.sleep(0.01)
+                received.set()
+                await release.wait()
         t = asyncio.create_task(consume())
-        await asyncio.sleep(0.05)
+        await completed(received.wait())
         t.cancel()
         with pytest.raises(asyncio.CancelledError):
             await t
@@ -393,7 +396,7 @@ def test_run_with_project_config_never_calls_gemini():
         st = SpeechStream(1, eng, cfg, send_audio=aud, send_control=ctl, emit=emit)
         st.feed('Câu một. Câu hai.')
         st.end()
-        await asyncio.sleep(0.5)
+        await completed(st.done())  # chờ đường fallback hoàn tất, không đoán 0,5s
         await st.cancel('test_cleanup')
         return events, st
     events, st = asyncio.run(go())

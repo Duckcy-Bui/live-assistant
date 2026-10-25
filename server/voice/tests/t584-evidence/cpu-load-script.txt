@@ -1,0 +1,34 @@
+import os, sys, time, subprocess, json, datetime, signal
+from pathlib import Path
+root=Path('/home/duckcy/work/live-assistant/.worktrees/la-voice-t584-test-waits')
+cpus=sorted(os.sched_getaffinity(0))[:4]
+mask=','.join(map(str,cpus))
+code="print('READY',flush=True)\nx=1\nwhile True:\n for i in range(10000): x=(x*1664525+1013904223)&0xffffffff"
+workers=[]
+meta={'cpus':cpus,'load_workers':2,'start':datetime.datetime.now().astimezone().isoformat(),'source':'two independent Python arithmetic loops; pytest and load share same four CPUs'}
+started=time.monotonic()
+try:
+ for _ in range(2):
+  p=subprocess.Popen(['taskset','-c',mask,sys.executable,'-c',code],stdout=subprocess.PIPE,text=True)
+  workers.append(p)
+  from select import select
+  assert select([p.stdout],[],[],30)[0] and p.stdout.readline().strip()=='READY'
+ cmd=['taskset','-c',mask,sys.executable,'-m','pytest','-q','-p','no:cacheprovider','-m','not gpu','server/voice/tests','--junitxml=/tmp/la-t584-load.xml']
+ meta['argv']=cmd;meta['load_pids']=[p.pid for p in workers]
+ with open('/tmp/la-t584-load.log','w') as f:
+  result=subprocess.run(cmd,cwd=root,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1'},stdout=f,stderr=subprocess.STDOUT,timeout=600)
+ meta['exit_code']=result.returncode
+ meta['load_cpu_s']={str(p.pid):sum(map(int,Path('/proc/'+str(p.pid)+'/stat').read_text().split()[13:15]))/os.sysconf('SC_CLK_TCK') for p in workers}
+ meta['loads_running_until_suite_exit']=all(p.poll() is None for p in workers)
+finally:
+ for p in workers:
+  if p.poll() is None:p.terminate()
+ for p in workers:
+  try:p.wait(timeout=15)
+  except subprocess.TimeoutExpired:p.kill();p.wait()
+  p.stdout.close()
+ meta['load_cleanup']={str(p.pid):{'exit_code':p.returncode,'reaped':p.poll() is not None} for p in workers}
+ meta['duration_s']=time.monotonic()-started;meta['end']=datetime.datetime.now().astimezone().isoformat()
+ Path('/tmp/la-t584-load-meta.json').write_text(json.dumps(meta,indent=2)+'\n')
+print(json.dumps(meta))
+sys.exit(meta.get('exit_code',1))

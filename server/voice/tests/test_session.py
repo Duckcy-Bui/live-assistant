@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
+from wait_helpers import Signals, completed
 
 from server.voice.config import SttConfig, TtsConfig, VadConfig, VoiceConfig
 from server.voice.session import VoiceSession
@@ -38,15 +39,19 @@ class Rig:
         self.model = ScriptedModel(texts)
         self.events, self.controls, self.audio = [], [], []
         self.pos_ms = 0.0
+        self.signals = Signals()
 
     async def emit(self, e):
         self.events.append(e)
+        self.signals.changed.set()
 
     async def send_control(self, m):
         self.controls.append(m)
+        self.signals.changed.set()
 
     async def send_audio(self, a):
         self.audio.append(a)
+        self.signals.changed.set()
 
     def make(self, engine=None):
         self.s = VoiceSession(self.cfg, self.emit, self.send_audio, self.send_control,
@@ -63,6 +68,26 @@ class Rig:
 
     async def silence(self, sec, realtime=False):
         await self.feed(np.zeros(int(sec * 16000), np.float32), realtime)
+
+    async def wait_event(self, kind, count=1):
+        await self.signals.until(lambda: len(self.ev(kind)) >= count)
+
+    async def wait_state(self, state):
+        await self.signals.until(lambda: self.s.state == state and
+                                 any(c.get('state') == state for c in self.controls))
+
+    async def drain(self):
+        # Chỉ dùng khi không có stream đang phát/reload vô hạn: chờ các task phiên
+        # đã spawn (STT/partial/state), không đoán thời gian thread hoàn tất.
+        async def done():
+            seen = set()
+            while pending := [t for t in self.s._tasks if t not in seen]:
+                seen.update(pending)
+                results = await asyncio.gather(*pending, return_exceptions=True)
+                for result in results:
+                    if isinstance(result, BaseException) and not isinstance(result, asyncio.CancelledError):
+                        raise result
+        await completed(done())
 
     def ev(self, t):
         return [e for e in self.events if e['type'] == t]
@@ -86,7 +111,7 @@ def test_utterance_with_l01_timing_and_early_stt_reused():
         x = load16k(SENT)
         await r.feed(x)
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r, x
     r, x = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -112,7 +137,7 @@ def test_resume_after_pause_reruns_stt_and_emits_resume():
         await r.silence(0.5)
         await r.feed(load16k(COMMA))
         await r.silence(5.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     res = r.ev('user.speech_resume')
@@ -138,7 +163,7 @@ def test_prompt_change_applies_at_next_utterance():
         await r.silence(1.2)
         await r.feed(x)
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r, e1, e2
     r, e1, e2 = asyncio.run(go())
     assert r.model.prompts == ['NestWidget, Brief', 'pytest, Git']
@@ -153,7 +178,7 @@ def test_rejected_goes_to_idle_not_brain():
         await r.silence(0.3)
         await r.feed(load16k(SENT))
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     assert r.ev('user.utterance') == []
@@ -168,10 +193,10 @@ def test_barge_in_cancels_speech_when_full_duplex():
         st = s.speak(1)
         st.feed('Đây là một câu trả lời dài để còn đang phát khi người dùng nói chen vào.')
         st.end()
-        await asyncio.sleep(0.05)
+        await r.wait_state('speaking')
         assert s.state == 'speaking'
         await r.feed(load16k(SENT))
-        await asyncio.sleep(0.1)
+        await completed(st.done())
         return r, await st.done()
     r, res = asyncio.run(go())
     assert res.reason == 'barge_in' and not res.completed
@@ -186,16 +211,17 @@ def test_half_duplex_ignores_speech_while_speaking():
         st = s.speak(1)
         st.feed('Đây là một câu trả lời dài để còn đang phát khi người dùng nói chen vào.')
         st.end()
-        await asyncio.sleep(0.05)
+        await r.wait_state('speaking')
         await r.feed(load16k(SENT))
-        await asyncio.sleep(0.05)
+        await asyncio.sleep(0)
         events_while = list(r.events)
         await st.cancel('user_stop')
-        await asyncio.sleep(0.35)       # hết echo_tail_ms (300 ms, tính theo đồng hồ thật)
+        await r.wait_state('idle')  # _after_speech đặt echo_until trước tín hiệu idle
+        await asyncio.sleep(max(0, s.echo_until - asyncio.get_running_loop().time()))  # đúng hạn echo, không đợi task
         await r.silence(0.3)
         await r.feed(load16k(SENT))   # nói sau khi trợ lý im: nghe bình thường
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r, events_while
     r, events_while = asyncio.run(go())
     assert not any(e['type'] == 'user.speech_start' for e in events_while)
@@ -214,7 +240,7 @@ def test_pause_listening_drops_audio_and_partial_utterance():
         await r.silence(1.2)
         s.set_listening(True)
         await r.silence(1.0)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r, s
     r, s = asyncio.run(go())
     assert r.ev('user.utterance') == [] and r.model.prompts == []
@@ -228,10 +254,10 @@ def test_interrupt_from_page_and_speech_done_goes_idle():
         st = s.speak(5)
         st.feed('Một câu khá dài để kịp bấm dừng.')
         st.end()
-        await asyncio.sleep(0.05)
+        await r.wait_state('speaking')
         await s.on_client({'type': 'interrupt', 'reason': 'button'})
         res = await st.done()
-        await asyncio.sleep(0.02)
+        await r.wait_state('idle')
         return r, s, res
     r, s, res = asyncio.run(go())
     assert res.reason == 'user_stop' and s.state == 'idle'
@@ -250,7 +276,7 @@ def test_l17_five_second_window_pending_and_same_turn():
         await r.silence(2.0)           # ngừng 2 s < 5 s: vẫn cùng lượt
         await r.feed(x)
         await r.silence(5.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     starts, u = r.ev('user.speech_start'), r.ev('user.utterance')
@@ -273,7 +299,7 @@ def test_l17_commit_by_key():
         await r.feed(x)
         await r.silence(1.0)
         await s.on_client({'type': 'turn_commit', 'by': 'key'})
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r, x
     r, x = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -296,7 +322,7 @@ def test_l17_commit_word(heard, want_text, commit):
         await r.silence(0.3)
         await r.feed(load16k(SENT))
         await r.silence(1.0)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -316,7 +342,7 @@ def test_l22_partial_only_when_text_changes_and_capped():
         for _ in range(7):
             await r.feed(x)
             await r.silence(1.0)       # mỗi lần ngừng 1 s: có STT tạm và speech_settle
-            await asyncio.sleep(0.02)
+            await r.drain()
         return r
     r = asyncio.run(go())
     assert len(r.ev('user.transcript_preview')) == 7
@@ -334,10 +360,10 @@ def test_prefetch_buffers_until_promote_and_resume_drops_it():
         st = s.speak(s.utt_turn, prefetch=True)
         st.feed('Câu đầu soạn sẵn. Câu hai.')
         st.end()
-        await asyncio.sleep(0.05)
+        await completed(st.segs[0].task)
         before = (list(r.audio), [c for c in r.controls if c['type'] != 'state'])
         await r.feed(load16k(SENT))     # nói tiếp -> bỏ bản soạn
-        await asyncio.sleep(0.05)
+        await completed(st.done())
         res = await st.done()
         return r, before, res, st
     r, (audio, controls), res, st = asyncio.run(go())
@@ -353,7 +379,7 @@ def test_prefetch_promote_plays_in_order():
         st = s.speak(9, prefetch=True)
         st.feed('Câu một. Câu hai. Câu ba.')
         st.end()
-        await asyncio.sleep(0.05)
+        await completed(st.segs[0].task)
         n_before = len(r.audio)
         synth_before = len(s.engine.calls)
         await st.promote()
@@ -372,12 +398,12 @@ def test_finish_control_returns_to_idle_without_speech():
         await r.silence(0.3)
         await r.feed(load16k(SENT))
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         u = r.ev('user.utterance')[0]
         assert s.state == 'thinking'
         assert s.finish_control(u['turn'] + 1) is False      # lượt khác: không đổi
         ok = s.finish_control(u['turn'])
-        await asyncio.sleep(0.02)
+        await r.drain()
         return r, s, ok
     r, s, ok = asyncio.run(go())
     assert ok and s.state == 'idle' and r.audio == [] and s.stream is None
@@ -393,9 +419,9 @@ def test_speech_start_reports_prev_state_and_was_speaking():
         st = s.speak(1)
         st.feed('Một câu trả lời dài để còn đang phát khi người dùng nói chen.')
         st.end()
-        await asyncio.sleep(0.05)
+        await r.wait_state('speaking')
         await r.feed(load16k(SENT))
-        await asyncio.sleep(0.05)
+        await completed(st.done())
         await st.done()
         return r
     r = asyncio.run(go())

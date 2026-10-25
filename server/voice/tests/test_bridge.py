@@ -3,7 +3,6 @@ audio fixture, STT giả và TTS giả. Không gọi API thật, không cần GP
 import asyncio
 import contextlib
 import threading
-import time
 
 import pytest
 
@@ -23,6 +22,7 @@ from server.voice.config import SttConfig, TtsConfig, VoiceConfig  # noqa: E402
 from server.voice.stt import Stt  # noqa: E402
 from server.voice.tts import FakeTts  # noqa: E402
 from test_session import ScriptedModel  # noqa: E402
+from wait_helpers import TEST_WAIT_S  # noqa: E402
 
 SENT = 'gemini-2.5-flash-preview-tts__Kore__s0.mp3'
 
@@ -44,21 +44,25 @@ def run_app(half_duplex=False, texts=('Bạn mở file README nhé.',), ms_per_c
         return v
 
     port = _free_port()
-    app = create_app(AppConfig(port=port, hello_timeout_s=1.0, idle_timeout_s=5.0), vf,
+    app = create_app(AppConfig(port=port, hello_timeout_s=TEST_WAIT_S, idle_timeout_s=2 * TEST_WAIT_S), vf,
                      lambda ctx, voice: FakeBrain(ctx, voice, think_s=0.05, speed=20))
-    server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=port, log_level='warning',
+    ready = threading.Event()
+    class ReadyServer(uvicorn.Server):
+        async def startup(self, sockets=None):
+            await super().startup(sockets=sockets)
+            if self.started:
+                ready.set()
+    server = ReadyServer(uvicorn.Config(app, host='127.0.0.1', port=port, log_level='warning',
                                            ws_max_size=P.MAX_FRAME_BYTES + 1024, ws_ping_interval=None))
     th = threading.Thread(target=server.run, daemon=True)
     th.start()
-    deadline = time.monotonic() + 5
-    while not server.started:
-        assert time.monotonic() < deadline
-        time.sleep(0.02)
     try:
+        assert ready.wait(TEST_WAIT_S), 'fixture /ws chưa startup xong'
         yield port, made
     finally:
         server.should_exit = True
-        th.join(5)
+        th.join(TEST_WAIT_S)
+        assert not th.is_alive(), 'fixture /ws chưa dừng'
 
 
 async def send_pcm(p, pcm: bytes, realtime=False):
@@ -78,7 +82,7 @@ async def speak_utterance(p, realtime=False):
 async def ack_until_done(p, turn):
     """Đóng vai trang: báo tts_state start/end cho từng câu, tới khi nhận assistant_done."""
     while True:
-        m = await p.recv(5)
+        m = await p.recv(TEST_WAIT_S)
         if isinstance(m, dict) and m.get('type') == 'tts_end' and m['turn'] == turn:
             await p.send({'type': 'tts_state', 'turn': turn, 'seg': m['seg'], 'state': 'start', 't_ms': P.now_ms()})
             await p.send({'type': 'tts_state', 'turn': turn, 'seg': m['seg'], 'state': 'end',

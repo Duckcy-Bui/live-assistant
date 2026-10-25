@@ -240,11 +240,18 @@ def test_mic_close_kills_when_terminate_ignored(monkeypatch):
     import time
     import server.voice.wer_session as W
     src = W.MicSource.__new__(W.MicSource)
-    src.proc = subprocess.Popen(['bash', '-c', 'trap "" TERM; sleep 30'])
-    time.sleep(0.2)
-    t = time.monotonic()
-    src.close()                                     # trước đây: TimeoutExpired và mất 'ended'
-    assert src.proc.poll() is not None and time.monotonic() - t < 5
+    src.proc = subprocess.Popen(['bash', '-c', 'trap "" TERM; echo READY; exec sleep 30'], stdout=subprocess.PIPE)
+    from select import select
+    from wait_helpers import TEST_WAIT_S
+    try:
+        assert select([src.proc.stdout], [], [], TEST_WAIT_S)[0], 'shell fixture chưa cài trap'
+        assert src.proc.stdout.readline() == b'READY\n'  # exec giữ PID/trạng thái bỏ TERM.
+        t = time.monotonic()
+        src.close()                                 # trước đây: TimeoutExpired và mất 'ended'
+        assert src.proc.poll() is not None and time.monotonic() - t < 5
+    finally:
+        src.close()
+        src.proc.stdout.close()
 
 
 def test_wer_saves_ended_even_if_source_close_fails(tmp_path, monkeypatch):

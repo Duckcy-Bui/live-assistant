@@ -42,7 +42,7 @@ def test_session_trace_has_numbers_only(tmp_path):
         await r.feed(load16k(SENT))
         await r.silence(1.0)
         await s.on_client({'type': 'tts_state', 'turn': 1, 'seg': 0, 'state': 'start'})
-        await asyncio.sleep(0.05)
+        await r.drain()
         await s.close()
     asyncio.run(go())
     text = path.read_text(encoding='utf-8')
@@ -115,13 +115,13 @@ def test_echo_tail_after_playback_half_and_full_duplex():
         st = s.speak(1)
         st.feed('Xong.')
         st.end()
-        await asyncio.sleep(0.02)
+        await r.wait_state('speaking')
         await s.on_client({'type': 'tts_state', 'turn': 1, 'seg': 0, 'state': 'end', 'played_ms': 10})
         await st.done()
-        await asyncio.sleep(0.01)
+        await r.wait_state('idle')
         await r.silence(0.1)
         in_tail = (s.vad_stale, s.vad.speaking)
-        await asyncio.sleep(0.45)
+        await asyncio.sleep(max(0, s.echo_until - asyncio.get_running_loop().time()))
         await r.silence(0.1)
         after = (s.vad_stale, s.vad.speaking)
         return in_tail, after
@@ -149,7 +149,7 @@ def test_trace_utterance_text_only_with_log_text(tmp_path):
         await r.silence(0.3)
         await r.feed(load16k(SENT))
         await r.silence(1.0)
-        await asyncio.sleep(0.1)
+        await r.drain()
         await s.close()
         return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if '"mark"' in l]
     off, on = asyncio.run(go(False)), asyncio.run(go(True))
@@ -246,7 +246,7 @@ def test_tts_stop_timing_recorded_on_stream_and_trace(tmp_path):
         st = s.speak(7)
         st.feed('Một câu dài để còn đang phát.')
         st.end()
-        await asyncio.sleep(0.05)
+        await r.wait_state('speaking')
         msg = {'type': 'tts_stop_timing', 'turn': 7, 'seg': 0, 'reason': 'barge_in', 'rx_ms': T0 + 10.0,
                'stopped_sent_ms': T0 + 11.0, 'silent_ms': T0 + 25.5, 'audible_silent_ms': T0 + 60.0,
                'silent_method': 'onended', 'output_latency_ms': 34.5}

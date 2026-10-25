@@ -11,6 +11,7 @@ import threading
 import time
 
 import pytest
+from wait_helpers import Signals, TEST_WAIT_S
 
 from server.voice.config import TtsConfig
 from server.voice.tests.test_speaker import Delayed, run_hedge
@@ -369,15 +370,18 @@ def test_bridge_forwards_local_tts_notices():
     class Hooks:
         def __init__(self):
             self.controls, self.events = [], []
+            self.signals = Signals()
 
         async def send_audio(self, a):
             pass
 
         async def send_control(self, m):
             self.controls.append(m)
+            self.signals.changed.set()
 
         async def emit(self, e):
             self.events.append(e)
+            self.signals.changed.set()
 
     async def go():
         hk = Hooks()
@@ -385,12 +389,12 @@ def test_bridge_forwards_local_tts_notices():
         th = threading.Thread(target=vl._notify, args=('tts_local_recovering', {'restarts': 1, 'exit_code': -9}))
         th.start()
         th.join()
-        await asyncio.sleep(0.05)
+        await hk.signals.until(lambda: len(hk.events) == 1 and len(hk.controls) == 1)
         vl._notify('tts_local_ready', {'restarts': 1, 'ready_ms': 6000})
-        await asyncio.sleep(0.05)
+        await hk.signals.until(lambda: len(hk.events) == 2 and len(hk.controls) == 2)
         await b.close()
         vl._notify('tts_local_ready', {'restarts': 2, 'ready_ms': 1})   # đã đóng: không nhận nữa
-        await asyncio.sleep(0.05)
+        assert vl._LISTENERS == []
         return hk
     hk = asyncio.run(go())
     notes = [(m['code'], m['level']) for m in hk.controls if m['type'] == 'notice']
@@ -667,7 +671,7 @@ def test_start_cleans_stale_worker_same_socket(worker):
     try:
         sup.start()
         assert sup.wait_ready(20)
-        assert old.wait(5) is not None                          # worker cũ đã bị giết trước khi mở cái mới
+        assert old.wait(TEST_WAIT_S) is not None                          # worker cũ đã bị giết trước khi mở cái mới
         assert _workers_for(cfg.worker_socket) == [sup.health()['pid']] != [old.pid]
         assert 'đã dọn worker cũ' in sup.health()['last_error']
         assert json.load(open(vl.pidfile_for(cfg.worker_socket)))['pid'] == sup.health()['pid']
@@ -685,7 +689,7 @@ def test_cleanup_orphans_in_default_dir_only_when_parent_dead(sockdir, monkeypat
         json.dump({'pid': alive.pid, 'parent': os.getppid(), 'socket': alive_sock}, f)
     try:
         killed = vl.cleanup_stale(os.path.join(sockdir, 'moi.sock'))
-        assert killed == [orphan.pid] and orphan.wait(5) is not None
+        assert killed == [orphan.pid] and orphan.wait(TEST_WAIT_S) is not None
         assert alive.poll() is None and os.path.exists(alive_sock)   # của máy chủ khác còn sống: không đụng
         assert not os.path.exists(os.path.join(sockdir, f'{vl.SOCKET_PREFIX}111.sock'))
     finally:

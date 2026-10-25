@@ -2,6 +2,7 @@
 import asyncio
 
 import pytest
+from wait_helpers import Signals, TEST_WAIT_S, completed
 
 from server.voice import speaker as speaker_mod
 from server.voice.config import TtsConfig
@@ -56,12 +57,15 @@ class Harness:
         self.auto_ack = auto_ack
         self.controls, self.audio, self.events, self.first = [], [], [], 0
         self.stream = None
+        self.signals = Signals()
 
     async def send_audio(self, a):
         self.audio.append(a)
+        self.signals.changed.set()
 
     async def send_control(self, m):
         self.controls.append(m)
+        self.signals.changed.set()
         if self.auto_ack and m['type'] == 'tts_end':
             self.stream.on_client({'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'start'})
             self.stream.on_client({'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'end',
@@ -69,6 +73,7 @@ class Harness:
 
     async def emit(self, e):
         self.events.append(e)
+        self.signals.changed.set()
 
     def start(self, turn=7):
         self.stream = SpeechStream(turn, self.engine, self.cfg, send_audio=self.send_audio,
@@ -134,15 +139,14 @@ def test_cancel_midway_reports_only_heard_text():
         s = h.start()
         s.feed(TEXT)
         s.end()
-        while not any(m['type'] == 'tts_end' for m in h.controls):
-            await asyncio.sleep(0.01)
+        await h.signals.until(lambda: any(m['type'] == 'tts_end' for m in h.controls))
         seg0 = h.controls[1]
         s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 0, 'state': 'start'})
         s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 0, 'state': 'stopped',
                      'played_ms': seg0['samples'] * 1000 // 24000 // 2})   # nghe được nửa câu
         n_audio = len(h.audio)
         await s.cancel('barge_in')
-        await asyncio.sleep(0.05)
+        await h.signals.until(lambda: any(e.get('cost_status') == 'unknown' for e in h.ev('voice.cost')))
         return h, await s.done(), n_audio
     h, r, n_audio = run(go())
     assert not r.completed and r.reason == 'barge_in'
@@ -216,7 +220,7 @@ def test_no_client_ack_finishes_after_grace(monkeypatch):
         s = h.start()
         s.feed('Ngắn.')
         s.end()
-        return await asyncio.wait_for(s.done(), 2)
+        return await asyncio.wait_for(s.done(), TEST_WAIT_S)
     r = run(go())
     assert r.sentences_played == 0 and r.spoken_text == ''
 
@@ -242,11 +246,13 @@ class TurnGate:
 
     def __init__(self, cap, used=0.0):
         self.cap, self.used, self.day_mode = cap, used, False
+        self.signals = Signals()
         self.log = []
 
     async def reserve(self, rid, upper):
         ok = self.day_mode or self.used + upper <= self.cap
         self.log.append(('reserve', rid, round(upper, 2), ok, self.day_mode))
+        self.signals.changed.set()
         if ok and not self.day_mode:
             self.used += upper
         return ok
@@ -271,7 +277,7 @@ def test_l27_prefetch_refused_is_deferred_not_dropped():
                                     emit=h.emit, budget=gate, prefetch=True)
         s.feed('Câu đầu soạn sẵn. Câu hai.')
         s.end()
-        await asyncio.sleep(0.05)
+        await gate.signals.until(lambda: bool(gate.log))
         assert eng.calls == [] and h.audio == [], 'bị từ chối lúc soạn sẵn: chưa gọi TTS'
         gate.promote()                         # brain đổi gate sang ngân sách ngày rồi promote stream
         await s.promote()
@@ -289,14 +295,16 @@ def test_l27_promote_before_gate_switch_still_retries():
     async def go():
         gate = TurnGate(cap=0)
         eng = SlowFake()
+        eng.cost_vnd = lambda *_a, **_kw: 1.0  # Giá giả dương: FakeTts 0đ không thể bị quỹ0 từ chối.
         h = Harness(eng, budget=gate)
         s = h.stream = SpeechStream(3, eng, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
                                     emit=h.emit, budget=gate, prefetch=True)
         s.feed('Một câu.')
         s.end()
-        await asyncio.sleep(0.02)
+        await gate.signals.until(lambda: len(gate.log) >= 1)
+        assert s.deferred == 1
         await s.promote()                      # promote stream TRƯỚC khi gate đổi chế độ
-        await asyncio.sleep(0.02)
+        await gate.signals.until(lambda: len(gate.log) >= 2)
         gate.promote()
         return await s.done()
     r = run(go())
@@ -341,9 +349,11 @@ class Delayed(SlowFake):
     def __init__(self, name, first_s, **kw):
         super().__init__(**kw)
         self.name, self.first_s = name, first_s
+        self.started = asyncio.Event()
 
     async def synth(self, text, meta=None):
         self.calls.append(text)
+        self.started.set()
         if meta is not None:
             meta.update(engine=self.name, model=self.name)
         await asyncio.sleep(self.first_s if self.first_s is not None else 3600)
@@ -448,7 +458,7 @@ def test_cancel_before_any_audio_marks_segments_cancelled():
         s = h.start()
         s.feed('Câu một. Câu hai. Câu ba.')
         s.end()
-        await asyncio.sleep(0.05)
+        await completed(h.engine.started.wait())
         await s.cancel('timeout')          # brain huỷ ở chốt chặn 12 s
         return await s.done()
     r = run(go())
@@ -462,8 +472,7 @@ def test_seg_status_mixed():
         s = h.start()
         s.feed('Câu một. Câu hai. Câu ba.')
         s.end()
-        while sum(m['type'] == 'tts_end' for m in h.controls) < 3:
-            await asyncio.sleep(0.01)
+        await h.signals.until(lambda: sum(m['type'] == 'tts_end' for m in h.controls) == 3)
         s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 0, 'state': 'end', 'played_ms': 100})
         s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 1, 'state': 'start'})
         await s.cancel('barge_in')
@@ -500,7 +509,7 @@ def test_feed_sentence_keeps_prefetch_budget_and_race():
                                     emit=h.emit, budget=gate, prefetch=True)
         s.feed_sentence('Câu quan sát; có dấu chấm phẩy nhưng vẫn là một đoạn.')
         s.end()
-        await asyncio.sleep(0.05)
+        await gate.signals.until(lambda: bool(gate.log))
         assert a.calls == [] and h.audio == []            # đang soạn sẵn và bị trần từ chối: hoãn (L-27)
         gate.promote()
         await s.promote()

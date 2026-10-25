@@ -1,6 +1,8 @@
 """T5.18 (L-34): voice không bao giờ tự dừng nghe; lỗi STT/VAD/stream thì tự hồi phục. Offline, không GPU."""
 import asyncio
 import time
+import threading
+from wait_helpers import TEST_WAIT_S
 from types import SimpleNamespace
 
 import numpy as np
@@ -20,14 +22,18 @@ class FlakyModel(ScriptedModel):
     def __init__(self, texts, fail_on=(1,), mode='oom'):
         super().__init__(texts)
         self.n, self.fail_on, self.mode = 0, set(fail_on), mode
+        self.release, self.finished = threading.Event(), threading.Event()
 
     def transcribe(self, audio, **kw):
         self.n += 1
         if self.n in self.fail_on:
             if self.mode == 'oom':
                 raise RuntimeError('CUDA failed with error out of memory')
-            time.sleep(1.0)              # treo; thread cũ chạy xong sau này không được lấy câu của lượt khác
-            return iter([]), None
+            try:
+                assert self.release.wait(TEST_WAIT_S), 'test chưa thả thread STT giả'
+                return iter([]), None
+            finally:
+                self.finished.set()
         return super().transcribe(audio, **kw)
 
 
@@ -46,10 +52,13 @@ def make(r, model, reload_ok=True, timeout=10.0):
 
 
 async def utter(r, silence=1.2):
+    def finals():
+        return len(r.ev('user.utterance')) + len(r.ev('user.utterance_rejected'))
+    before = finals()
     await r.silence(0.3)
     await r.feed(load16k(SENT))
     await r.silence(silence)
-    await asyncio.sleep(0.05)
+    await r.signals.until(lambda: finals() > before)
 
 
 @pytest.fixture(autouse=True)
@@ -62,7 +71,7 @@ def test_stt_oom_drops_turn_reloads_and_keeps_listening():
         r = Rig()
         s, calls = make(r, FlakyModel(['câu hai'], fail_on=(1,)))
         await utter(r)
-        await asyncio.sleep(0.05)
+        await r.signals.until(lambda: any(e.get('code') == 'stt_recovered' for e in r.events))
         first = (list(r.ev('user.utterance_rejected')), s.state)
         await utter(r)
         return r, calls, first
@@ -77,11 +86,14 @@ def test_stt_oom_drops_turn_reloads_and_keeps_listening():
 def test_stt_hang_times_out_and_recovers():
     async def go():
         r = Rig()
-        s, calls = make(r, FlakyModel(['sau khi treo'], fail_on=(1,), mode='hang'), timeout=0.2)
+        model = FlakyModel(['sau khi treo'], fail_on=(1,), mode='hang')
+        s, calls = make(r, model, timeout=0.2)
         t0 = time.monotonic()
         await utter(r)
         took = time.monotonic() - t0
-        await asyncio.sleep(1.1)                      # thread kẹt cũ tự xong; lượt sau đi thread mới
+        model.release.set()
+        assert await asyncio.to_thread(model.finished.wait, TEST_WAIT_S)
+        await r.signals.until(lambda: any(e.get('code') == 'stt_recovered' for e in r.events))
         await utter(r)
         return r, took
     r, took = asyncio.run(go())
@@ -95,7 +107,7 @@ def test_reload_keeps_retrying_and_reports_unavailable():
         r = Rig()
         s, calls = make(r, FlakyModel(['x'], fail_on=(1,)), reload_ok=False)
         await utter(r)
-        await asyncio.sleep(0.2)
+        await r.signals.until(lambda: sum(e.get('code') == 'stt_unavailable' for e in r.events) >= 3)
         await utter(r)                                # trong lúc đang nạp lại: bỏ lượt ngay, không chặn
         n = len(calls)
         s._stt_reload.cancel()
@@ -121,8 +133,9 @@ def test_stream_error_ends_speech_and_unmutes_half_duplex():
         st.send_audio = broken_send
         st.feed('Một câu trả lời để gửi vài gói audio.')
         st.end()
-        res = await asyncio.wait_for(st.done(), 2)
-        await asyncio.sleep(0.4)                       # hết echo_tail_ms
+        res = await asyncio.wait_for(st.done(), TEST_WAIT_S)
+        await r.wait_state('idle')
+        await asyncio.sleep(max(0, s.echo_until - time.monotonic()))  # đúng hạn echo của phiên
         await utter(r)
         return r, s, res
     r, s, res = asyncio.run(go())

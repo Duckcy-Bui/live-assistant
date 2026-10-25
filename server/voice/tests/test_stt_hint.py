@@ -8,6 +8,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
+from wait_helpers import TEST_WAIT_S
 from test_session import SENT, Rig, ScriptedModel, true_bounds
 
 from server.voice.config import SttConfig, VadConfig
@@ -85,7 +86,7 @@ def test_bat_co_mot_lan_whisper_dung_lai_o_pause_va_chot():
         await r.silence(0.3)
         await r.feed(cau())
         await r.silence(1.2)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -104,7 +105,7 @@ def test_bat_co_noi_tiep_sau_hint_thi_bo_hint():
         await r.silence(0.15)             # VAD thấy im ~270 ms: có hint, chưa tới pause 450 ms
         await r.feed(cau())               # nói tiếp: hint cũ hết giá trị
         await r.silence(5.5)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -120,9 +121,9 @@ def test_bat_co_chot_bang_phim_giua_hint_va_pause_dung_hint():
         await r.silence(0.3)
         await r.feed(cau())
         await r.silence(0.35)             # đã có hint (250), chưa có pause (450)
-        await asyncio.sleep(0.05)
+        await r.drain()
         await s.on_client({'type': 'turn_commit', 'by': 'key'})
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     u = r.ev('user.utterance')
@@ -136,9 +137,9 @@ def test_tat_co_khong_them_truong_va_khong_doi_so_lan_whisper():
         await r.silence(0.3)
         await r.feed(cau())
         await r.silence(0.35)
-        await asyncio.sleep(0.05)
+        await r.drain()
         await s.on_client({'type': 'turn_commit', 'by': 'key'})
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go(_rig(['Câu.'], hint=0, end_of_turn_silence_ms=5000)))
     u = r.ev('user.utterance')[0]
@@ -193,17 +194,22 @@ def _phien(hint=HINT):
 def test_huy_early_khi_dang_cho_hint_khong_chay_stt_moi_khong_preview():
     async def go():
         r, s = _phien()
-        cho = asyncio.get_running_loop().create_future()          # hint chưa xong
+        started = asyncio.Event()
+        class Pending(asyncio.Future):
+            def __await__(self):
+                started.set()
+                return super().__await__()
+        cho = Pending()          # hint chưa xong
         s.utt_id = 1
         t = asyncio.create_task(s._early_stt(1, 1, np.zeros(16000, np.float32), 0, cho))
-        await asyncio.sleep(0.01)
+        await asyncio.wait_for(started.wait(), TEST_WAIT_S)
         t.cancel()
         try:
             await t
             huy = False
         except asyncio.CancelledError:
             huy = True
-        await asyncio.sleep(0.05)
+        await r.drain()
         return huy, len(r.model.prompts), r.ev('user.transcript_preview')
     huy, n, pv = asyncio.run(go())
     assert huy and n == 0 and pv == [], 'task cha bị huỷ phải dừng, không chạy Whisper mới, không phát preview'
@@ -212,10 +218,15 @@ def test_huy_early_khi_dang_cho_hint_khong_chay_stt_moi_khong_preview():
 def test_chi_hint_bi_huy_thi_chay_stt_nhu_thuong():
     async def go():
         r, s = _phien()
-        cho = asyncio.get_running_loop().create_future()
+        started = asyncio.Event()
+        class Pending(asyncio.Future):
+            def __await__(self):
+                started.set()
+                return super().__await__()
+        cho = Pending()
         s.utt_id = 1
         t = asyncio.create_task(s._early_stt(1, 1, np.zeros(16000, np.float32), 0, cho))
-        await asyncio.sleep(0.01)
+        await asyncio.wait_for(started.wait(), TEST_WAIT_S)
         cho.cancel()
         res = await t
         return res, len(r.model.prompts)

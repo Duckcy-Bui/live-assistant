@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
+from wait_helpers import TEST_WAIT_S, completed
 from test_session import SENT, ScriptedModel
 from websockets.asyncio.client import connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus
@@ -61,7 +62,7 @@ class Rig:
 
 async def hello(ws, profile='chung'):
     await ws.send(json.dumps({'type': 'hello', 'proto': 1, 'profile': profile, 'client': 'test'}))
-    return json.loads(await ws.recv())
+    return json.loads(await completed(ws.recv()))
 
 
 async def send_audio(ws, x: np.ndarray):
@@ -70,13 +71,14 @@ async def send_audio(ws, x: np.ndarray):
         await ws.send(pcm[i:i + 1280])
 
 
-async def recv_until(ws, kind, timeout=5.0):
+async def recv_until(ws, kind, timeout=TEST_WAIT_S):
     got = []
-    while True:
-        m = json.loads(await asyncio.wait_for(ws.recv(), timeout))
-        got.append(m)
-        if m['type'] == kind:
-            return got
+    async with asyncio.timeout(timeout):  # deadline tổng, không cộng thêm hạn cho mỗi frame
+        while True:
+            m = json.loads(await ws.recv())
+            got.append(m)
+            if m['type'] == kind:
+                return got
 
 
 def silence(sec):
@@ -182,8 +184,9 @@ def test_loi_chot_gui_ngay(tmp_path):
 
 async def _close_code(ws):
     with pytest.raises(ConnectionClosed) as e:
-        for _ in range(50):
-            await asyncio.wait_for(ws.recv(), 3)
+        async with asyncio.timeout(TEST_WAIT_S):
+            for _ in range(50):
+                await ws.recv()
     return e.value.rcvd.code
 
 

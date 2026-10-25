@@ -1,0 +1,804 @@
+{
+  "base": "8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e",
+  "reviewed_at": "2026-10-25T12:40:45.294735+07:00",
+  "scope": "test-only; server/voice/tests",
+  "outside_scope": [],
+  "code_sha256": {
+    "server/voice/tests/test_bridge.py": "4998975d56998c331b0843acf32823c7d823b5487c2e24b1ed9376c8653ce394",
+    "server/voice/tests/test_cap_audio.py": "ae923edb4775176305158ae64b80e1cc162cbe82b735be7ee03e55bf5f8a5dee",
+    "server/voice/tests/test_commit_reuse.py": "3dc4b820f0d10e26e742ed0a75faa75b7b3a920cb10605d04b5aa3f3af568123",
+    "server/voice/tests/test_duplex.py": "95bb86486c9da4018f969adde3a393b1131e765b21ebcc3037f4579eec042928",
+    "server/voice/tests/test_recovery.py": "7257cbec40802b63a861eb4734919a4a46bde6a062a41b3560053c2b228e081e",
+    "server/voice/tests/test_session.py": "527af8af553f75a3901a2e996da65b1422671775c3db39dec4977ba91fef4053",
+    "server/voice/tests/test_speaker.py": "7c39cd7d812a945b1f770b486985128e87b0f0b83b5f634e8d5f7fcde7b465d8",
+    "server/voice/tests/test_stt_hint.py": "e886660abc22cce27730975365ae6688e46d109ccb775d4a45d1ea1854d7084a",
+    "server/voice/tests/test_textnorm.py": "8cbcc099a1aa542a4d489f44172764384d2856c09b1242c2a4c91b2aaeb7dc0f",
+    "server/voice/tests/test_tts.py": "ca9e2bf2ad61bd9eea4ee58814f1ea4aeffba8c855dd8e00856b25e1d3710bd7",
+    "server/voice/tests/test_usb_stt.py": "79b699b84527d4390d3a4e9291a975b337704a7a231e1f7fc8dea6df1012e26b",
+    "server/voice/tests/test_vieneu_local.py": "57b8eb4891a470142ac1cd43400b389a0664c079e78403b48dd5870a9fe3884d",
+    "server/voice/tests/test_voice_preview.py": "46d540e0f18bce81b06f38809f52ea3605362c10eacdbf13bfe951587dc2b958",
+    "server/voice/tests/test_wait_helpers.py": "f67dec697bb5307eac875a7485e7407d231dfc1b3fd7fa7f74d957663f1249d2",
+    "server/voice/tests/test_wer.py": "4c9d70af0cb0bbfea8aab5a4d6b31962f8fb3f9ce98aba88d83ca602b71ea4e0",
+    "server/voice/tests/wait_helpers.py": "c30b8c4329d24f9395da8d96ed4c8304c8a1501977913f89393bdb5412601761"
+  },
+  "runs": {
+    "run1": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "647",
+      "time": "140.999",
+      "timestamp": "2026-10-25T12:31:40.362174+07:00",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "passed": 647,
+      "gpu_deselected": 4,
+      "pytest_reported_s": 141.01,
+      "log_sha256": "31c021b9aeb14979d17c07527a6fe3d7dd107755aefd0b35326fe684b231dab4",
+      "raw_xml_sha256": "ab5cb79dd9787a68c582f9640f00b2568b7c1249f59e7b638b1b23812a8c820e"
+    },
+    "run2": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "647",
+      "time": "142.181",
+      "timestamp": "2026-10-25T12:34:45.568973+07:00",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "passed": 647,
+      "gpu_deselected": 4,
+      "pytest_reported_s": 142.21,
+      "log_sha256": "ed38bdc0521199557b206b350a815a164ec338418494522c6ce4de0138f7c736",
+      "raw_xml_sha256": "c5e7e592a830cc03218989c8cdf6a421e1ac4ffb93cb2e53be5577cb2167d12d"
+    },
+    "load": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "647",
+      "time": "139.199",
+      "timestamp": "2026-10-25T12:37:31.457977+07:00",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "passed": 647,
+      "gpu_deselected": 4,
+      "pytest_reported_s": 139.22,
+      "log_sha256": "554656e4d64dc1f22bff62a30cbd34c881a5cf4c76d0f67e2d345224d82b3db8",
+      "raw_xml_sha256": "c7d995633af53e270a916617df60a4d1db4767a959da979032412bcddb377724"
+    }
+  },
+  "change_anchors": {
+    "server/voice/tests/test_bridge.py": [
+      {
+        "new_line": 5,
+        "new_count": 0
+      },
+      {
+        "new_line": 25,
+        "new_count": 1
+      },
+      {
+        "new_line": 47,
+        "new_count": 1
+      },
+      {
+        "new_line": 49,
+        "new_count": 7
+      },
+      {
+        "new_line": 58,
+        "new_count": 0
+      },
+      {
+        "new_line": 60,
+        "new_count": 1
+      },
+      {
+        "new_line": 64,
+        "new_count": 2
+      },
+      {
+        "new_line": 85,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_cap_audio.py": [
+      {
+        "new_line": 12,
+        "new_count": 1
+      },
+      {
+        "new_line": 185,
+        "new_count": 4
+      },
+      {
+        "new_line": 190,
+        "new_count": 1
+      },
+      {
+        "new_line": 232,
+        "new_count": 1
+      },
+      {
+        "new_line": 237,
+        "new_count": 1
+      },
+      {
+        "new_line": 252,
+        "new_count": 1
+      },
+      {
+        "new_line": 257,
+        "new_count": 1
+      },
+      {
+        "new_line": 285,
+        "new_count": 1
+      },
+      {
+        "new_line": 295,
+        "new_count": 1
+      },
+      {
+        "new_line": 314,
+        "new_count": 1
+      },
+      {
+        "new_line": 319,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_commit_reuse.py": [
+      {
+        "new_line": 10,
+        "new_count": 1
+      },
+      {
+        "new_line": 82,
+        "new_count": 1
+      },
+      {
+        "new_line": 115,
+        "new_count": 1
+      },
+      {
+        "new_line": 162,
+        "new_count": 1
+      },
+      {
+        "new_line": 165,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_duplex.py": [
+      {
+        "new_line": 45,
+        "new_count": 1
+      },
+      {
+        "new_line": 118,
+        "new_count": 1
+      },
+      {
+        "new_line": 121,
+        "new_count": 1
+      },
+      {
+        "new_line": 124,
+        "new_count": 1
+      },
+      {
+        "new_line": 152,
+        "new_count": 1
+      },
+      {
+        "new_line": 249,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_recovery.py": [
+      {
+        "new_line": 4,
+        "new_count": 2
+      },
+      {
+        "new_line": 25,
+        "new_count": 1
+      },
+      {
+        "new_line": 32,
+        "new_count": 5
+      },
+      {
+        "new_line": 55,
+        "new_count": 3
+      },
+      {
+        "new_line": 61,
+        "new_count": 1
+      },
+      {
+        "new_line": 74,
+        "new_count": 1
+      },
+      {
+        "new_line": 89,
+        "new_count": 2
+      },
+      {
+        "new_line": 94,
+        "new_count": 3
+      },
+      {
+        "new_line": 110,
+        "new_count": 1
+      },
+      {
+        "new_line": 136,
+        "new_count": 3
+      }
+    ],
+    "server/voice/tests/test_session.py": [
+      {
+        "new_line": 8,
+        "new_count": 1
+      },
+      {
+        "new_line": 42,
+        "new_count": 1
+      },
+      {
+        "new_line": 46,
+        "new_count": 1
+      },
+      {
+        "new_line": 50,
+        "new_count": 1
+      },
+      {
+        "new_line": 54,
+        "new_count": 1
+      },
+      {
+        "new_line": 72,
+        "new_count": 20
+      },
+      {
+        "new_line": 114,
+        "new_count": 1
+      },
+      {
+        "new_line": 140,
+        "new_count": 1
+      },
+      {
+        "new_line": 166,
+        "new_count": 1
+      },
+      {
+        "new_line": 181,
+        "new_count": 1
+      },
+      {
+        "new_line": 196,
+        "new_count": 1
+      },
+      {
+        "new_line": 199,
+        "new_count": 1
+      },
+      {
+        "new_line": 214,
+        "new_count": 1
+      },
+      {
+        "new_line": 216,
+        "new_count": 1
+      },
+      {
+        "new_line": 219,
+        "new_count": 2
+      },
+      {
+        "new_line": 224,
+        "new_count": 1
+      },
+      {
+        "new_line": 243,
+        "new_count": 1
+      },
+      {
+        "new_line": 257,
+        "new_count": 1
+      },
+      {
+        "new_line": 260,
+        "new_count": 1
+      },
+      {
+        "new_line": 279,
+        "new_count": 1
+      },
+      {
+        "new_line": 302,
+        "new_count": 1
+      },
+      {
+        "new_line": 325,
+        "new_count": 1
+      },
+      {
+        "new_line": 345,
+        "new_count": 1
+      },
+      {
+        "new_line": 363,
+        "new_count": 1
+      },
+      {
+        "new_line": 366,
+        "new_count": 1
+      },
+      {
+        "new_line": 382,
+        "new_count": 1
+      },
+      {
+        "new_line": 401,
+        "new_count": 1
+      },
+      {
+        "new_line": 406,
+        "new_count": 1
+      },
+      {
+        "new_line": 422,
+        "new_count": 1
+      },
+      {
+        "new_line": 424,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_speaker.py": [
+      {
+        "new_line": 5,
+        "new_count": 1
+      },
+      {
+        "new_line": 60,
+        "new_count": 1
+      },
+      {
+        "new_line": 64,
+        "new_count": 1
+      },
+      {
+        "new_line": 68,
+        "new_count": 1
+      },
+      {
+        "new_line": 76,
+        "new_count": 1
+      },
+      {
+        "new_line": 142,
+        "new_count": 1
+      },
+      {
+        "new_line": 149,
+        "new_count": 1
+      },
+      {
+        "new_line": 223,
+        "new_count": 1
+      },
+      {
+        "new_line": 249,
+        "new_count": 1
+      },
+      {
+        "new_line": 255,
+        "new_count": 1
+      },
+      {
+        "new_line": 280,
+        "new_count": 1
+      },
+      {
+        "new_line": 298,
+        "new_count": 1
+      },
+      {
+        "new_line": 304,
+        "new_count": 2
+      },
+      {
+        "new_line": 307,
+        "new_count": 1
+      },
+      {
+        "new_line": 352,
+        "new_count": 1
+      },
+      {
+        "new_line": 356,
+        "new_count": 1
+      },
+      {
+        "new_line": 461,
+        "new_count": 1
+      },
+      {
+        "new_line": 475,
+        "new_count": 1
+      },
+      {
+        "new_line": 512,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_stt_hint.py": [
+      {
+        "new_line": 11,
+        "new_count": 1
+      },
+      {
+        "new_line": 89,
+        "new_count": 1
+      },
+      {
+        "new_line": 108,
+        "new_count": 1
+      },
+      {
+        "new_line": 124,
+        "new_count": 1
+      },
+      {
+        "new_line": 126,
+        "new_count": 1
+      },
+      {
+        "new_line": 140,
+        "new_count": 1
+      },
+      {
+        "new_line": 142,
+        "new_count": 1
+      },
+      {
+        "new_line": 197,
+        "new_count": 6
+      },
+      {
+        "new_line": 205,
+        "new_count": 1
+      },
+      {
+        "new_line": 212,
+        "new_count": 1
+      },
+      {
+        "new_line": 221,
+        "new_count": 6
+      },
+      {
+        "new_line": 229,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_textnorm.py": [
+      {
+        "new_line": 2,
+        "new_count": 1
+      },
+      {
+        "new_line": 188,
+        "new_count": 1
+      },
+      {
+        "new_line": 192,
+        "new_count": 1
+      },
+      {
+        "new_line": 200,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_tts.py": [
+      {
+        "new_line": 9,
+        "new_count": 1
+      },
+      {
+        "new_line": 99,
+        "new_count": 1
+      },
+      {
+        "new_line": 104,
+        "new_count": 2
+      },
+      {
+        "new_line": 107,
+        "new_count": 1
+      },
+      {
+        "new_line": 399,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_usb_stt.py": [
+      {
+        "new_line": 14,
+        "new_count": 1
+      },
+      {
+        "new_line": 65,
+        "new_count": 1
+      },
+      {
+        "new_line": 74,
+        "new_count": 1
+      },
+      {
+        "new_line": 76,
+        "new_count": 6
+      },
+      {
+        "new_line": 187,
+        "new_count": 3
+      }
+    ],
+    "server/voice/tests/test_vieneu_local.py": [
+      {
+        "new_line": 14,
+        "new_count": 1
+      },
+      {
+        "new_line": 373,
+        "new_count": 1
+      },
+      {
+        "new_line": 380,
+        "new_count": 1
+      },
+      {
+        "new_line": 384,
+        "new_count": 1
+      },
+      {
+        "new_line": 392,
+        "new_count": 1
+      },
+      {
+        "new_line": 394,
+        "new_count": 1
+      },
+      {
+        "new_line": 397,
+        "new_count": 1
+      },
+      {
+        "new_line": 674,
+        "new_count": 1
+      },
+      {
+        "new_line": 692,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_voice_preview.py": [
+      {
+        "new_line": 4,
+        "new_count": 1
+      },
+      {
+        "new_line": 24,
+        "new_count": 1
+      },
+      {
+        "new_line": 28,
+        "new_count": 1
+      },
+      {
+        "new_line": 32,
+        "new_count": 1
+      },
+      {
+        "new_line": 36,
+        "new_count": 1
+      },
+      {
+        "new_line": 53,
+        "new_count": 7
+      },
+      {
+        "new_line": 65,
+        "new_count": 1
+      },
+      {
+        "new_line": 77,
+        "new_count": 0
+      },
+      {
+        "new_line": 104,
+        "new_count": 0
+      },
+      {
+        "new_line": 110,
+        "new_count": 0
+      },
+      {
+        "new_line": 126,
+        "new_count": 0
+      },
+      {
+        "new_line": 167,
+        "new_count": 0
+      },
+      {
+        "new_line": 182,
+        "new_count": 12
+      },
+      {
+        "new_line": 195,
+        "new_count": 1
+      },
+      {
+        "new_line": 198,
+        "new_count": 3
+      },
+      {
+        "new_line": 257,
+        "new_count": 1
+      },
+      {
+        "new_line": 260,
+        "new_count": 1
+      },
+      {
+        "new_line": 262,
+        "new_count": 1
+      },
+      {
+        "new_line": 319,
+        "new_count": 1
+      },
+      {
+        "new_line": 323,
+        "new_count": 2
+      },
+      {
+        "new_line": 347,
+        "new_count": 1
+      },
+      {
+        "new_line": 356,
+        "new_count": 2
+      },
+      {
+        "new_line": 383,
+        "new_count": 1
+      }
+    ],
+    "server/voice/tests/test_wait_helpers.py": [
+      {
+        "new_line": 1,
+        "new_count": 62
+      }
+    ],
+    "server/voice/tests/test_wer.py": [
+      {
+        "new_line": 243,
+        "new_count": 12
+      }
+    ],
+    "server/voice/tests/wait_helpers.py": [
+      {
+        "new_line": 1,
+        "new_count": 22
+      }
+    ]
+  },
+  "source_files_modified_after_run1_start": [],
+  "cpu_load": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "load_workers": 2,
+    "start": "2026-10-25T12:37:31.137074+07:00",
+    "source": "two independent Python arithmetic loops; pytest and load share same four CPUs",
+    "argv": [
+      "taskset",
+      "-c",
+      "0,1,2,3",
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "not gpu",
+      "server/voice/tests",
+      "--junitxml=/tmp/la-t584-load.xml"
+    ],
+    "load_pids": [
+      2058663,
+      2058665
+    ],
+    "exit_code": 0,
+    "load_cpu_s": {
+      "2058663": 139.34,
+      "2058665": 139.25
+    },
+    "loads_running_until_suite_exit": true,
+    "load_cleanup": {
+      "2058663": {
+        "exit_code": -15,
+        "reaped": true
+      },
+      "2058665": {
+        "exit_code": -15,
+        "reaped": true
+      }
+    },
+    "duration_s": 139.90783158099657,
+    "end": "2026-10-25T12:39:51.044930+07:00"
+  },
+  "cpu_load_script_sha256": "8e9ffc79d827d7ad0126e1d98f085f5075d7eb5392b6d1fac9811023acddb73f",
+  "assertion_changes": {
+    "server/voice/tests/test_bridge.py": {
+      "old": [
+        "assert time.monotonic() < deadline"
+      ],
+      "new": [
+        "assert ready.wait(TEST_WAIT_S), 'fixture /ws chưa startup xong'",
+        "assert not th.is_alive(), 'fixture /ws chưa dừng'"
+      ]
+    },
+    "server/voice/tests/test_cap_audio.py": {
+      "old": [
+        "assert await asyncio.to_thread(began.wait, 1)",
+        "assert await asyncio.to_thread(began.wait, 1)",
+        "assert await asyncio.to_thread(began.wait, 1)",
+        "assert await asyncio.to_thread(began.wait, 1)",
+        "assert release.wait(2)",
+        "assert release.wait(2)"
+      ],
+      "new": [
+        "assert await asyncio.to_thread(began.wait, TEST_WAIT_S)",
+        "assert await asyncio.to_thread(began.wait, TEST_WAIT_S)",
+        "assert await asyncio.to_thread(began.wait, TEST_WAIT_S)",
+        "assert await asyncio.to_thread(began.wait, TEST_WAIT_S)",
+        "assert release.wait(TEST_WAIT_S)",
+        "assert release.wait(TEST_WAIT_S)"
+      ]
+    },
+    "server/voice/tests/test_vieneu_local.py": {
+      "old": [
+        "assert old.wait(5) is not None",
+        "assert killed == [orphan.pid] and orphan.wait(5) is not None"
+      ],
+      "new": [
+        "assert vl._LISTENERS == []",
+        "assert old.wait(TEST_WAIT_S) is not None",
+        "assert killed == [orphan.pid] and orphan.wait(TEST_WAIT_S) is not None"
+      ]
+    }
+  },
+  "artifacts_sha256": {
+    "cpu-load-script.txt": "8e9ffc79d827d7ad0126e1d98f085f5075d7eb5392b6d1fac9811023acddb73f",
+    "load.txt": "554656e4d64dc1f22bff62a30cbd34c881a5cf4c76d0f67e2d345224d82b3db8",
+    "load.xml.gz": "e22af1227d6a265476327c01cce062b05ed5ef0c5d5fbbf40b7c80d5a4b929ac",
+    "run1.txt": "31c021b9aeb14979d17c07527a6fe3d7dd107755aefd0b35326fe684b231dab4",
+    "run1.xml.gz": "7d1afd99772c439b06e9b73058453caf7a932f06054a2230a3922fa47ae3d7eb",
+    "run2.txt": "ed38bdc0521199557b206b350a815a164ec338418494522c6ce4de0138f7c736",
+    "run2.xml.gz": "a82f3f3795e69ac16f3cf2b18e76220d7e5cdddea4d390426435a60764703b82"
+  }
+}

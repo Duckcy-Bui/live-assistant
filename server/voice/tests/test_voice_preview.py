@@ -1,6 +1,7 @@
 """T5.93 'Nghe thử' giọng: chỉ VieNeu trong máy, 0đ, không tầng shop/Piper; 1 lần/3 s; chỉ khi phiên idle.
 Worker VieNeu giả (--fake, CPU), Whisper giả. Không GPU, không API."""
 import asyncio
+from wait_helpers import Signals, TEST_WAIT_S, completed
 
 from server.voice import bridge as B
 from server.voice.bridge import VoiceBridge
@@ -20,15 +21,19 @@ class Hooks:
     def __init__(self):
         self.controls, self.audio, self.events = [], [], []
         self.turn = 100
+        self.signals = Signals()
 
     async def send_audio(self, a):
         self.audio.append(a)
+        self.signals.changed.set()
 
     async def send_control(self, m):
         self.controls.append(m)
+        self.signals.changed.set()
 
     async def emit(self, e):
         self.events.append(e)
+        self.signals.changed.set()
 
     def next_turn(self):
         self.turn += 1
@@ -45,16 +50,19 @@ def make(cfg):
 
 async def ack_all(b, h):
     """Trang giả: báo phát xong mọi đoạn đã tts_end để stream kết thúc."""
-    for _ in range(200):
+    st = b.session.stream
+    assert st is not None
+    st._result.add_done_callback(lambda _: h.signals.changed.set())
+    def pending():
+        return st._result.done() or any(m['type'] == 'tts_end' and not m.get('_acked') for m in h.controls)
+    while not st._result.done():
+        await h.signals.until(pending)
         for m in list(h.controls):
             if m['type'] == 'tts_end' and not m.get('_acked'):
                 m['_acked'] = True
                 await b.on_client({'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'end',
                                    'played_ms': 0})
-        st = b.session.stream
-        if st is not None and st._result.done():
-            return
-        await asyncio.sleep(0.02)
+    await h.signals.until(lambda: b.session.state == 'idle')
 
 
 def test_preview_vieneu_only_zero_cost_marked_and_session_voice_unchanged(worker):
@@ -67,7 +75,6 @@ def test_preview_vieneu_only_zero_cost_marked_and_session_voice_unchanged(worker
         st = b.session.stream
         await ack_all(b, h)
         res = await st.done()
-        await asyncio.sleep(0.05)
         state = b.session.state
         await b.close()
         return r, h, shop, piper, st, res, state, b
@@ -95,14 +102,12 @@ def test_state_after_preview_without_preview_flag(worker):
         b, h, *_ = make(cfg)
         await b.preview_voice('Mai Anh', TEXT)
         await ack_all(b, h)
-        await asyncio.sleep(0.05)
         n = len(h.controls)
         st = b.speak(200)
         st.feed('Câu trả lời thường.')
         st.end()
         await ack_all(b, h)
         await st.done()
-        await asyncio.sleep(0.05)
         await b.close()
         return h.controls[n:]
     after = asyncio.run(go())
@@ -119,7 +124,6 @@ def test_preview_rate_limit_and_validation(worker):
                await b.preview_voice('Mai Anh', 'x' * (B.PREVIEW_MAX_CHARS + 1)), await b.preview_voice(3, TEXT)]
         first = await b.preview_voice('Mai Anh', TEXT)
         await ack_all(b, h)
-        await asyncio.sleep(0.05)
         out.append(await b.preview_voice('Mai Anh', TEXT))          # trong 3 s: từ chối
         b._preview_at -= B.PREVIEW_MIN_INTERVAL_S                   # giả lập đã qua 3 s
         out.append(await b.preview_voice('Mai Anh', TEXT))
@@ -161,7 +165,6 @@ def test_preview_refused_when_busy_or_worker_not_ready(worker):
         await b.close()
         b2, h2, shop, piper = make(cfg_down)
         down = await b2.preview_voice('Mai Anh', TEXT)
-        await asyncio.sleep(0.05)
         await b2.close()
         return busy, busy2, down, shop, piper, h2
     busy, busy2, down, shop, piper, h2 = asyncio.run(go())
@@ -176,13 +179,25 @@ def test_speech_while_preview_waits_first_byte_cancels_preview():
     async def go():
         r = Rig()
         s = r.make()
-        slow = Rec('vieneu_local', [(None, 0.6, 24000)])       # byte đầu sau 0,6 s
+        started, release, closed = asyncio.Event(), asyncio.Event(), asyncio.Event()
+        slow = Rec('vieneu_local', [(None, 0.0, 24000)])
+        original = slow.synth
+        async def synth(text, meta=None):
+            started.set()
+            try:
+                await release.wait()
+                async for chunk in original(text, meta):
+                    yield chunk
+            finally:
+                closed.set()
+        slow.synth = synth
         st = s.preview(7, slow, TEXT)
-        await asyncio.sleep(0.05)
+        await completed(started.wait())
         state_waiting = s.state
         await r.feed(load16k(SENT))                            # người dùng nói trong lúc chờ
-        res = await asyncio.wait_for(st.done(), 2)
-        await asyncio.sleep(0.7)                               # quá lúc byte đầu lẽ ra tới
+        res = await asyncio.wait_for(st.done(), TEST_WAIT_S)
+        release.set()
+        await completed(closed.wait())  # synth đã đóng, byte muộn không còn đường phát
         return r, s, res, state_waiting
     r, s, res, state_waiting = asyncio.run(go())
     assert state_waiting == 'idle'
@@ -239,12 +254,12 @@ def test_m1_brain_repro_speech_start_before_first_byte():
                             engine=vl.VieneuLocalTts(TtsConfig(voice='Mai Anh')), budget=budget)
             assert (await b.preview_voice(None, 'Đây là câu nghe thử.'))['voice'] == 'Mai Anh'
             st = b.session.stream
-            await asyncio.wait_for(started.wait(), 1)
+            await asyncio.wait_for(started.wait(), TEST_WAIT_S)
             initial = b.state
             await b.session._on_vad(VadEvent('speech_start', 0, time.monotonic_ns()))
-            res = await asyncio.wait_for(st.done(), 1)
+            res = await asyncio.wait_for(st.done(), TEST_WAIT_S)
             release.set()
-            await asyncio.sleep(0.05)
+            await completed(closed.wait())
             out = dict(initial=initial, state=b.state, audio=list(h.audio), res=res, closed=closed.is_set(),
                        budget=budget.calls, cost=[e for e in h.events if e.get('type') == 'voice.cost'],
                        speech_start=[e for e in h.events if e.get('type') == 'user.speech_start'])
@@ -301,12 +316,12 @@ def test_stop_session_while_preview_waits_first_byte_no_pcm():
         try:
             await b.preview_voice(None, TEXT)
             st = b.session.stream
-            await asyncio.wait_for(ev.started.wait(), 1)
+            await asyncio.wait_for(ev.started.wait(), TEST_WAIT_S)
             b.set_listening(False)                                  # như AppSession.stop_session / detach
             ev.release.set()
             ev.step.set()
-            res = await asyncio.wait_for(st.done(), 1)
-            await asyncio.sleep(0.05)
+            res = await asyncio.wait_for(st.done(), TEST_WAIT_S)
+            await completed(ev.closed.wait())
             again = b.cancel_preview()
             out = (res, list(h.audio), ev.closed.is_set(), b.session.state, again)
             await b.close()
@@ -329,10 +344,7 @@ def test_stop_session_while_preview_playing_no_more_pcm():
             await b.preview_voice(None, TEXT)
             st = b.session.stream
             ev.release.set()
-            for _ in range(100):
-                if h.audio:
-                    break
-                await asyncio.sleep(0.01)
+            await h.signals.until(lambda: bool(h.audio))
             n = len(h.audio)
             assert b.session.state == 'speaking'
             b.set_listening(False)
@@ -341,8 +353,8 @@ def test_stop_session_while_preview_playing_no_more_pcm():
                 await asyncio.sleep(0)
             # trang giả xác nhận dừng để cancel không phải chờ hết 0,3 s
             await b.on_client({'type': 'tts_state', 'turn': st.turn_id, 'seg': 0, 'state': 'stopped', 'played_ms': 0})
-            res = await asyncio.wait_for(st.done(), 1)
-            await asyncio.sleep(0.05)
+            res = await asyncio.wait_for(st.done(), TEST_WAIT_S)
+            await completed(ev.closed.wait())
             out = (n, list(h.audio), res, b.session.state,
                    [m for m in h.controls if m['type'] == 'tts_stop'])
             await b.close()
@@ -368,7 +380,7 @@ def test_cancel_preview_does_not_touch_normal_answer(worker):
         st.feed('Một câu trả lời thường đang đọc.')
         r = b.cancel_preview()
         b.set_listening(False)
-        await asyncio.sleep(0.05)
+        await h.signals.until(lambda: any(m.get('state') == 'thinking' for m in h.controls))
         live = not st._result.done() or (await st.done()).reason != 'user_stop'
         await st.cancel('superseded')
         await b.close()

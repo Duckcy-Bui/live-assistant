@@ -7,6 +7,7 @@ import time
 
 import numpy as np
 from conftest import load16k
+from wait_helpers import completed
 
 from server.voice.tests.test_session import SENT, Rig, ScriptedModel, true_bounds
 
@@ -78,7 +79,7 @@ def test_enter_after_early_done_no_wait():
         await r.feed(speech())
         assert await silence_until(r, 'user.turn_pending')
         await r.silence(0.3)
-        await asyncio.sleep(0.3)            # bản tạm đã xong
+        await completed(s.early)           # bản tạm đã xong thật
         await s.on_client({'type': 'turn_commit', 'by': 'key'})
         return r
     r = asyncio.run(go())
@@ -111,7 +112,7 @@ def _resume_then_enter(tail: np.ndarray, flag_ms: int):
         await r.silence(0.3)
         await r.feed(speech())
         assert await silence_until(r, 'user.turn_pending')
-        await asyncio.sleep(0.05)
+        await r.drain()
         await r.feed(tail)                  # tiếng mới sau bản tạm
         await r.silence(0.15)               # chưa đủ 450 ms để có bản tạm mới
         await s.on_client({'type': 'turn_commit', 'by': 'key'})
@@ -158,10 +159,10 @@ def test_short_tail_rule_only_for_key_commit():
         await r.silence(0.3)
         await r.feed(speech())
         assert await silence_until(r, 'user.turn_pending')
-        await asyncio.sleep(0.05)
+        await r.drain()
         await r.feed(short_blip())
         await r.silence(5.3)
-        await asyncio.sleep(0.05)
+        await r.drain()
         return r
     r = asyncio.run(go())
     u = utt(r)

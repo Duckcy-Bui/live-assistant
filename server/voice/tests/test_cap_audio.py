@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from wait_helpers import TEST_WAIT_S, completed
 
 from server.voice.cap_audio import AudioStore, CableRecorder, RecordingError, digest, settings
 from server.voice.config import CableRecordingConfig, SttConfig, VoiceConfig, VoiceConfigError
@@ -181,8 +182,12 @@ def test_periodic_cleanup_runs_with_recording_off_and_preserves_foreign(tmp_path
         await r.save(AUDIO,meta());r.cfg.enabled=False
         r.store.clock=lambda: __import__('time').time()+86401
         foreign=tmp_path/'private'/'foreign';foreign.write_text('keep')
+        cleaned=asyncio.Event();loop=asyncio.get_running_loop();original=r.store.cleanup
+        def cleanup():
+            original();loop.call_soon_threadsafe(cleaned.set)
+        monkeypatch.setattr(r.store,'cleanup',cleanup)
         try:
-            await asyncio.sleep(.05)
+            await completed(cleaned.wait())
             assert list((tmp_path/'private').iterdir())==[foreign]
         finally:await r.close()
     asyncio.run(go())
@@ -224,12 +229,12 @@ def test_cancel_start_closes_store_opened_in_thread(tmp_path,monkeypatch):
     from server.voice import cap_audio as C
     began=threading.Event();release=threading.Event();closed=[]
     class FakeStore:
-        def __init__(self,*a,**kw):began.set();release.wait(2)
+        def __init__(self,*a,**kw):began.set();release.wait(TEST_WAIT_S)
         def close(self):closed.append(True)
     monkeypatch.setattr(C,'AudioStore',FakeStore)
     async def go():
         recorder=CableRecorder(config(tmp_path));task=asyncio.create_task(recorder.start())
-        assert await asyncio.to_thread(began.wait,1)
+        assert await asyncio.to_thread(began.wait,TEST_WAIT_S)
         task.cancel();release.set()
         with pytest.raises(asyncio.CancelledError):await task
         assert closed==[True] and recorder.store is None
@@ -244,12 +249,12 @@ def test_cancel_save_drains_thread_before_close_fd(tmp_path,monkeypatch):
         recorder=CableRecorder(config(tmp_path));await recorder.start();store=recorder.store
         original=store.save
         def slow(*a):
-            began.set();release.wait(2)
+            began.set();release.wait(TEST_WAIT_S)
             assert store.fd is not None
             return original(*a)
         monkeypatch.setattr(store,'save',slow)
         task=asyncio.create_task(recorder.save(AUDIO,meta()))
-        assert await asyncio.to_thread(began.wait,1)
+        assert await asyncio.to_thread(began.wait,TEST_WAIT_S)
         task.cancel();closing=asyncio.create_task(recorder.close());await asyncio.sleep(0)
         assert not closing.done()
         release.set()
@@ -277,7 +282,7 @@ def test_repeated_cancel_save_and_close_never_close_before_thread_finished(tmp_p
         rc=CableRecorder(config(tmp_path));await rc.start();store=rc.store
         original_save,original_close=store.save,store.close
         def slow(*a):
-            began.set();assert release.wait(2)
+            began.set();assert release.wait(TEST_WAIT_S)
             try:
                 events.append(('thread_resumed_open',store.fd is not None))
                 return original_save(*a)
@@ -287,7 +292,7 @@ def test_repeated_cancel_save_and_close_never_close_before_thread_finished(tmp_p
             original_close()
         monkeypatch.setattr(store,'save',slow);monkeypatch.setattr(store,'close',close)
         task=asyncio.create_task(rc.save(AUDIO,meta()))
-        assert await asyncio.to_thread(began.wait,1)
+        assert await asyncio.to_thread(began.wait,TEST_WAIT_S)
         for _ in range(3):task.cancel();await asyncio.sleep(0)
         closing=asyncio.create_task(rc.close());await asyncio.sleep(0)
         for _ in range(2):closing.cancel();await asyncio.sleep(0)
@@ -306,12 +311,12 @@ def test_repeated_cancel_start_closes_late_result(tmp_path,monkeypatch):
     began=threading.Event();release=threading.Event();opened=[];closed=[]
     class Store:
         def __init__(self,*a,**kw):
-            began.set();assert release.wait(2);opened.append(self)
+            began.set();assert release.wait(TEST_WAIT_S);opened.append(self)
         def close(self):closed.append(self)
     monkeypatch.setattr(C,'AudioStore',Store)
     async def go():
         rc=CableRecorder(config(tmp_path));task=asyncio.create_task(rc.start())
-        assert await asyncio.to_thread(began.wait,1)
+        assert await asyncio.to_thread(began.wait,TEST_WAIT_S)
         for _ in range(3):task.cancel();await asyncio.sleep(0)
         assert not task.done()
         release.set()

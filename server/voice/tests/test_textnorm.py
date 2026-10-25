@@ -1,4 +1,5 @@
 import pytest
+from wait_helpers import Signals
 
 from server.voice.textnorm import CODE_BLOCK_SPOKEN, SentenceSplitter, for_tts
 
@@ -184,9 +185,11 @@ def test_displayed_text_unchanged_only_spoken_text_normalized():
 
     async def go():
         controls = []
+        signals = Signals()
 
         async def ctl(m):
             controls.append(m)
+            signals.changed.set()
 
         async def noop(_):
             pass
@@ -194,7 +197,7 @@ def test_displayed_text_unchanged_only_spoken_text_normalized():
                           send_control=ctl, emit=noop)
         st.feed('Giá 120.000đ ở http://127.0.0.1:8765.')
         st.end()
-        await asyncio.sleep(0.3)
+        await signals.until(lambda: any(m['type'] == 'tts_end' for m in controls))
         await st.cancel('test')
         return st.segs
     segs = asyncio.run(go())
