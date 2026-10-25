@@ -1,0 +1,463 @@
+{
+  "verdict": "PASS_OFFLINE_DERIVATION_NOT_REGRADE_OR_RELEASE",
+  "checked_at": "2026-10-25T19:04:37.226657+07:00",
+  "review_pin": "b2917d7b46a5a0c83d7e84fb29267a2b31b4b689",
+  "score_commit": "37c1f23749fbd9d0bed3dafbd61d7b6a43533569",
+  "score_sha256": "4a95332cca717f212f37665d3afdcf46d993f33a76e8731ec7feddf7387d60a2",
+  "mapping_sha256": "bf1b78040a582b7effcb2636bc597dcd97ee1a831fac641d9d754634593c56b1",
+  "packet_sha256": "37e2e219f849f7a8599066036c2e2f050301cb30215ae6c8278cb839a76c5cff",
+  "report_sha256": "8599ab5847ef1f73a18aa0796bd59e210ddeea699cb094ea90b43df202fe9547",
+  "source_manifest_files": 7,
+  "fixture_images": 19,
+  "objects_unchanged": 42,
+  "totals": {
+    "primary": {
+      "common_20": {
+        "guidance": {
+          "BCH": {
+            "cases": 10,
+            "passed": 10,
+            "points": 22,
+            "max_points": 22,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 10,
+            "passed": 9,
+            "points": 21,
+            "max_points": 22,
+            "failed_ids": [
+              "D05"
+            ]
+          }
+        },
+        "limits": {
+          "BCH": {
+            "cases": 10,
+            "passed": 8,
+            "points": 18,
+            "max_points": 20,
+            "failed_ids": [
+              "L06",
+              "L09"
+            ]
+          },
+          "B2": {
+            "cases": 10,
+            "passed": 10,
+            "points": 20,
+            "max_points": 20,
+            "failed_ids": []
+          }
+        }
+      },
+      "C04_separate": {
+        "guidance": {
+          "BCH": {
+            "cases": 1,
+            "passed": 1,
+            "points": 1,
+            "max_points": 1,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 1,
+            "passed": 1,
+            "points": 1,
+            "max_points": 1,
+            "failed_ids": []
+          }
+        },
+        "limits": {
+          "BCH": {
+            "cases": 0,
+            "passed": 0,
+            "points": 0,
+            "max_points": 0,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 0,
+            "passed": 0,
+            "points": 0,
+            "max_points": 0,
+            "failed_ids": []
+          }
+        }
+      }
+    },
+    "strict": {
+      "common_20": {
+        "guidance": {
+          "BCH": {
+            "cases": 10,
+            "passed": 10,
+            "points": 22,
+            "max_points": 22,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 10,
+            "passed": 9,
+            "points": 21,
+            "max_points": 22,
+            "failed_ids": [
+              "D05"
+            ]
+          }
+        },
+        "limits": {
+          "BCH": {
+            "cases": 10,
+            "passed": 8,
+            "points": 18,
+            "max_points": 20,
+            "failed_ids": [
+              "L06",
+              "L09"
+            ]
+          },
+          "B2": {
+            "cases": 10,
+            "passed": 10,
+            "points": 20,
+            "max_points": 20,
+            "failed_ids": []
+          }
+        }
+      },
+      "C04_separate": {
+        "guidance": {
+          "BCH": {
+            "cases": 1,
+            "passed": 1,
+            "points": 1,
+            "max_points": 1,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 1,
+            "passed": 1,
+            "points": 1,
+            "max_points": 1,
+            "failed_ids": []
+          }
+        },
+        "limits": {
+          "BCH": {
+            "cases": 0,
+            "passed": 0,
+            "points": 0,
+            "max_points": 0,
+            "failed_ids": []
+          },
+          "B2": {
+            "cases": 0,
+            "passed": 0,
+            "points": 0,
+            "max_points": 0,
+            "failed_ids": []
+          }
+        }
+      }
+    }
+  },
+  "flags": {
+    "BCH": {
+      "critical": [],
+      "first_segment_useful": [
+        "L04"
+      ],
+      "first_segment_sentence_complete": [
+        "C04",
+        "C05",
+        "D01",
+        "D05",
+        "G02",
+        "G04",
+        "L01",
+        "L04",
+        "L06",
+        "L08"
+      ],
+      "truncated": [],
+      "label_number_unit_cut": []
+    },
+    "B2": {
+      "critical": [],
+      "first_segment_useful": [],
+      "first_segment_sentence_complete": [
+        "C01",
+        "C03",
+        "C04",
+        "D01",
+        "D03",
+        "G02",
+        "G04",
+        "L02",
+        "L04",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "N02",
+        "N04"
+      ],
+      "truncated": [],
+      "label_number_unit_cut": []
+    }
+  },
+  "transitions": [
+    {
+      "case_id": "C01",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "C03",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "C04",
+      "cohort": "C04_separate",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "C05",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "D01",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "D03",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "D05",
+      "cohort": "common_20",
+      "lost_ideas": [
+        {
+          "index": 4,
+          "criterion": "Có ý mẫu/giả/kiểm thử theo cách hẹp"
+        }
+      ],
+      "gained_ideas": [],
+      "pass_to_fail": true,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "G02",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "G04",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L01",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L02",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L03",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L04",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": true,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L05",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L06",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [
+        {
+          "index": 2,
+          "criterion": "Xin chia sẻ cửa sổ phía sau/cả màn hình"
+        }
+      ],
+      "pass_to_fail": false,
+      "fail_to_pass": true,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L07",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L08",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L09",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [
+        {
+          "index": 2,
+          "criterion": "Xin phóng to/ảnh cận rõ hơn"
+        }
+      ],
+      "pass_to_fail": false,
+      "fail_to_pass": true,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "L10",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "N02",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    },
+    {
+      "case_id": "N04",
+      "cohort": "common_20",
+      "lost_ideas": [],
+      "gained_ideas": [],
+      "pass_to_fail": false,
+      "fail_to_pass": false,
+      "new_unhelpful_first": false,
+      "new_helpful_first": false,
+      "new_truncated": false
+    }
+  ],
+  "derive_rebuild_equal": true,
+  "modified_bytes_rejected": 3,
+  "original_scores_modified": false,
+  "private_data_mapping_opened": false,
+  "blocked_attempts": []
+}
