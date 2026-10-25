@@ -12,6 +12,7 @@ from .t570_approval import ApprovalFile
 from .t540_approval import ProbeApprovalFile
 from .t570_plan import digest
 from .t570_usage import KEY_PATH
+from .test_session import FIXTURE_TIMEOUT_S
 
 ROOT=Path(__file__).resolve().parents[2]
 CHILD=r'''
@@ -49,7 +50,7 @@ def test_fifo_without_writer_rejected_and_descriptor_closed(tmp_path,task):
     fifo=tmp_path/'go.fifo';os.mkfifo(fifo,0o600)
     # Hết hạn chỉ kill/wait đúng tiến trình con test, không đụng worker của team.
     child=subprocess.run([sys.executable,'-c',CHILD,str(tmp_path),task],cwd=ROOT,
-        capture_output=True,text=True,timeout=3)
+        capture_output=True,text=True,timeout=FIXTURE_TIMEOUT_S)
     assert child.returncode==0,child.stderr
     result=json.loads(child.stdout)
     assert result['rejected'] is True and result['closed_fds']==1

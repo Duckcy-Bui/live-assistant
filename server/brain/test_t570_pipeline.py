@@ -15,6 +15,7 @@ from .t570_binding import RuntimeBinding
 from .t570_budget import ExperimentBudget
 from .t570_plan import build_plan
 from .test_runtime import FakeProvider
+from .test_session import FIXTURE_TIMEOUT_S
 from .test_t570_guards import healthy_fixture
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -76,7 +77,7 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
                         await session.voice._emit(dict(type='user.utterance',utt_id='u-'+arm,turn=1,
                             text='fixture',turn_final_ms=time.time()*1000,stt_done_ms=time.time()*1000,
                             profile_epoch=session.voice.session.epoch,**metadata))
-                        await asyncio.wait_for(session.brain.draft.task,2)
+                        await asyncio.wait_for(session.brain.draft.task,FIXTURE_TIMEOUT_S)
                         if tasks: await asyncio.gather(*tasks)
                         self.assertTrue(drain_clean(await binding.drain(timeout_s=1)))
                         done=next(m for m in messages if m['type']=='assistant_done')

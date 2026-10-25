@@ -188,7 +188,7 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
         from .config import load_config
         from .t570_binding import RuntimeBinding
         from .test_t570_guards import healthy_fixture
-        from .test_session import FakeContext, FakeVoice
+        from .test_session import FakeContext, FakeVoice, FIXTURE_TIMEOUT_S
         from .providers import StreamEvent
         from .costs import Usage
         cfg=load_config(ROOT/'config/config.toml')
@@ -224,7 +224,7 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
         binding.provider_failures.observe=observed
         try:
             await brain.on_client(dict(type='text_in',text='fixture'))
-            await asyncio.wait_for(brain.draft.task,2)
+            await asyncio.wait_for(brain.draft.task,FIXTURE_TIMEOUT_S)
             clean=await binding.drain(timeout_s=1)
             self.assertEqual(calls,['sent']);self.assertEqual(clean['pending_ids'],[])
             self.assertEqual(len(binding.provider_failures.events),1)

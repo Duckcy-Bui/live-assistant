@@ -10,7 +10,7 @@ from server.brain.app_adapter import make_brain_factory
 from server.brain.ledger import BudgetLedger
 from server.brain.session import BrainSession
 from server.brain.test_runtime import FakeProvider, MODEL, RATES
-from server.brain.test_session import FakeContext, FakeVoice
+from server.brain.test_session import FakeContext, FakeVoice, FIXTURE_TIMEOUT_S
 
 ROOT=Path(__file__).resolve().parents[2]
 PRICING={'pricing_version':'fixture','groups':[{'name':'claude_code_max','models':[
@@ -34,7 +34,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             brain=factory(ctx,voice);voice.brain=brain
             self.assertIsInstance(brain,BrainSession)
             await brain.on_client({'type':'text_in','text':'Câu fixture.'})
-            await asyncio.wait_for(asyncio.shield(brain.draft.task),2)
+            await asyncio.wait_for(asyncio.shield(brain.draft.task),FIXTURE_TIMEOUT_S)
             self.assertEqual(provider.calls,1)
             self.assertEqual(len(brain.history),2)
             self.assertTrue(factory.ledger.snapshot()['total_vnd']>0)

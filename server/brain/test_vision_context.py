@@ -126,7 +126,7 @@ class VisionContextTests(unittest.IsolatedAsyncioTestCase):
         self.ctx.request_frame=request
         task=asyncio.create_task(self.ask('Cửa sổ hiện tại?'))
         try:
-            await asyncio.wait_for(entered.wait(),3)
+            await asyncio.wait_for(entered.wait(),f.FIXTURE_TIMEOUT_S)
             self.ctx.controls['vision']='paused';release.set()
             await self.assert_no_current_image(await task,paused=True)
         finally:
