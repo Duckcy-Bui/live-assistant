@@ -1,0 +1,40 @@
+{
+  "tests": 331,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": 42,
+  "seconds": 1.78,
+  "pin": [
+    {
+      "name": "vn.live.assistant.pin.KhoPinNhietTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T05:16:46",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.018"
+    },
+    {
+      "name": "vn.live.assistant.pin.GoPinNhietTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T05:16:46",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.007"
+    },
+    {
+      "name": "vn.live.assistant.pin.GhiPinNhietTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T05:16:45",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.07"
+    }
+  ]
+}

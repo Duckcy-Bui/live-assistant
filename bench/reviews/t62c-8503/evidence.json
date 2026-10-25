@@ -1,0 +1,100 @@
+{
+  "base": "d1099c8efe88ce2ab030a4bb7ebdfd8066e1f030",
+  "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-voice-review-t62c",
+  "root": "/tmp/la-voice-t62c-8503-lntlpdyw",
+  "source": "/tmp/la-voice-t62c-8503-lntlpdyw/source",
+  "candidate": "8503a4cf0184b8ca9d967172c99931f6f6724c50",
+  "review_time": "2026-10-25T12:19:46.945433+07:00",
+  "verdict": "DAT_SOURCE_CPU",
+  "candidate_source_exact": true,
+  "changed_files_sha256": {
+    "android/app/src/main/AndroidManifest.xml": "0535af405e5d390766f8142d8b339a93700658d371c97c424a0f85f812c71ccf",
+    "android/app/src/main/java/vn/live/assistant/LiveAssistantApp.kt": "1f7c117a928309563efd2accebd90e8b3947220334dffcb04a6ffff3021fb8a9",
+    "android/app/src/main/java/vn/live/assistant/phien/PhienService.kt": "cbbafce68c52810bb7437857dee1784d861d8efc1c9e9cd403f25ad79e657494",
+    "android/app/src/main/java/vn/live/assistant/pin/GhiPinNhiet.kt": "5426deafca1d5720712ee60de2957e921dd6a677fc85227a8bb9e08ea276d365",
+    "android/app/src/main/java/vn/live/assistant/pin/GoPinNhiet.kt": "45bc2faa8b34068ffda2e46a852f7f9c3acd4c01a97bea73bfcf752b1806bc17",
+    "android/app/src/main/java/vn/live/assistant/pin/KhoPinNhiet.kt": "1f70f3c8feca1d1c7c1889c38821d922b72663f76a3d57f534d3f3cebf82e4f0",
+    "android/app/src/main/java/vn/live/assistant/pin/PinNhietAndroid.kt": "24c06cf1c539d9ec2d22e64dbe493fd3ebce695db789969db478531ea9e95de7",
+    "android/app/src/test/java/vn/live/assistant/pin/GhiPinNhietTest.kt": "3858c0634daf5153b30d2d67e0f1998d6d4addff95dfaec3ef64285c11d74c67",
+    "android/app/src/test/java/vn/live/assistant/pin/GoPinNhietTest.kt": "26f07f4863d41fb240b307881342cc56082f126575c87a53ffa33be56a003e61",
+    "android/app/src/test/java/vn/live/assistant/pin/KhoPinNhietTest.kt": "1e65bf0f892c77b9c0c5638b78de699a70d8e30fb6412a88e2b974449601b56e",
+    "android/tools/PIN-NHIET.md": "cad3af26f46739b714bfc5352687f4f1b097cbec78bff441005f9a81627fdaba"
+  },
+  "archive_sha256": "a2b9ba5627a9be2dbf7b1ff19c87d8bbc289eea1ee4e363c4dd913751cc95128",
+  "apk_sha256": "0dea2921c369bc7f2927f1bcc86f8b6d5fe8d94fce5f8f3efedf1183468b8777",
+  "owner_jvm": {
+    "tests": 331,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 42,
+    "seconds": 1.78,
+    "pin": [
+      {
+        "name": "vn.live.assistant.pin.KhoPinNhietTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-25T05:16:46",
+        "hostname": "duckcy-LOQ-15IAX9",
+        "time": "0.018"
+      },
+      {
+        "name": "vn.live.assistant.pin.GoPinNhietTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-25T05:16:46",
+        "hostname": "duckcy-LOQ-15IAX9",
+        "time": "0.007"
+      },
+      {
+        "name": "vn.live.assistant.pin.GhiPinNhietTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-25T05:16:45",
+        "hostname": "duckcy-LOQ-15IAX9",
+        "time": "0.07"
+      }
+    ]
+  },
+  "reviewer_jvm": {
+    "name": "vn.live.assistant.pin.T62cBatteryReviewTest",
+    "tests": "8",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-25T05:18:26",
+    "hostname": "duckcy-LOQ-15IAX9",
+    "time": "0.308"
+  },
+  "reviewer_fixture_sha256": "e0ab5d9af8195c0f4d32da452ee890c2f72031d28ca8b51771fbbe26124c75b7",
+  "lint": {
+    "errors": 0,
+    "warnings": 9
+  },
+  "permissions_unchanged": true,
+  "runtime": {
+    "adb": false,
+    "install": false,
+    "device": false,
+    "api": false,
+    "gpu": false
+  },
+  "t62b_compare": {
+    "docs/spike/t6.2b-a06-runbook.md": "4a2c02a648537bf7dc05451a2f2406ac0995082624bebf90926b72075a1b3f69",
+    "docs/spike/t6.2b-collector.md": "b26cc6e25188a196f741d5e095f057af764637ae6ddf169a7f897d0148399fc4",
+    "android/tools/cap_pin_nhiet.py": "9c8bc01d233ba907e326d828b1900d87a7c0399f6332ba153bd30757af2d32d7"
+  },
+  "log_storage": {
+    "normalization": "rstrip trailing whitespace per line; raw originals retained in private temporary archive root",
+    "raw_sha256": {
+      "build.log": "0f75af8bd2df1a03c3f7bc36b9cb0c2221a783ef5f9c3bfe51ececf97c14ae97",
+      "probes.log": "dbe5b8f76ed5351f6b22f95c8fc7fb034baaac78d0a30002d401c770b52bbefb"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "DiscouragedApi",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/AndroidManifest.xml",
+    "line": "50"
+  },
+  {
+    "id": "DiscouragedApi",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/brain/ShopMessagesClient.kt",
+    "line": "27"
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+    "line": "27"
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+    "line": "33"
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/phien/PhienChung.kt",
+    "line": "54"
+  },
+  {
+    "id": "MissingApplicationIcon",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/AndroidManifest.xml",
+    "line": "22"
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+    "line": "69"
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+    "line": "76"
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "file": "/tmp/la-voice-t62c-8503-lntlpdyw/source/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+    "line": "76"
+  }
+]

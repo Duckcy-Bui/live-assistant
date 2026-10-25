@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.live.assistant.pin.T62cBatteryReviewTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-25T05:18:26" hostname="duckcy-LOQ-15IAX9" time="0.308">
+  <properties/>
+  <testcase name="paidGoAloneCannotOptInAndIsNeverChanged" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.11"/>
+  <testcase name="changedPermissionsStopOnlyMeasurementAndPreserveExistingRows" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.085"/>
+  <testcase name="realGoSessionChargingUnplugStopAndRestartMatrix" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.036"/>
+  <testcase name="grantChangedDuringReadCannotSaveIntoEitherRun" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.024"/>
+  <testcase name="expiryDuringSensorReadProducesNoFile" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.005"/>
+  <testcase name="invalidFileGoMatrixDoesNotReadSensorsOrCreateLog" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.011"/>
+  <testcase name="retentionDeletesOnlyOwnedRegularOldNameNotBoundaryOrOtherTypes" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.022"/>
+  <testcase name="fifoGoRejectedBeforeBlockingRead" classname="vn.live.assistant.pin.T62cBatteryReviewTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
