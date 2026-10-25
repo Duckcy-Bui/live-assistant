@@ -1066,3 +1066,4 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:45 frontend T5.84b 542b9b45+79f94e4d (991 PASS ×3) → qa sau T5.84; T5.84c chuyển frontend review chéo.
 - 10-25 12:45 watchdog: po rảnh → TASKS + chờ rà T6.5c; còn lại chạy.
 - 10-25 12:45 cron: la-* chạy, không chặn; A06 không nối.
+- 10-25 12:52 GỘP T5.84 → main 3a783ec7: voice 88ffba35 + qa af71b182. Voice suite main+T5.84: 657 PASS, 4 gpu deselected.

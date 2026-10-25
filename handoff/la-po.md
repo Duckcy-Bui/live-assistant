@@ -1328,3 +1328,9 @@ Bước tiếp: lead commit file điều phối và ghim APK/config khi hẹn A0
 2026-10-25T12:36:40+07:00 — XONG lead: status/midday-report-20261025.md đúng23dòng, SHA256 0f8516a1e158be639eac9e76f7b25c4cadf7341972737512151f0ec72598cca0. Đủ gộp từ11:30 Q8/T5.80/T5.81trace+Q11/T6.2b/c/T6.5a/b/ICU; header~70%/cắt20,15lợi nhỏ/warmup có sẵn; tiền1082,96đ theo lead, không trảtiền mới từQ8; chờQ10/Q11/A06. Giữ cờ hồ sơ/pin tắt và QA/đo A06 chưa xong; không coi source/byteâm là nghiệmthu loa. NFC/diff sạch; khôngAPI/test/GPU/A06/adb/key, chưa gửiowner/commit điềuphối.
 
 Bước tiếp: lead đọc/duyệt, cập nhật nếu có gộp hoặc quyết định mới rồi commit/gửi owner; PO không gửi. Tiền là số lead chốt tới buổi trưa, không tự phát sinh GO từ câu hỏi. Kiểm nhẹ `wc -l status/midday-report-20261025.md` và `sha256sum status/midday-report-20261025.md` tại cây chính. Không có commit sản phẩm mới.
+
+## 2026-10-25T12:46:38+07:00 — TASKS T5.82–85 và chờ T6.5c
+
+2026-10-25T12:46:38+07:00 — XONG cập nhật TASKS theo lead: T5.82 done3dee725c/QA5f760bbe, T5.83 done10e45d9f/QA7de6394e, main daa0e091; T5.84voice88ffba35/T5.84bfrontend79f94e4d/T5.84cbrain141c9212 chờreview; T5.85voice đangphântích endpoint; T6.5cbrain đangsoạn kếhoạchnhớAndroid. Giữ lịch sử G2 trùngmã; 4dòng cậpnhật+3dòng mới, NFC/diffcheck sạch. Chỉ file điều phối, leadcommit; khôngtest/API/A06/GPU/key. PO chờhashT6.5c đểràriêngtư/câuchữ, chưađọc/duyệt bảnchưa bàngiao.
+
+Bước tiếp: chờ brain/lead gửi hash T6.5c rồi chỉ rà phạm vi dữ liệu lưu/gửi, mặc định/cách bật, xem/sửa/xóa, thời hạn và câu người dùng thấy; giữ đề xuất chưa duyệt đúng trạng thái. Không tự sửa thiết kế/khởi chạy hoặc đụng WIP brain. Lệnh kiểm điều phối tại cây chính: `git diff --check -- TASKS.md`. Không có commit sản phẩm mới, không cần test ứng dụng cho lần cập nhật này.

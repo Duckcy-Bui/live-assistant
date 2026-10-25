@@ -802,3 +802,7 @@
 - 2026-10-25T12:35:56+07:00 — BẮT ĐẦU lead: nháp báo cáo trưa25/10 ≤25dòng, gộp từ11:30/kết quả/phần chờ Q10 Q11 A06/tiền1082,96đ theo lead. Chỉ docs điều phối, chưa gửi owner; không API/test/thiết bị/GPU.
 
 - 2026-10-25T12:36:40+07:00 — XONG lead: status/midday-report-20261025.md đúng23dòng, SHA256 0f8516a1e158be639eac9e76f7b25c4cadf7341972737512151f0ec72598cca0. Đủ gộp từ11:30 Q8/T5.80/T5.81trace+Q11/T6.2b/c/T6.5a/b/ICU; header~70%/cắt20,15lợi nhỏ/warmup có sẵn; tiền1082,96đ theo lead, không trảtiền mới từQ8; chờQ10/Q11/A06. Giữ cờ hồ sơ/pin tắt và QA/đo A06 chưa xong; không coi source/byteâm là nghiệmthu loa. NFC/diff sạch; khôngAPI/test/GPU/A06/adb/key, chưa gửiowner/commit điềuphối.
+
+- 2026-10-25T12:46:01+07:00 — BẮT ĐẦU lead: TASKS T5.82/83 done theo main daa0e091, T5.84/84b/84c chờ review; thêm T5.85 voice và T6.5c brain đang làm. Sau cập nhật chờ hash T6.5c để rà riêng tư/câu chữ; không tự review nháp chưa bàn giao hoặc chạy code/API/thiết bị.
+
+- 2026-10-25T12:46:38+07:00 — XONG cập nhật TASKS theo lead: T5.82 done3dee725c/QA5f760bbe, T5.83 done10e45d9f/QA7de6394e, main daa0e091; T5.84voice88ffba35/T5.84bfrontend79f94e4d/T5.84cbrain141c9212 chờreview; T5.85voice đangphântích endpoint; T6.5cbrain đangsoạn kếhoạchnhớAndroid. Giữ lịch sử G2 trùngmã; 4dòng cậpnhật+3dòng mới, NFC/diffcheck sạch. Chỉ file điều phối, leadcommit; khôngtest/API/A06/GPU/key. PO chờhashT6.5c đểràriêngtư/câuchữ, chưađọc/duyệt bảnchưa bàngiao.
