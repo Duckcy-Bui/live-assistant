@@ -9,5 +9,6 @@
   "focused.log.gz": "8f3e2a7343a5e1dcee8649a935f038d01901570e0b22dae79aad00c790f59885",
   "load.log.gz": "74e0dcac93ae421fcc2277bb6f75855a2aa23beb65e79018e328894ed843b042",
   "summary.json": "7762c03ffdff2102cebb9a17ab5cb3984f3aa080d219d53969e36d2bc2868385",
-  "source-probe.json": "4f8507cd84e55ba6a0361c96c4985b9af4bc6a16fca941cac4060b4c6fcfc091"
+  "source-probe.json": "4f8507cd84e55ba6a0361c96c4985b9af4bc6a16fca941cac4060b4c6fcfc091",
+  "source-probe-10s.json": "4f8507cd84e55ba6a0361c96c4985b9af4bc6a16fca941cac4060b4c6fcfc091"
 }

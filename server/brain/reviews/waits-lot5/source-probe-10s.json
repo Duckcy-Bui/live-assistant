@@ -1,0 +1,47 @@
+{
+  "source": {
+    "server/brain/test_after_text_deadline.py": {
+      "assertions_unchanged": 49,
+      "policy_calls_unchanged": 4,
+      "comment_only": true
+    },
+    "server/brain/test_fallback.py": {
+      "assertions_unchanged": 83,
+      "policy_calls_unchanged": 5,
+      "comment_only": true
+    },
+    "server/brain/test_runtime.py": {
+      "assertions_unchanged": 44,
+      "policy_calls_unchanged": 3,
+      "comment_only": false
+    },
+    "server/brain/test_session.py": {
+      "assertions_unchanged": 98,
+      "policy_calls_unchanged": 5,
+      "comment_only": false
+    },
+    "server/brain/test_t570_full_schedule.py": {
+      "assertions_unchanged": 52,
+      "policy_calls_unchanged": 0,
+      "comment_only": true
+    }
+  },
+  "original_deadline": [
+    {
+      "reset_fixture": false,
+      "reached_advances": [
+        0.1,
+        0.301
+      ],
+      "watchdog_rejected": false
+    },
+    {
+      "reset_fixture": true,
+      "reached_advances": [
+        0.1,
+        0.301
+      ],
+      "watchdog_rejected": true
+    }
+  ]
+}

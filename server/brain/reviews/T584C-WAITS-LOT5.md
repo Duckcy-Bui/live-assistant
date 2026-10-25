@@ -38,3 +38,7 @@ CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant
 ```
 
 Lượt tải có hai worker tính số do controller tạo, cùng affinity 4 CPU với pytest; luôn terminate/wait trong finally. Audit chỉ áp cho tiến trình pytest (key/data thật/socket), không tuyên bố audit toàn hệ điều hành. Không GPU/API/adb/model/key thật, không coi suite dưới tải là đo latency sản phẩm hay bằng chứng toàn bộ repo hết flake.
+
+## Bổ sung watchdog probe sau review QA
+
+QA tái hiện helper patch1s hết trước admission (`steps=[]`), không phải test chính10s. Helper nay dùng10s như fixture; giữ nguyên điều kiện phải qua cả advance100/301ms để công nhận phản ví dụ. Chạy lại riêng checker: hai ca đạt,326 assertion/policy nguyên. Không chạy lại suite; kết quả/log cũ giữ nguyên. Evidence mới `waits-lot5/source-probe-10s.json`; không thay source-probe lịch sử.

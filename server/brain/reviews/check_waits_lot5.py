@@ -53,7 +53,7 @@ async def check_original_deadline():
             await original_sleep(clock,.5 if reset and deadline==.4 else deadline)
         def advance(clock,seconds): steps.append(seconds);original_advance(clock,seconds)
         try:
-            with patch.object(ManualTimers,'_sleep_until',sleep),patch.object(ManualTimers,'advance',advance),patch.object(F,'FIXTURE_TIMEOUT_S',1):
+            with patch.object(ManualTimers,'_sleep_until',sleep),patch.object(ManualTimers,'advance',advance),patch.object(F,'FIXTURE_TIMEOUT_S',10):
                 try: await case.test_l25_promote_does_not_reset_first_text_deadline();timed_out=False
                 except TimeoutError: timed_out=True
             assert steps[:2]==[.1,.301],steps # Không được PASS vì chưa tới promote/SQLite.
