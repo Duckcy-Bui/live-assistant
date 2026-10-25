@@ -1,0 +1,24 @@
+{
+  "normal-valid": {
+    "passed": {
+      "server/app/tests/": 191,
+      "tests/": 800
+    },
+    "subtests": 81,
+    "failed_reports": 0
+  },
+  "loaded-valid": {
+    "passed": {
+      "server/app/tests/": 191,
+      "tests/": 800
+    },
+    "subtests": 81,
+    "failed_reports": 0
+  },
+  "same_stable_node_ids": true,
+  "dynamic_id_policy": "Only malformed-packet protocol cases: zero bytes[8:16] collect-time timestamp, keep all other bytes + expected error SHA",
+  "dynamic_raw_ids": 14,
+  "dynamic_stable_ids": 8,
+  "setup_batch": "Excluded: missing QA basetemp parent; 659 passed/332 setup errors/81 subtests",
+  "ttl_probe": "1 FAIL: old test rejects early release; candidate passes; pending owner fix"
+}
