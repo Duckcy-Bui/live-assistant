@@ -1,0 +1,7 @@
+{
+  "stage": "QA extra probes, after original431JVM PASS",
+  "generator_error": "AssertionError (0,8,1): uppercase transformed literal escape backslash-n into unsupported backslash-N",
+  "follow_on": "shell without set-e continued to Gradle; missing generated resource caused one QA-only test failure",
+  "correction": "preserve literal escape n when uppercasing label; subsequent command set-e",
+  "product_source_changed": false
+}

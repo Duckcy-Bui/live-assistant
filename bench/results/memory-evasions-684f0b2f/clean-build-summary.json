@@ -1,0 +1,14 @@
+{
+  "pin": "684f0b2fa6294f6821eaf06eeb7037178971e703",
+  "archive_files": 1207,
+  "source_sha_unchanged": true,
+  "jvm": {
+    "tests": 431,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build_seconds": 28,
+  "apk_size": 23884731,
+  "apk_sha256": "9e58bc70728bf04561f01dafce4ffcb23a991e18475e6fc7a1b62eb4725f53d5"
+}

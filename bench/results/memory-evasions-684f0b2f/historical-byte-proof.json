@@ -1,0 +1,26 @@
+{
+  "android/app/src/test/resources/brain/memory-source-v1.json": {
+    "sha256": "dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137",
+    "byte_equal_to_base": true
+  },
+  "android/app/src/test/resources/brain/memory-source-v2.json": {
+    "sha256": "bd5606792c72aa79e0a8feb3d49a349a397b68e522c7ffb1c447dc2eff82081c",
+    "byte_equal_to_base": true
+  },
+  "android/app/src/test/resources/brain/memory-source-codepoints.json": {
+    "sha256": "30438ba8a75cd3a4b7b1b26265c1254dc6c4747f1faeafbbdca30849a0d6c7cb",
+    "byte_equal_to_base": true
+  },
+  "android/tools/memory_source_vectors.py": {
+    "sha256": "8f155f23198f87eda505909e0965b0ab1a4b9c273191db5317d724b4ceaf9418",
+    "byte_equal_to_base": true
+  },
+  "android/tools/memory_source_vectors_v2.py": {
+    "sha256": "6760aa9a2de72b1a3a30d2d6a4435600094ac3ba73e85ef9f377abd45931f55d",
+    "byte_equal_to_base": true
+  },
+  "android/tools/memory_source_codepoint_vectors.py": {
+    "sha256": "b9f6f142455a4bf39514c782fdb29b70ac72ce68e34621c3a203f381712cc640",
+    "byte_equal_to_base": true
+  }
+}

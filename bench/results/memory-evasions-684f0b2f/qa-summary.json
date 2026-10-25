@@ -1,0 +1,30 @@
+{
+  "pin": "684f0b2fa6294f6821eaf06eeb7037178971e703",
+  "base": "d383dd72",
+  "original_pc_patterns_count_unchanged": 9,
+  "pc_memory_tests": 57,
+  "pc_memory_subtests": 168,
+  "qa_pc_tests": 12,
+  "legacy_note_cases": 6,
+  "legacy_files_kept": true,
+  "oracle_tests": 16,
+  "v3_sources": 139,
+  "v3_messages": 23,
+  "qa_parity_cases": 120,
+  "qa_kotlin_tests": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_kotlin_seconds": 3.523,
+  "original_archive_files_unchanged": true,
+  "device_runtime": "UNRUN",
+  "adb_api_gpu_hog": false,
+  "historical_artifacts_not_regenerated": true,
+  "verdict": "BLOCK_MERGE_P2_PC_DELETE_AND_EXPIRY",
+  "blocking_evidence": "legacy-delete-ttl.json",
+  "tests_rerun_after_resume": false,
+  "lead_policy": "AM2/L-67; delete and expiry must work regardless of unsafe content; keep read/display/send blocked",
+  "main_frozen": "0c1082a96da92ad37866a5383986ba7e70e4d055"
+}

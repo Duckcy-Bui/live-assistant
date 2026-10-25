@@ -1,0 +1,13 @@
+{
+  "fixture_only": true,
+  "old_content_valid": true,
+  "delete_reason": "unsafe_content",
+  "cleanup_after_expiry": {
+    "chung": 1
+  },
+  "control_safe_note_removed": true,
+  "newly_unsafe_note_still_exists_after_expiry": true,
+  "unsafe_bytes_unchanged": true,
+  "unsafe_sha256": "92976de611ba65b8d5f689602171449a67a981e48df42dc89c14877fbcef453a",
+  "no_real_note_opened": true
+}
