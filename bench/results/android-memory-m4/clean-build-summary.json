@@ -1,0 +1,21 @@
+{
+  "pin": "1a5cfc3123058375b90047ce135fdda89a3803e6",
+  "source_pin": "020c007e1009656a323d8338659b7331d4f0ea42",
+  "base": "1a3ee9763ddae759f34082647b589be7e4fc9782",
+  "archive_files": 293,
+  "archive_source_unchanged": true,
+  "jvm": {
+    "tests": 426,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 9
+  },
+  "apk_sha256": "67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042",
+  "apk_size": 23917499,
+  "build_seconds": 49
+}

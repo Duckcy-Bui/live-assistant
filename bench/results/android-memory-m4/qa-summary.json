@@ -1,0 +1,16 @@
+{
+  "scope_base": "1a3ee9763ddae759f34082647b589be7e4fc9782",
+  "pin": "1a5cfc3123058375b90047ce135fdda89a3803e6",
+  "qa_additional_jvm": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_additional_jvm_s": 1.348,
+  "archive_source_unchanged_after_probes": true,
+  "new_dialog_secure": true,
+  "M1_source_unchanged": true,
+  "phone_runtime": "UNRUN",
+  "adb_api_gpu_hog": false
+}

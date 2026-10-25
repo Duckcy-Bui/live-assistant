@@ -1,0 +1,14 @@
+{
+  "git_objects_equal_to_scope_base": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory": "d2a2343253b2ff28e5b47472ac6900fa2021bd3b",
+    "android/app/src/main/AndroidManifest.xml": "456659a596f249549123e09d25f20f4032bd4afc",
+    "android/app/build.gradle.kts": "89ea047fa9da7fc00d53ee48182a668b4d8c110f",
+    "android/app/src/main/res/xml/network_security_config.xml": "a52b52bf00fe5327253509d14b071b931774ead1",
+    "android/app/src/main/java/vn/live/assistant/nho/CoNho.kt": "ac76b5e4b6a077e88aaa99ecb1ea4a8ff04629be",
+    "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": "21deb14d0fb47e2d2c015bae93911b664e1c58a5",
+    "android/app/src/main/java/vn/live/assistant/nho/DocDanhSachGhiChu.kt": "1526dfba6054654eecef806848f9b808349b6a74",
+    "profiles": "a1534860958bc0715c8a6ffb0bc2d14bf26b6e50"
+  },
+  "activity_secure_lifecycle_prefix_equal": true,
+  "save_delete_secure_dialog_count": 2
+}

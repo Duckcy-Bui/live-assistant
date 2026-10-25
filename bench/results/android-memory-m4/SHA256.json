@@ -1,0 +1,12 @@
+{
+  "apk-permissions.txt": "390588a2643760d59f488a3e2253f28a0f0a85a33f8e7d03b37744cfca2302f4",
+  "archive-jvm.xml.gz": "061a2878b440b162a392822f26ad887fb99136ddb59fbea57655639ebe8bab74",
+  "archive-source-sha256.json": "0f771b45cf10fdb99362ad0293ef046348477cd4430e9fb427e6a5ff9bc6cf7c",
+  "clean-build-summary.json": "4712361bc71900d6903c6e0630ed2f1bf3376ef5dd97bbdeb0ce5b528e35a09a",
+  "clean-build.log.gz": "4e008d2066e8501fdb0dd7be2ace7c72ad84c80182d0467e7fc2b38a8f4a43d9",
+  "lint.xml.gz": "994624af1114a36dc8278de6ca85dfac97eabef130e5d46bf3418a9f1e8af509",
+  "qa-jvm.xml.gz": "2568b5bf279cffbbffa721219386e71814375e2392d4d680e5b1b54cae6850ce",
+  "qa-probes.log.gz": "a920bef68919f1b8bf960f0e85cd38dca5fb53057c97c2b948e5c2f9beb5d37d",
+  "qa-summary.json": "549b66a9831ea1623b1226108ff5064626ff32b40843f26d8e5d6eb08b30fd97",
+  "unchanged-boundaries.json": "6fcfee5617afa15bd993292a3c7ec48037af568c8fc71198b35d9970ec26bce3"
+}
