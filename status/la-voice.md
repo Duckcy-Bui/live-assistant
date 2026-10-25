@@ -493,3 +493,7 @@
 - 2026-10-25T08:48:06+07:00 — SẴN SÀNG/CHỜ OWNER: server main b0741b63 PID1278933/session7840, ready=true usb_stt=on, brain/tts fake; A06/cờQ6 600/reverse8771/bộ30câu sẵn. Đãbáolead08:47; chưaACKapp/chưađọc/kếtquả mới. Filecũ223626 không dùng. GiữserverchoA4 nếulead cần, khônggỡ/tắttrướcbáolead; GO GPU tới09:30.
 
 - 2026-10-25T08:51:38+07:00 — BLOCKED A2 nút5 APK54a74b09 crashICUregex GhiAmBaiCap.kt15 (2crash), chưaACK/W01/audio0. Đãbáolead+frontend, khôngđổiAPK; giữserverPID1278933. EvidenceSHA 84e179567ce31ed86823ec9fa3084320762ba60b028d4ef161f8cee64e014222.
+
+- 2026-10-25T08:56:57+07:00 — RESUME A06/GPU theo lead08:56 tới09:45: lead đã cài APKICU b600837/846da84a… QA d7a0a8b/instrument1PASS. CờQ6 còntrue600,/readytrue/reverse8771; đãamstartA2, báo lead ownerbấmnút5. ChờACKarmed, khôngđổiAPK/server.
+
+- 2026-10-25T08:57:24+07:00 — ACK ARMED xácnhận08:57:14 từXMLappteam A2 resumed=true, dòng Máy tính sẵn sàng ghi âm bài cáp +W01đãhiện; đãbáoleadngay. TạiACKaudio0tệp, khôngcoiarmedlàsaved. Ownerđọc30câu theoGOmới tới09:45, giữserverchoA4theolead.
