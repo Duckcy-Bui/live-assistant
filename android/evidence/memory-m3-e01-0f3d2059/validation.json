@@ -1,0 +1,45 @@
+{
+  "source_commit": "0f3d205932965e59e3d0ad66a5dac12014b460e5",
+  "fix_commits": [
+    "923d68b7902c583810a67d512c0985e4463f75b0",
+    "0f3d205932965e59e3d0ad66a5dac12014b460e5"
+  ],
+  "base_m3": "912a823e7c26b21ab098238110296af3d27d8f34",
+  "po_report": "f27bc896",
+  "copy_unchanged": true,
+  "controller_flag_unchanged": true,
+  "source_matches_archive": {
+    "android/app/src/main/java/vn/live/assistant/nho/DocDanhSachGhiChu.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/DocDanhSachGhiChuTest.kt": true
+  },
+  "archive": "/tmp/la-frontend-memory-e01-0f3d2059",
+  "tar_sha256": "0b27c1a41bde5971c2d5f75687552a6e765ed5fe62037f66c52b506f82977ab7",
+  "apk": "/tmp/la-frontend-memory-e01-0f3d2059/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_bytes": 23868347,
+  "apk_sha256": "0892cab6ea76477568703031c31d0f0678a61297a516aefcfd3547ecc3121abc",
+  "jvm": {
+    "tests": 410,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_tests": 8,
+  "new_testcases": [
+    "e01RetryThanhCongRongMoiHienRong",
+    "thanhCongCoNoteKhongHienRong",
+    "banDauVaDangDocKhongKetLuanRong",
+    "loiDocKhacCungKhongGiuKetLuanRongCu",
+    "doiHoSoBoRongCuVaBoCallbackCu",
+    "e01RongCuRetryDangChoKhongHienRong",
+    "e01RongCuRetryLoiKhongBienLoiThanhRong",
+    "callbackCungHoSoLanTruocKhongThayLanHienTai"
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 9
+  },
+  "build_seconds": 55,
+  "A06": "UNRUN",
+  "api_adb_gpu_hog": 0
+}
