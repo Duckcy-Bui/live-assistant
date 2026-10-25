@@ -503,3 +503,5 @@
 - 2026-10-25T09:06:17+07:00 — Lead09:06 GIA HẠN slot máy chủcáp/GPU choA4 tới11:05. GIỮPID1278933/session7840+reverse8771, chỉgỡkhi leadbáo A4XONG+DRAIN. HOLDmọirunGPU/trảtiềnkhác;khôngreplayQ6. Mốc09:45bịthaythế bởi11:05, khôngtựgia hạn thêm.
 
 - 2026-10-25T09:38:05+07:00 — GPUQ6 RUNNING theoGO09:34tới10:00:3710188f/38CPUPASS;30WAV×4arms,câuxongxoá,kho600,khôngAPI/listener/TTS/key. Servercápđãtắt/postchecksạch,trảslotcũ.
+
+- 2026-10-25T09:42:55+07:00 — XONG Q6offline2e1b9708:120decode,30WAV+30metađãxoá,kho0;WER38/38/49/77trên379. CLEAN09:38:38compute[]60MiB0%/8770–8771trống,trảslot;đãbáolead+QA,giữWERcáp40/379,glossary16mụcUNRUN.
