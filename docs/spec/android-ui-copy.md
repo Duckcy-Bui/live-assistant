@@ -473,6 +473,38 @@ Khóa nút/ô sửa và Lưu thay đổi khi tắt, nhưng giữ xem/xóa; kiể
 
 Hai bước là **bấm Xóa để mở một hộp → bấm Xác nhận xóa**, không yêu cầu hai hộp liên tiếp. Hủy trước thực thi không xóa. Xác nhận ràng buộc đúng hồ sơ, tập ghi chú và trạng thái; đổi dữ liệu/đổi hồ sơ không dùng lại xác nhận cũ. Sau lỗi có thể đã xóa một phần: không báo thành công, không coi Hủy là hoàn tác và không tự thử lại bằng trạng thái mới. Không xóa hồ sơ, key hoặc ledger; cờ tổng/hồ sơ tắt vẫn cho xóa ghi chú đã có.
 
+### 6.8. Tự viết ghi chú Android — T6.5c M4
+
+Theo giao việc lead/frontend **25/10**, nền main `4370f9c9`. Chỉ thêm ghi chú **do người dùng tự viết**, lưu cục bộ sau xác nhận; không tóm tắt, model, POST, TTS hoặc tự bật cờ. Câu chữ chuẩn bị cho nhánh M4, chưa xác nhận đã gộp/kiểm A06. Nhãn trường dùng lại 6.7.2.
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nút mở nháp mới | Tạo ghi chú |
+| Tiêu đề màn nháp | Ghi chú tự viết |
+| Nhãn bản chưa lưu | Nháp tự viết, chưa lưu. |
+| Ghi chú phạm vi | Bạn tự viết nội dung. Chỉ lưu trên điện thoại sau khi xác nhận, không gọi model. |
+| Nhãn nguồn của phần tự viết | Tự ghi |
+| Nút mở xác nhận lưu / bỏ nháp | Lưu ghi chú / Hủy |
+| Tiêu đề hộp xác nhận | Lưu ghi chú này? |
+| Nội dung xác nhận | Lưu ghi chú tự viết này cho hồ sơ {tên hồ sơ} trong Live Assistant trên điện thoại? Thao tác này không gọi model. |
+| Nút xác nhận / bỏ qua | Xác nhận / Hủy |
+| Đang thực hiện ghi | Đang lưu ghi chú… |
+| Chỉ sau lưu và đọc lại thành công | Đã lưu ghi chú tự viết cho hồ sơ {tên hồ sơ}. |
+| Lỗi tạo/ghi/đọc lại, chưa xác minh kết quả | Chưa xác nhận được đã tạo ghi chú. Mở lại danh sách để kiểm tra. |
+| Chưa đọc/kiểm được số ghi chú để cho phép tạo | Chưa kiểm được số ghi chú. Mở lại danh sách rồi thử lại. |
+| Hồ sơ đã đủ 20 bản còn hạn, chặn trước ghi | Hồ sơ {tên hồ sơ} đã đủ 20 ghi chú còn hạn. Chưa lưu ghi chú mới; không tự xóa bản cũ. Bạn có thể xóa một bản rồi thử lại. |
+| Danh sách/trạng thái đổi từ lúc mở nháp | Danh sách ghi chú đã thay đổi. Mở lại danh sách trước khi lưu. |
+| Cờ tổng tắt | Ghi nhớ đang tắt trên bản này. Chưa thể tạo ghi chú mới. |
+| Hồ sơ tắt nhớ | Ghi nhớ cho hồ sơ {tên hồ sơ} đang tắt. Chưa thể tạo ghi chú mới. |
+
+**Lưu có xác nhận:** bấm Tạo ghi chú chỉ mở nháp; bấm Lưu ghi chú mở một hộp, bấm Xác nhận mới được ghi. Hủy hộp xác nhận quay về nháp chưa lưu; không tự lưu hoặc xóa ghi chú cũ. Nếu có hộp bỏ nháp, dùng **“Bỏ ghi chú tự viết chưa lưu?”**, nút **“Bỏ nháp” / “Tiếp tục viết”**. Không dùng thông báo thành công khi chỉ mở nháp, tạo ID, đóng hộp hoặc bắt đầu ghi. Sau lỗi chưa rõ kết quả, không tự lặp tạo bản mới; phải đọc danh sách để kiểm.
+
+**Nguồn và dữ liệu:** “Tự ghi” là nhãn hiển thị cho dữ liệu do người dùng tự viết trong ghi chú `scope.kind=manual`; wire M1 vẫn giữ `done[].source=user_reported`, không thêm giá trị `self_written` hoặc đổi schema. Không thay nhãn nguồn của note hội thoại ở 6.7: lời trợ lý vẫn là Trợ lý đã nói, không biến thành Tự ghi hoặc Bạn đã xác nhận. Tên hồ sơ lấy từ manifest theo ID của nháp; không lấy ô chọn chưa xác nhận để ghi nhầm hồ sơ.
+
+**Đủ 20 bản:** số lượng là ghi chú **còn hạn của đúng hồ sơ** và phải được kiểm trước ghi theo trạng thái hiện hành. Trong luồng Tạo ghi chú M4, không gọi ghi rồi để kho tự dọn bản cũ cho vừa chỗ; không dùng thành công để che việc đã xóa một bản cũ. Đủ 20 thì từ chối lưu mới, giữ nháp để người dùng quyết định; không tự xóa/ghi đè bản cũ hoặc tăng giới hạn. Dọn bản đã hết hạn theo M1 vẫn là việc riêng, không phải tự xóa bản còn hạn để nhận bản thứ 21.
+
+**Cờ tắt và lỗi:** khóa Tạo ghi chú, mở xác nhận và ghi khi cờ tổng/hồ sơ tắt; kiểm lại lúc xác nhận lưu, không tự bật cờ hoặc lách bằng phiên/kho mới. Vẫn cho xem/xóa ghi chú đã có theo 6.7. Không dùng thông báo đầy kho khi thực ra đọc lỗi/chưa đọc xong. Nội dung không hợp lệ/không được phép lưu dùng đúng câu 6.7.2, không echo nội dung hay exception; không hứa bộ lọc nhận ra mọi bí mật. Đồng hồ lùi xử lý theo L-66, không tự khóa tạo chỉ vì giờ hệ thống lùi.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
