@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "status": "PROPOSAL_CPU_ONLY",
+  "runtime_enabled": false,
+  "owner_wer_measured": false,
+  "profile_id": "nestwidget",
+  "reference_sha256": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0",
+  "baseline_manifest_sha256": "fe3f9eb613f476a805372f0a5d83c20fa49dd6b1355028e0180c39ebeb4e3af9",
+  "initial_prompt": "NestWidget, AI Generation, Brief, Brand Context, Shot, Canvas, Clip versions, Merge, Enhance, Video workflow, UGC, Shopify, Widget shoppable, Instagram, Assistant, Outfy.",
+  "glossary": [
+    {
+      "term_id": "NW01",
+      "term": "NestWidget",
+      "reference_ids": [
+        "W09"
+      ]
+    },
+    {
+      "term_id": "NW02",
+      "term": "AI Generation",
+      "reference_ids": [
+        "W09"
+      ]
+    },
+    {
+      "term_id": "NW03",
+      "term": "Brief",
+      "reference_ids": [
+        "W09",
+        "W16"
+      ]
+    },
+    {
+      "term_id": "NW04",
+      "term": "Brand Context",
+      "reference_ids": [
+        "W10"
+      ]
+    },
+    {
+      "term_id": "NW05",
+      "term": "Shot",
+      "reference_ids": [
+        "W10",
+        "W16"
+      ]
+    },
+    {
+      "term_id": "NW06",
+      "term": "Canvas",
+      "reference_ids": [
+        "W10",
+        "W14"
+      ]
+    },
+    {
+      "term_id": "NW07",
+      "term": "Clip versions",
+      "reference_ids": [
+        "W11"
+      ]
+    },
+    {
+      "term_id": "NW08",
+      "term": "Merge",
+      "reference_ids": [
+        "W11"
+      ]
+    },
+    {
+      "term_id": "NW09",
+      "term": "Enhance",
+      "reference_ids": [
+        "W11"
+      ]
+    },
+    {
+      "term_id": "NW10",
+      "term": "Video workflow",
+      "reference_ids": [
+        "W12"
+      ]
+    },
+    {
+      "term_id": "NW11",
+      "term": "UGC",
+      "reference_ids": [
+        "W12"
+      ]
+    },
+    {
+      "term_id": "NW12",
+      "term": "Shopify",
+      "reference_ids": [
+        "W12"
+      ]
+    },
+    {
+      "term_id": "NW13",
+      "term": "Widget shoppable",
+      "reference_ids": [
+        "W13"
+      ]
+    },
+    {
+      "term_id": "NW14",
+      "term": "Instagram",
+      "reference_ids": [
+        "W13"
+      ]
+    },
+    {
+      "term_id": "NW15",
+      "term": "Assistant",
+      "reference_ids": [
+        "W14"
+      ]
+    },
+    {
+      "term_id": "NW16",
+      "term": "Outfy",
+      "reference_ids": [
+        "W15"
+      ]
+    }
+  ],
+  "future_arms": [
+    {
+      "id": "baseline",
+      "prompt": "current_profile",
+      "hotwords": false
+    },
+    {
+      "id": "expanded_prompt",
+      "prompt": "candidate",
+      "hotwords": false
+    },
+    {
+      "id": "expanded_prompt_hotwords",
+      "prompt": "candidate",
+      "hotwords": true
+    }
+  ],
+  "fixed_for_next_measurement": {
+    "all_cases": 30,
+    "all_words": 379,
+    "nestwidget_cases": 8,
+    "nestwidget_words": 102,
+    "stt_hint_ms": 0,
+    "shared_lock": false,
+    "beam_size": 5,
+    "temperature": [
+      0.0
+    ]
+  }
+}
