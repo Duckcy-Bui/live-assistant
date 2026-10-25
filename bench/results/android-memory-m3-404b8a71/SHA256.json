@@ -1,0 +1,13 @@
+{
+  "apk-manifest.txt.gz": "29d759d814f9e5044d26b830ee4e19f6d1f973311f1a8fefb53d4385119bef59",
+  "apk-permissions.txt": "390588a2643760d59f488a3e2253f28a0f0a85a33f8e7d03b37744cfca2302f4",
+  "archive-jvm.xml.gz": "d2af40061d15e5d0022fcfc095b6fad28b6c4b029ec045b73df53a8d95ecd3e3",
+  "archive-source-sha256.json": "77bcf99f7198d44577cd5f9710bdf8002d40fbe26e1d06ac0223ca6cb5f7b3ab",
+  "clean-build-summary.json": "2d36bb35aba229cd7e0c17281a1be6b22a730fde47fda2aee0e17a6f5b70aa11",
+  "clean-build.log.gz": "a6aaf8757ed98c4341c69b0e506c7b14203e20ee0099cb996d1ddf2e27ef0226",
+  "lint.xml.gz": "88aab9811e14c21b3db4458da7c03e980473671b27ef6378361894bd9e2c798c",
+  "qa-initial-compile-error.log.gz": "b255300979d2d208412ac9d40f79d88918c527d4885157f0df96053b2e272a6e",
+  "qa-jvm.xml.gz": "82fbed6e328a3f8a0af0494cc6df57161a57cc7721423060224946c2d6387c77",
+  "qa-probes.log.gz": "a920bef68919f1b8bf960f0e85cd38dca5fb53057c97c2b948e5c2f9beb5d37d",
+  "qa-summary.json": "44044cc3fc6cdb9cd667a16eac8b43bb0bd3673560a0c36a63bf0b1ab18052af"
+}

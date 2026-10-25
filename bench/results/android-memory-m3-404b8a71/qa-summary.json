@@ -1,0 +1,27 @@
+{
+  "pin": "404b8a71f107a6ecbf40300a58d39d49e269df5e",
+  "qa_jvm": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_jvm_seconds": 0.214,
+  "archive_manifest_unchanged": true,
+  "source_permissions_equal_base": true,
+  "activity_exported": "false",
+  "activity_exclude_from_recents": "true",
+  "read_only_source_counts_not_runtime_proof": {
+    "ShopMessagesClient": 0,
+    "openConnection(": 0,
+    "MemoryNoteStore.forApp": 1,
+    "FLAG_SECURE": 2,
+    "SecureFlagPolicy.SecureOn": 1,
+    "rememberSaveable": 1,
+    "Log.": 0,
+    "println(": 0
+  },
+  "known_E01": "PO finding acknowledged; not closed or re-reproduced by QA",
+  "device_runtime_adb_api_gpu": false,
+  "compile_probe_initial_error": "QA used Files.writeString absent from Android stub; changed owned probe to Files.write; base archive build already PASS"
+}
