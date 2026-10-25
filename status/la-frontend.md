@@ -382,3 +382,5 @@
 - 2026-10-25T08:54:51+07:00 — KHẨN ICUfix review-ready b600837102278eb246f1e5d410f8400440573602, APK846da84a67e06730062aa12d27eb1c27ddb4059c00683e2b16bbea2fd5278794,23504273byte; cleanbuild56s/311JVM0fail/lint0error9warning/testAPKđãbuild. ICUhost74 oldfail66305offset44/newPASS/23regexcompile. Gửilead+QA08:54 trước15phút, chờruntimelead; chưaadb/A06. Cây sạch;54a cũkhôngdùnglại đườngcáp.
 
 - 2026-10-25T08:56:36+07:00 — ICUfixb6008371 QAĐẠT source/hostICU/JVMfocused d7a0a8b259d44e87d2d353b1496a353543db13ab, đãđọcreport;14JVM0fail/19s,old66305offset44/new0,23regexcompile,app/testAPKfullSHAkhớp. QAđãbáolead; cây sạch/chờslotruntimelead, chưaA06/adb/tựcài. KhôngsuytoànđườngA4cápan toàn.
+
+- 2026-10-25T09:05:26+07:00 — Lead09:05 A4 BẮT ĐẦU run a4-20261025-0904, cap1000/GOđến11:04 trênA06, APK846da84a, voicePID1278933giữnguyên. HOLDmọiruntrảtiềnkhác/GPU tới leadkếtthúc; frontend chỉghiđiềuphối, khôngA06/server/API/GPU.

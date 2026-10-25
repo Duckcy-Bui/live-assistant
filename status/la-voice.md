@@ -497,3 +497,5 @@
 - 2026-10-25T08:56:57+07:00 — RESUME A06/GPU theo lead08:56 tới09:45: lead đã cài APKICU b600837/846da84a… QA d7a0a8b/instrument1PASS. CờQ6 còntrue600,/readytrue/reverse8771; đãamstartA2, báo lead ownerbấmnút5. ChờACKarmed, khôngđổiAPK/server.
 
 - 2026-10-25T08:57:24+07:00 — ACK ARMED xácnhận08:57:14 từXMLappteam A2 resumed=true, dòng Máy tính sẵn sàng ghi âm bài cáp +W01đãhiện; đãbáoleadngay. TạiACKaudio0tệp, khôngcoiarmedlàsaved. Ownerđọc30câu theoGOmới tới09:45, giữserverchoA4theolead.
+
+- 2026-10-25T09:05:48+07:00 — XONG bài30câu:30/30,WER40/379=10,55%,rejected0;30WAV600+manifestSHAc07a4761…; raw/score600bàngiaoQA. A4đangchạytheolead09:05:GIỮPID1278933/cáp,HOLDGPU/APIkhác;chưareplayQ6.
