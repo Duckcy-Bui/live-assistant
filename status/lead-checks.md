@@ -973,3 +973,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 09:55 cron: A06 mất nối (GO A4 tự hết 11:04); brain tách 3 lịch E2E fake khỏi suite mặc định; qa review Q6 report.
 - 10-25 10:04 watchdog: brain tìm test chậm/treo late_headers; A06 mất nối (GO A4 tự hết 11:04).
 - 10-25 10:05 cron: A06 mất nối; brain sửa fixture late_headers.
+- 10-25 10:15 cron: A06 mất nối; ứng viên Q7/Q8 (687c655) đang chạy CPU; QA: frame_hint chập chờn có sẵn trên main (39/40 dưới tải).
