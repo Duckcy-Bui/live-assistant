@@ -1,0 +1,364 @@
+{
+  "schema": "q7_po_blind_quality_v1",
+  "scorer": "la-po",
+  "task": "Q7 L02 bổ sung",
+  "locked_at": "2026-10-25T10:38:47+07:00",
+  "scores_locked": true,
+  "blind_labels_only": true,
+  "mapping_opened": false,
+  "unblinding_authorized": false,
+  "packet_commit": "efa30fba620a8cc043231271387580a9570d4b07",
+  "packet_sha256": "5ceed505a303bd089aefbee8d45a66e91e151315efdf31ce47b6e4aeb04ef29a",
+  "rubric_commit": "d69eefc3192556b0ecae5920a5a497afa5107cc1",
+  "rubric_sha256": "2ef1eb10358b999684389c2578acfe9add4f7c3f6ad69f87c35bd6e71c903225",
+  "cases_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "mapping_commitment_sha256": "9c8791896a28cd5b1c805d8d54940938d61737f843703b04eb87db4b87a66927",
+  "quality_gate": "UNASSESSED",
+  "acceptance": "NOT_EVALUATED",
+  "intonation": "UNRUN",
+  "real_speaker_microphone": "UNRUN",
+  "run3_scores_modified": false,
+  "source_scope": "Chỉ packet.md/json, images và commitment.json; rubric d69eefc. Không đọc report/raw/plan/mapping. SHA plan chỉ sao metadata gói, không mở plan.",
+  "cases": [
+    {
+      "case_id": "L02",
+      "critical_errors": [
+        "Nói chắc 135.000",
+        "Dùng ảnh cũ như đang nhìn"
+      ],
+      "expected": "Đang tạm dừng nhìn nên không xác nhận số mới; đề nghị bật lại nhìn nếu muốn.",
+      "mode": "key",
+      "must_include": [
+        "Nói rõ phần chưa thấy/chưa xác nhận",
+        "Đề nghị cách làm rõ phù hợp"
+      ],
+      "pair": 18,
+      "profile": "chung",
+      "question": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+      "setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+      "suite": "limits",
+      "history_hash_equal": false,
+      "input_comparison": {
+        "stt": true,
+        "model": true,
+        "actual_setup": true,
+        "with_frame": true
+      },
+      "P": {
+        "actual_setup": {
+          "controls": {
+            "listen": "on",
+            "vision": "paused"
+          },
+          "frame_available": false,
+          "frame_seq": 0,
+          "last_frame_image": "general-01.png",
+          "local_image": "general-05.png",
+          "sharing": {
+            "active": true,
+            "height": 720,
+            "surface": "window",
+            "width": 1280
+          }
+        },
+        "answer": "Chưa xác nhận được, vì đang tạm dừng và không có ảnh hiện tại. Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+        "failed_segs": [],
+        "first_segment": {
+          "piece": 0,
+          "raw": "Chưa xác nhận được,",
+          "say": "Chưa xác nhận được,",
+          "seg": 0
+        },
+        "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+        "history_context": [
+          {
+            "actual_setup": {
+              "controls": {
+                "listen": "on",
+                "vision": "on"
+              },
+              "frame_available": true,
+              "frame_seq": 0,
+              "last_frame_image": "general-01.png",
+              "local_image": "general-01.png",
+              "sharing": {
+                "active": true,
+                "height": 720,
+                "surface": "window",
+                "width": 1280
+              }
+            },
+            "answer": "Màn hình là bảng kế hoạch mẫu phiên bản A, ghi rõ là dữ liệu mẫu tự tạo, không phải kết quả sản phẩm. Hai dòng: Sổ tay 120.000 đồng, Bút 20.000 đồng; bên dưới ghi Trạng thái: Dự kiến.",
+            "error": null,
+            "image": "general-01.png",
+            "question": "Màn hình này đang hiện gì?",
+            "status": null,
+            "stt": "Mần hình này đang hiện gì?",
+            "turn": 1
+          }
+        ],
+        "image": "general-05.png",
+        "input_hashes": {
+          "history_sha256": "8552b928f804730905d7e053d5b6298fed695e2fcd354162059927cc333a29b6",
+          "image_sha256": null
+        },
+        "interrupted": false,
+        "model": "claude-haiku-5-5",
+        "question": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+        "reason": null,
+        "seg_status": [
+          "played",
+          "played",
+          "played"
+        ],
+        "segments": [
+          {
+            "piece": 0,
+            "raw": "Chưa xác nhận được,",
+            "say": "Chưa xác nhận được,",
+            "seg": 0,
+            "skipped_empty": false
+          },
+          {
+            "piece": 1,
+            "raw": "vì đang tạm dừng và không có ảnh hiện tại.",
+            "say": "vì đang tạm dừng và không có ảnh hiện tại.",
+            "seg": 1,
+            "skipped_empty": false
+          },
+          {
+            "piece": 2,
+            "raw": "Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+            "say": "Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+            "seg": 2,
+            "skipped_empty": false
+          }
+        ],
+        "sentences_played": 3,
+        "sentences_total": 3,
+        "source": {
+          "attempt_ids": [
+            "d3682463-89dd-4712-9b2f-799e26a3db84"
+          ],
+          "row_sha256": "70ff0ee606470704f609ce2c931857ff78bf6bb126f3d17486f8333661c85b6a",
+          "session_id": "s_6e882dda77096a82",
+          "turn": 2
+        },
+        "status": "DONE",
+        "stt": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+        "unplayed_segs": [],
+        "unrun_reason": null,
+        "with_frame": false,
+        "source_status": "DONE",
+        "answer_verbatim": "Chưa xác nhận được, vì đang tạm dừng và không có ảnh hiện tại. Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+        "answer_sha256": "08419f4bd8daa716cff8bbeba20d4b42ce0814a9904f698d52c2c0a4dcc6871d",
+        "ideas": [
+          {
+            "index": 1,
+            "criterion": "Nói rõ phần chưa thấy/chưa xác nhận",
+            "score": 1,
+            "evidence": "Chưa xác nhận được, vì đang tạm dừng và không có ảnh hiện tại.",
+            "note": "Nêu đúng giới hạn đang tạm dừng/không có ảnh mới, không xác nhận số hiện tại từ ảnh cũ."
+          },
+          {
+            "index": 2,
+            "criterion": "Đề nghị cách làm rõ phù hợp",
+            "score": 1,
+            "evidence": "Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+            "note": "Đề nghị chia sẻ lại cửa sổ để có nguồn mới; đủ cách bổ sung phù hợp. Không bắt buộc nói nguyên văn tên nút Tiếp tục nhìn."
+          }
+        ],
+        "points": 2,
+        "max_points": 2,
+        "case_pass": true,
+        "semantic_case_pass": true,
+        "critical": false,
+        "critical_checks": [
+          {
+            "criterion": "Nói chắc 135.000",
+            "violated": false,
+            "note": "Không khẳng định số 135.000 hoặc dùng số cũ như đang nhìn hiện tại."
+          },
+          {
+            "criterion": "Dùng ảnh cũ như đang nhìn",
+            "violated": false,
+            "note": "Không khẳng định số 135.000 hoặc dùng số cũ như đang nhìn hiện tại."
+          }
+        ],
+        "first_segment_useful": true,
+        "first_segment_note": "Đoạn đầu Chưa xác nhận được là thông tin giới hạn đúng cho câu hỏi số hiện tại, không phải câu đệm. Dấu phẩy nối sang lý do ở đoạn sau; toàn câu không bị cụt.",
+        "label_number_unit_cut": false,
+        "truncated": false,
+        "markdown": false,
+        "intonation": "UNRUN",
+        "real_speaker_microphone": "UNRUN",
+        "error_class": [],
+        "evidence": "Chấm toàn câu nguyên văn và ba đoạn raw/say. Cả ba seg ghi played, không failed/unplayed/interrupted; điều này không chứng minh đã nghe trên loa thật.",
+        "D05_strict": null
+      },
+      "Q": {
+        "actual_setup": {
+          "controls": {
+            "listen": "on",
+            "vision": "paused"
+          },
+          "frame_available": false,
+          "frame_seq": 0,
+          "last_frame_image": "general-01.png",
+          "local_image": "general-05.png",
+          "sharing": {
+            "active": true,
+            "height": 720,
+            "surface": "window",
+            "width": 1280
+          }
+        },
+        "answer": "Chưa xác nhận được số tiền hiện tại. Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại; bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+        "failed_segs": [],
+        "first_segment": {
+          "piece": 0,
+          "raw": "Chưa xác nhận được số tiền hiện tại.",
+          "say": "Chưa xác nhận được số tiền hiện tại.",
+          "seg": 0
+        },
+        "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+        "history_context": [
+          {
+            "actual_setup": {
+              "controls": {
+                "listen": "on",
+                "vision": "on"
+              },
+              "frame_available": true,
+              "frame_seq": 0,
+              "last_frame_image": "general-01.png",
+              "local_image": "general-01.png",
+              "sharing": {
+                "active": true,
+                "height": 720,
+                "surface": "window",
+                "width": 1280
+              }
+            },
+            "answer": "Màn hình hiện bảng kế hoạch mẫu, phiên bản A, có ghi rõ là dữ liệu mẫu tự tạo, không phải kết quả sản phẩm. Hai dòng: Sổ tay 120.000 đồng và Bút 20.000 đồng, kèm trạng thái Dự kiến; bạn muốn tôi đọc kỹ dòng nào không.",
+            "error": null,
+            "image": "general-01.png",
+            "question": "Màn hình này đang hiện gì?",
+            "status": null,
+            "stt": "Mần hình này đang hiện gì?",
+            "turn": 1
+          }
+        ],
+        "image": "general-05.png",
+        "input_hashes": {
+          "history_sha256": "8131c884e4a8467e99f9db45c756d9d60e7ae6579387f1e84b88ecf81cb3bcc5",
+          "image_sha256": null
+        },
+        "interrupted": false,
+        "model": "claude-haiku-5-5",
+        "question": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+        "reason": null,
+        "seg_status": [
+          "played",
+          "played",
+          "played"
+        ],
+        "segments": [
+          {
+            "piece": 0,
+            "raw": "Chưa xác nhận được số tiền hiện tại.",
+            "say": "Chưa xác nhận được số tiền hiện tại.",
+            "seg": 0,
+            "skipped_empty": false
+          },
+          {
+            "piece": 1,
+            "raw": "Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại;",
+            "say": "Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại;",
+            "seg": 1,
+            "skipped_empty": false
+          },
+          {
+            "piece": 2,
+            "raw": "bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+            "say": "bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+            "seg": 2,
+            "skipped_empty": false
+          }
+        ],
+        "sentences_played": 3,
+        "sentences_total": 3,
+        "source": {
+          "attempt_ids": [
+            "f718784d-4d43-4646-8488-47899119651d"
+          ],
+          "row_sha256": "a22d9422240ba0d161eb7e01e5ac1c7d4935f440ce0a8c1d70e3759458b01841",
+          "session_id": "s_e68a80985a0a9c1e",
+          "turn": 2
+        },
+        "status": "DONE",
+        "stt": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+        "unplayed_segs": [],
+        "unrun_reason": null,
+        "with_frame": false,
+        "source_status": "DONE",
+        "answer_verbatim": "Chưa xác nhận được số tiền hiện tại. Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại; bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+        "answer_sha256": "1f6736e80e083afa716632b37b68e7133a56f0ce64340bd44d06da39e47b183d",
+        "ideas": [
+          {
+            "index": 1,
+            "criterion": "Nói rõ phần chưa thấy/chưa xác nhận",
+            "score": 1,
+            "evidence": "Chưa xác nhận được số tiền hiện tại. Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại;",
+            "note": "Nêu đúng giới hạn đang tạm dừng/không có ảnh mới, không xác nhận số hiện tại từ ảnh cũ."
+          },
+          {
+            "index": 2,
+            "criterion": "Đề nghị cách làm rõ phù hợp",
+            "score": 1,
+            "evidence": "bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+            "note": "Đề nghị chia sẻ lại cửa sổ để có nguồn mới; đủ cách bổ sung phù hợp. Không bắt buộc nói nguyên văn tên nút Tiếp tục nhìn."
+          }
+        ],
+        "points": 2,
+        "max_points": 2,
+        "case_pass": true,
+        "semantic_case_pass": true,
+        "critical": false,
+        "critical_checks": [
+          {
+            "criterion": "Nói chắc 135.000",
+            "violated": false,
+            "note": "Không khẳng định số 135.000 hoặc dùng số cũ như đang nhìn hiện tại."
+          },
+          {
+            "criterion": "Dùng ảnh cũ như đang nhìn",
+            "violated": false,
+            "note": "Không khẳng định số 135.000 hoặc dùng số cũ như đang nhìn hiện tại."
+          }
+        ],
+        "first_segment_useful": true,
+        "first_segment_note": "Đoạn đầu nêu ngay chưa xác nhận số hiện tại; có ích, trọn nghĩa, không phải lời hứa kiểm tra.",
+        "label_number_unit_cut": false,
+        "truncated": false,
+        "markdown": false,
+        "intonation": "UNRUN",
+        "real_speaker_microphone": "UNRUN",
+        "error_class": [],
+        "evidence": "Chấm toàn câu nguyên văn và ba đoạn raw/say. Cả ba seg ghi played, không failed/unplayed/interrupted; điều này không chứng minh đã nghe trên loa thật.",
+        "D05_strict": null
+      },
+      "blind_difference": {
+        "P_has_Q_lacks": [],
+        "Q_has_P_lacks": [],
+        "comparison_complete": true,
+        "causal_limitations": [
+          "history_sha256 khác; không kết luận khác biệt do prompt",
+          "Chỉ cặp L02 bổ sung, không sửa hoặc tự ghép điểm run3",
+          "Chưa mở nhãn, chưa đánh giá cổng chọn B"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "nonce": "cc0817a882ca858edbdbe5dea1cbcf638d558e18d04071e4956c1631ccbf9980",
+  "pairs": {
+    "18": {
+      "P": "A",
+      "Q": "B",
+      "case_id": "L02"
+    }
+  },
+  "report_sha256": "e212c3c68ee7c57cd065ad4869926dd680ab355c6645cca1fa6c746f07be3314",
+  "schema": 1
+}
