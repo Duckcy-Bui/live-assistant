@@ -1430,3 +1430,9 @@ Bước tiếp: lead kiểm và gửi khi phù hợp; không tự thay câu tr�
 2026-10-25T15:28:43+07:00 — XONG next-phone-session-20261025-2.md:20 dòng/SHA256 7443aee205d9e53942d9e13ff212dc01f2a4eef8c10cd2dc2c77ebf72c2a55d5; giữ nguyên bản cũ SHA2bc3219b. Q9 đủ30câu/379từ+nhiệt T6.2b30phút cóUSB bắt buộc0đ; T6.2c tùy chọn30–60phút rútcáp/GOfile riêng/run-as→pin_nhiet_report.py, đợi gộp mốcgiờ và APK QA mới. Đã phân biệt APK M4 c38afa87 có sẵn/mặcđịnh tắt với trạng thái A06 chưakiểm; chưa trả lờiowner thì không bật nhớ/observe/hỏiđáp trảtiền. Chưa gửi owner/commit điều phối; không adb/API/GPU/test.
 
 Bước tiếp: lead cập nhật pin APK sau khi gộp schema giờ/tool, xác nhận cờ và hẹn owner; không coi bản nháp là GO. Nội dung dựa runbook T6.2b, APK QA lần2, PIN-NHIET và report tool/schema2 725f9d0a; chỉ đọc, không chạy lệnh. Kiểm file bằng wc -l/sha256sum ở cây chính; giữ bản cũ, lead commit.
+
+## 2026-10-25T15:34:41+07:00 — L-67, sẵn áp copy Q12 sau Q11
+
+2026-10-25T15:34:41+07:00 — NHẬN L-67 và CHUẨN BỊ Q12: đã đọc quyết định15:33 và nháp0b9ff3a7. Q10 giữ hiện tại; Q11 đồng ý nhưng vẫn cần GO; Q12 chỉ thử PC/web3000ms SAU Q11/khi lead báo, Android giữ. AM1–4 theo đề xuất (AM4=a), AO1=a/AO2=a hai bước/AO3=a/AO4=b/AO5=a; không tự bật cờ. Chưa sửa docs sản phẩm/config/UI hoặc gửi owner; không API/test/thiết bị.
+
+Bước tiếp khi lead báo: tạo nhánh từ main lúc đó, rà lại vị trí thực (không dùng số dòng cũ trong nháp), áp phần PC ở ui-copy.md/user-guide.md theo cấu hình lượt thử; giữ số động countdown/welcome, mẫu1500/5000ms và các5giây ghi WAV/con trỏ/ACK. Không đổi android-ui-copy/android-user-guide/APK/Google3500ms hoặc tự sửa config/web code. Bản nháp có cột PC/cáp nhưng L-67 lần này chỉ PC/web; không áp phần cáp Android. Kiểm diff/NFC/phạm vi và commit docs riêng khi được báo; hiện không có commit mới/không khôi phục GO từ quyết định này.

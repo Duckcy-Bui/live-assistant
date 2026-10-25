@@ -615,3 +615,5 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T15:27:23+07:00 — NGHỈ theo lead: tool/review pin đã nhận, chờ frontend review tool rồi lead gộp. Việc tiếp là review a11y frontend khi có hash; chưa bắt đầu, không test/build/probe hoặc mở việc mới.
 
 - 2026-10-25T15:32:39+07:00 — Nhận frontend review PC pin 502eeae3+725f9d0a ĐẠT nguồn/offline, review ee616d31577d798b091892e2bead0dfb18079186 (chỉ pick review). Reviewer báo tools207PASS+124sub và9probe; không phải lượt voice chạy lại. Wall lỗi/null vẫn issue/exit2 dù elapsed hợp lệ có thể tính độc lập. Không blocker; tiếp tục nghỉ chờ hash a11y.
+
+- 2026-10-25T15:35:44+07:00 — Nhận OWNER L-67: Q12 đồng ý thử PC3s, chỉ áp SAU Q11; chưa commit nhánh gộp. Dry-run patch f160ec87 trên bản sao config main 8b40bbc5 PASS, so TOML trong RAM chỉ5000→3000; config thật vẫn5000/SHA0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda. Không test/model/API/GPU/adb/runtime; chờ lead Q11 xong.

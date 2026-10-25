@@ -690,3 +690,7 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 ## 2026-10-25T15:32:07+07:00 — Review PC voice xong; chốt a11y
 - PC candidate502eeae3+725f9d0a ĐẠT nguồn/offline. la-review-pin-report HEADreview/probeee616d31577d798b091892e2bead0dfb18079186, report android/tools/reviews/PIN-PC-FRONTEND-REVIEW.md. Chỉpick1commitreview, khôngpickcandidatequa review.207tools+124sub/1,52s,9probe/0,04s/0fail-skip. Cólimitwallinvalidnull+issue/exit2 vẫn cóelapsedrate nếuelapsedhợplệ, theoPCguidekhôngphảidòngv2validhoàntoàn.
 - A11y source5b4119cc đã xongarchive/JVM432/0fail-skip,full lint0err9warn51s,selectedlint0err3warn23s tại /tmp/la-frontend-a11y-5b4119cc;3warnởTextViewkéoKhungNoiđãkếthừa,khôngsửacửchỉgiảclick. Đangtạoreport/SHA đểgửilead. KhôngAPI/adb/GPU/hog/cài/mainmerge.
+
+## 2026-10-25T15:35:00+07:00 — A11y ghép main cóM4, kiểm cuối
+- Phát hiện mainfe76486e đãgộpM4(cec0318b) tronglúcreviewPC. Rebase a11y lênfe764 (khôngcherrypick), conflictGhiChu giữnguyên M4/nguồnTựghi/cổng20/token, thêm layout/semantics. Commitnay3b10554e Main/Cài đặt,544691d4 GhiM3,3141dedd lintdocs,14618158 overlay48,bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae GhiM4. Khôngmainmerge/freezeQ11theoL67; khôngmởflag/API.
+- Archivecuối /tmp/la-frontend-a11y-bfc712cb đang full JVM/assemble/lint; tiếp lint riêng rồireportSHA. Bản5bM3chỉ432PASS vàfull0err9warn/selected0err3warn đãsupersededbởiM4base. Sourcea11y gồm4unitcontrast, cònfont200/TalkBackA06UNRUN.

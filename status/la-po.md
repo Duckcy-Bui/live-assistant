@@ -868,3 +868,5 @@
 - 2026-10-25T15:28:22+07:00 — BẮT ĐẦU next-phone-session-20261025-2.md: giữ bản cũ, Q9+nhiệt bắt buộc0đ; tùy chọn pin rút cáp30–60phút/GO đo riêng. APK M1–M4 đã QA build, mốc giờ pin chờ gộp/build; chỉ docs, không thiết bị/API/test.
 
 - 2026-10-25T15:28:43+07:00 — XONG next-phone-session-20261025-2.md:20 dòng/SHA256 7443aee205d9e53942d9e13ff212dc01f2a4eef8c10cd2dc2c77ebf72c2a55d5; giữ nguyên bản cũ SHA2bc3219b. Q9 đủ30câu/379từ+nhiệt T6.2b30phút cóUSB bắt buộc0đ; T6.2c tùy chọn30–60phút rútcáp/GOfile riêng/run-as→pin_nhiet_report.py, đợi gộp mốcgiờ và APK QA mới. Đã phân biệt APK M4 c38afa87 có sẵn/mặcđịnh tắt với trạng thái A06 chưakiểm; chưa trả lờiowner thì không bật nhớ/observe/hỏiđáp trảtiền. Chưa gửi owner/commit điều phối; không adb/API/GPU/test.
+
+- 2026-10-25T15:34:41+07:00 — NHẬN L-67 và CHUẨN BỊ Q12: đã đọc quyết định15:33 và nháp0b9ff3a7. Q10 giữ hiện tại; Q11 đồng ý nhưng vẫn cần GO; Q12 chỉ thử PC/web3000ms SAU Q11/khi lead báo, Android giữ. AM1–4 theo đề xuất (AM4=a), AO1=a/AO2=a hai bước/AO3=a/AO4=b/AO5=a; không tự bật cờ. Chưa sửa docs sản phẩm/config/UI hoặc gửi owner; không API/test/thiết bị.
