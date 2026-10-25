@@ -20,26 +20,26 @@ ROOT=Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture
-def approved():
+def approved(request):
     # Không dùng data/ hoặc HOME thật.
     with tempfile.TemporaryDirectory(dir=ROOT) as td:
         root=Path(td);(root/'status').mkdir()
         cfg=load_config(ROOT/'config/config.toml')
         cfg=replace(cfg,main_root=root,cost={**cfg.cost,'ledger_path':str(root/'ledger.db')})
-        plan,_=build_plan(ROOT)
+        plan,_=build_plan(ROOT,study=getattr(request,'param',None))
         plan=entry.execution_plan(plan,port=18770,settle_s=[0,30,120],pricing=PRICING,
             pricing_raw=PRICING_BYTES,config=cfg,output=root/'report-20261025.json',fence=root/'fence-20261025.json')
         (root/'plan.json').write_bytes(canonical(plan));(root/'price.json').write_bytes(PRICING_BYTES)
         doc=dict(task='T5.70',decision='GO',approved_by='la-lead',
             day=datetime.now().astimezone().date().isoformat(),plan_sha256=plan['sha256'],
-            max_run_vnd=2000,max_arm_vnd=1000,go_ref='OFFLINE FIXTURE NOT GO')
+            max_run_vnd=plan['max_run_vnd'],max_arm_vnd=plan['max_arm_vnd'],go_ref='OFFLINE FIXTURE NOT GO')
         def publish(doc):
             raw=canonical(doc);path=root/'go.json';path.write_bytes(raw);path.chmod(0o600)
             sha=digest(raw);(root/'status/lead-checks.md').write_text('T5.70 GO-SHA256: '+sha+'\n')
             return sha
         sha=publish(doc)
         args=['--run','--root',str(ROOT),'--pricing',str(root/'price.json'),'--plan',str(root/'plan.json'),
-            '--max-run-vnd','2000','--max-arm-vnd','1000','--go-file',str(root/'go.json'),
+            '--max-run-vnd',str(plan['max_run_vnd']),'--max-arm-vnd',str(plan['max_arm_vnd']),'--go-file',str(root/'go.json'),
             '--go-sha256',sha,'--output',str(root/'report-20261025.json'),
             '--fence',str(root/'fence-20261025.json'),'--clean-before']
         yield SimpleNamespace(root=root,cfg=cfg,plan=plan,doc=doc,publish=publish,args=args,sha=sha)
@@ -98,11 +98,12 @@ def test_invalid_go_or_inputs_no_parent_ledger_key_http(approved,case):
     if case in ('exists','hardlink'):assert (f.root/'report-20261025.json').read_text()=='OLD EVIDENCE'
 
 
+@pytest.mark.parametrize('approved',[None,'q11'],indirect=True)
 def test_exact_go_only_reaches_parent_dispatch_and_is_reverified(approved):
     f=approved;seen=[]
     async def fake_parent(cfg,pricing_path,plan_path,plan,approval,output,**kw):
         assert plan['harness_llm_override']=={'hedge_enabled':False}
-        assert plan['max_run_vnd']==2000 and plan['max_arm_vnd']==1000
+        assert plan['max_run_vnd']==f.doc['max_run_vnd'] and plan['max_arm_vnd']==f.doc['max_arm_vnd']
         assert approval.verify(plan,f.doc['day'])==f.doc
         seen.append((output,kw['fence']))
         return {'financial_finalization':{'state':'SNAPSHOTS_COMPLETE','run_error':None}}

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 166.336,
+  "blocked_attempts": [],
+  "scope": "brain CPU, ASGI/SSE/mic/TTS fixture; không chứng minh GPU/cache hit/latency thật",
+  "real_key_reads": 0,
+  "real_HTTP": 0,
+  "real_GPU": 0
+}

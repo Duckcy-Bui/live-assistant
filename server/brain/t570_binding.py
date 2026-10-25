@@ -51,7 +51,12 @@ class RuntimeBinding:
             else:
                 setting=self.settings[arm]
                 brain=deepcopy(config.brain);brain['cache_system_prompt']=setting['cache_system_prompt']
-                selected_config=replace(config,brain=brain)
+                if 'max_output_tokens' in setting:
+                    cap=setting['max_output_tokens']
+                    brain['policy']={**brain.get('policy',{}),'max_output_tokens':cap}
+                    selected_config=replace(config,brain=brain,policy=replace(config.policy,max_output_tokens=cap))
+                else:
+                    selected_config=replace(config,brain=brain)
                 prefixes=tuple(p.system_prompt for p in catalogs[arm].profiles.values()) if setting['cache_system_prompt'] else ()
                 self.prefixes[arm]=prefixes
                 # Inject the B prefix BEFORE provider construction. No key read here.
@@ -176,6 +181,10 @@ class RuntimeBinding:
                     if prefix is None:
                         self.budget.stop('condition_cache_prefix_missing')
                         raise ValueError('condition_cache_prefix_missing')
+                if self.settings is not None and 'max_output_tokens' in self.settings[arm]:
+                    if kwargs.get('max_tokens')!=self.settings[arm]['max_output_tokens']:
+                        self.budget.stop('condition_output_cap_mismatch')
+                        raise ValueError('condition_output_cap_mismatch')
                 image = kwargs.get('image')
                 self.payloads.append(dict(attempt_id=rid,arm=arm,case_id=pair['case_id'],session_id=ctx.id,
                     model=model,max_tokens=kwargs.get('max_tokens'),

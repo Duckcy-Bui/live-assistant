@@ -1,0 +1,145 @@
+{
+  "scope": "SOURCE_CPU_FIXTURE_ONLY_NOT_GO",
+  "base_revision": "8993ec13",
+  "candidate_parent": "9311fcb36ce8b30b4f4af09a3e826a4c67cd27c1",
+  "selected": {
+    "study": "q11",
+    "BCH_max_tokens": 240,
+    "B2_max_tokens": 320,
+    "max_arm_vnd": 1250,
+    "max_run_vnd": 2500
+  },
+  "tests": {
+    "full_brain": {
+      "passed": 783,
+      "skipped": 4,
+      "subtests": 3194,
+      "seconds": 166.16,
+      "audit": []
+    },
+    "focused_cli_budget_correction": {
+      "passed": 37,
+      "seconds": 13.93,
+      "audit": []
+    },
+    "initial_batch": {
+      "passed": 139,
+      "failed": 1,
+      "subtests": 41,
+      "seconds": 86.46,
+      "reason": "new test assumed per-arm high-water; fixed test, no production money change"
+    },
+    "first_full": {
+      "passed": 782,
+      "failed": 1,
+      "skipped": 4,
+      "subtests": 3194,
+      "seconds": 192.76,
+      "reason": "candidate docstring changed historical source SHA; comment restored without modifying historical artifact"
+    }
+  },
+  "fake_schedule": {
+    "state": "complete",
+    "payloads": 50,
+    "targets": 42,
+    "preludes": 6,
+    "warmups": 2,
+    "posts": 50,
+    "readiness": 44,
+    "output_usage": "Synthetic 241 for B2 /10 for BCH; not real model output",
+    "token_counts": {
+      "BCH": {
+        "common_Q8_20": {
+          "expected": 20,
+          "observed": 20,
+          "known": 20,
+          "above_240": 0
+        },
+        "extra_C04": {
+          "expected": 1,
+          "observed": 1,
+          "known": 1,
+          "above_240": 0
+        }
+      },
+      "B2": {
+        "common_Q8_20": {
+          "expected": 20,
+          "observed": 20,
+          "known": 20,
+          "above_240": 20
+        },
+        "extra_C04": {
+          "expected": 1,
+          "observed": 1,
+          "known": 1,
+          "above_240": 1
+        }
+      }
+    },
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false,
+      "speech_pending": false,
+      "draft_pending": false,
+      "voice_pending": false
+    },
+    "settle_offsets": [
+      0.0,
+      30.0,
+      120.0
+    ],
+    "fixture_ledger_vnd": "118.218750",
+    "fixture_shop_delta_vnd": "118.218750"
+  },
+  "runtime_source_identical_to_fake_schedule": {
+    "server/brain/t570_study.py": "1469a546b519bddf10358b19db611e63788e1a3f1dfe5f3f401351bf72bedb39",
+    "server/brain/t570_binding.py": "78dc934443a3fb78bc4af2f67840acc0ced3e166b0c6dec3a92e7cbf551995d9",
+    "server/brain/t570_plan.py": "d80e900cb77810df5ae2edbbdc44ee71440151057280771859923478498bb75b",
+    "server/brain/t570_preflight.py": "51e78295efb5610560a6543c4a92d1f6cc0bb93fa05927315b46724e39c7f463",
+    "server/brain/t570_cli.py": "eb4329c523a317bea1e1078f3a3eb723a67475dfb92fd27c4ac11a08ad0577a8",
+    "server/brain/t570_analysis.py": "03b3d2a2e5b691afe4de186c104f9391dbeec976d17e90435bb30a07e5d9ae0f",
+    "server/brain/t581_analysis.py": "92ea31aaf0ff10686b88838fcacd69b2dd6454fc82afa1480abec35301b1fcae",
+    "server/brain/t581_candidate.py": "80e96d5f8e2c262c079241c6f0ee03691d06374d34e5b063bf70547db1c053e8",
+    "server/brain/t570_budget.py": "ed11ce391906a24addd9bcdcb5b6410ef2e3598bfb63944e8a655367f1887bb8",
+    "server/brain/t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+    "server/brain/t570_entrypoint.py": "cdc231096afe63fac754c4138f54480e5e3eced826e1cfe09356b1a8d371b290",
+    "server/brain/runner_t570.py": "0e762fcae350b8894d20d4c4d3b9aa2eafedc1952970e859e2a05db7ba2e7dd4"
+  },
+  "source_sha256": {
+    "server/brain/conftest.py": "a06e50a5fb1f48da8ef426952f16233a8d7446187b14c22f42bb78caf7db6560",
+    "server/brain/reviews/check_q11_binding_offline.py": "fc7a7131bdcdcd3fcf31caf25a2b401b692005b8ee99718ec9da2357d7f73552",
+    "server/brain/t570_analysis.py": "03b3d2a2e5b691afe4de186c104f9391dbeec976d17e90435bb30a07e5d9ae0f",
+    "server/brain/t570_binding.py": "78dc934443a3fb78bc4af2f67840acc0ced3e166b0c6dec3a92e7cbf551995d9",
+    "server/brain/t570_cli.py": "eb4329c523a317bea1e1078f3a3eb723a67475dfb92fd27c4ac11a08ad0577a8",
+    "server/brain/t570_plan.py": "d80e900cb77810df5ae2edbbdc44ee71440151057280771859923478498bb75b",
+    "server/brain/t570_preflight.py": "51e78295efb5610560a6543c4a92d1f6cc0bb93fa05927315b46724e39c7f463",
+    "server/brain/t570_study.py": "1469a546b519bddf10358b19db611e63788e1a3f1dfe5f3f401351bf72bedb39",
+    "server/brain/t581_analysis.py": "92ea31aaf0ff10686b88838fcacd69b2dd6454fc82afa1480abec35301b1fcae",
+    "server/brain/test_q11_binding.py": "eb5ea3b1431b91ce7787569b3e2f196f7761ab098ad9b7aa09325b68aef4c300",
+    "server/brain/test_q11_candidate.py": "1c740c1baff4d803c19ba68645bf0c5e709ab1bce96740a2f378baaf6d8558df",
+    "server/brain/test_t570_cli_enabled.py": "a64bb05fd26f12387c8bee198a1dad3a31358ad42fc321885cebc78878865a77",
+    "server/brain/test_t570_full_schedule.py": "322ac5f1952f2f9f6e48f1f65255d5518a8afb85911d00f6bb8315cffe9e1cba"
+  },
+  "historical_75row_sha256": "918e617d9cba72639865863eaeaca65c0fed9d0097eebc4ee1366dfec3dc0849",
+  "real_key_reads": 0,
+  "real_HTTP": 0,
+  "real_GPU": 0,
+  "real_adb": 0,
+  "commands": [
+    "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.brain.reviews.check_q11_binding_offline",
+    "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.brain.reviews.check_q11_binding_offline --full-brain"
+  ],
+  "artifacts": {
+    "fake50-result.json.gz": "3cfe46b634d1793e5cd18ebcd8802a897b4fdb4f480f5ab9bcb6c5a9882f8229",
+    "fake50-summary.json": "fa180135718620bfd9e3b32cde5308027d74f6bed43894a35d3f6f59a503a571",
+    "focused-correction.log.gz": "5e0f8ea1dde8b892c98c9512d25e65bf2e6b697155b8b715f186df982b875eef",
+    "full-brain-audit.json": "7773cc57c4909f3891e9f5db9c04e696dd4707462d5fc664aeb9ead176d81e00",
+    "full-brain-before-comment-fix.log.gz": "d2517fa2b262ba5332c949349f5c3a6f8f4cfd5e28a4fd423bc844b9c2a4dce2",
+    "full-brain-final.log.gz": "76dd5c05b8231e9b087a09ae3e1226e62e5c5f208fa76ca13725ef2c3ad82eb4",
+    "full-brain-junit.xml.gz": "aa5c0dd53637ce18956a919c4a1d162bee8dd34a856f8445888a5c43fb02c5e5",
+    "initial-batch.log.gz": "dc02b9c39a296dc3d3df4fe4d785f20f5361d004161b7308e7a094b718d4b856"
+  }
+}

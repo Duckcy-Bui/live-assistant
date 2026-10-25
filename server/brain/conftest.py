@@ -10,7 +10,7 @@ import pytest
 
 def pytest_addoption(parser):
     parser.addoption('--run-l63-schedules', action='store_true', default=False,
-                     help='Chạy thêm ba lịch tích hợp fake 69/Q7/Q8 (khoảng 2 phút).')
+                     help='Chạy thêm các lịch tích hợp fake 69/Q7/Q8/Q11 (khoảng 3 phút).')
 
 
 def pytest_configure(config):

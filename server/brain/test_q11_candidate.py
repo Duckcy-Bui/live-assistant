@@ -82,6 +82,11 @@ class Q11Tests(unittest.TestCase):
    for field in ('system_sha256','image_sha256','input_bound_min','input_bound_max'):self.assertEqual(a[field],b[field])
    for field in ('reserve_min_vnd','reserve_max_vnd'):self.assertEqual(Decimal(b[field])-Decimal(a[field]),Decimal('1.3'))
   expected=json.loads((HERE/'reviews/Q11-PLAN-BOUNDS.json').read_text());expected.pop('audit_blocked_attempts')
+  # Keep the reviewed design artifact immutable; runtime preflight gained Q11 dispatch.
+  path='server/brain/t570_preflight.py'
+  old=subprocess.check_output(['git','show','9311fcb3:'+path],cwd=ROOT)
+  self.assertEqual(expected['source_sha256'][path],digest(old))
+  expected['source_sha256'][path]=digest((ROOT/path).read_bytes())
   self.assertEqual(report,expected)
 
 class Q11ProviderTests(unittest.IsolatedAsyncioTestCase):

@@ -13,12 +13,20 @@ def limits(study=None):
     if study is None:return 2000,1000,('A','B')
     if study=='q7':return 932,468,('A','B')
     if study=='q8':return 3000,1000,('B','BC','BCH')
+    if study=='q11':return 2500,1250,('BCH','B2')
     raise ValueError('study_invalid')
 
 
 def definition(study):
     _,_,names=limits(study)
     if study is None:raise ValueError('study_required')
+    if study=='q11':
+        from .t581_candidate import PO_COMMIT,B2_HASHES
+        return dict(schema=1,id=study,conditions={
+            'BCH':dict(prompt='B',cache_system_prompt=True,stt_hint_ms=250,max_output_tokens=240),
+            'B2':dict(prompt='B2',cache_system_prompt=True,stt_hint_ms=250,max_output_tokens=320)},
+            shared_lock=False,order_seed=58111,payload_count=50,po_commit=PO_COMMIT,
+            b2_text_sha256=dict(B2_HASHES),common_case_count=20,separate_case='C04')
     return dict(schema=1,id=study,conditions={n:dict(
         prompt='A' if n=='A' else 'B',cache_system_prompt=n in ('BC','BCH'),
         stt_hint_ms=250 if n=='BCH' else 0) for n in names},
@@ -33,6 +41,16 @@ def layout(study):
         p=next(p for p in pairs if p['case_id']=='L02')
         p['order']=['B','A']
         return [p],[]
+    if study=='q11':
+        selected=[p for p in pairs if p['mode']=='key']
+        selected.append(dict(next(p for p in pairs if p['case_id']=='C04'),mode='key'))
+        orders=[['BCH','B2'] if n%2==0 else ['B2','BCH'] for n in range(21)]
+        random.Random(58111).shuffle(orders)
+        for n,(p,order) in enumerate(zip(selected,orders)):
+            p.update(pair=n,order=order,comparison='extra_C04' if p['case_id']=='C04' else 'common_Q8_20')
+        w=next(p for p in pairs if p['case_id']=='D02')
+        return selected,[{**deepcopy(w),'pair':-1-i,'mode':'key','prelude':False,
+            'arm':arm,'scored':False} for i,arm in enumerate(('BCH','B2'))]
     if study!='q8':raise ValueError('study_invalid')
     pairs=[p for p in pairs if p['mode']=='key']
     orders=list(itertools.permutations(('B','BC','BCH')))
@@ -78,17 +96,27 @@ def warmups(plan):
     return [plan['warmup']] if plan.get('warmup') is not None else []
 
 
-def apply_study(plan,catalogs,name):
+def apply_study(plan,catalogs,name,*,root=None):
     plan.update(study=definition(name),warmup=None)
     plan['pairs'],plan['warmups']=layout(name)
     plan['max_run_vnd'],plan['max_arm_vnd'],_=limits(name)
     settings=conditions(plan)
-    selected={n:catalogs[s['prompt']] for n,s in settings.items()}
-    plan['catalogs']={n:deepcopy(plan['catalogs'][s['prompt']]) for n,s in settings.items()}
+    if name=='q11':
+        from .t581_candidate import candidate_catalogs
+        from .t570_plan import digest
+        if root is None:raise ValueError('q11_root_required')
+        selected=candidate_catalogs(root)
+        plan['catalogs']={n:{k:digest(p.system_prompt.encode()) for k,p in cat.profiles.items()} for n,cat in selected.items()}
+    else:
+        selected={n:catalogs[s['prompt']] for n,s in settings.items()}
+        plan['catalogs']={n:deepcopy(plan['catalogs'][s['prompt']]) for n,s in settings.items()}
     return selected
 
 
 def catalogs_for_plan(root,spec,plan):
     from .t570_plan import catalogs
+    if validate_study(plan)=='q11':
+        from .t581_candidate import candidate_catalogs
+        return candidate_catalogs(root)
     base=catalogs(root,spec)
     return {n:base[s['prompt']] for n,s in conditions(plan).items()}

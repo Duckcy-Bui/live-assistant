@@ -80,6 +80,9 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
     async def test_q8_72_payloads_through_real_entrypoint(self):
         await self.run_schedule('q8')
 
+    async def test_q11_50_payloads_through_real_entrypoint(self):
+        await self.run_schedule('q11')
+
     async def run_schedule(self,study=None):
         from dataclasses import replace
         from types import SimpleNamespace
@@ -115,7 +118,8 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
             body=json.loads(request.content);posted.append(body)
             events=[{'type':'message_start','message':{'usage':{'input_tokens':100,'output_tokens':0}}},
                     {'type':'content_block_delta','delta':{'type':'text_delta','text':'Câu trả lời giả. '}},
-                    {'type':'message_delta','usage':{'output_tokens':10}}, {'type':'message_stop'}]
+                    {'type':'message_delta',**({'delta':{'stop_reason':'end_turn'}} if study=='q11' else {}),
+                     'usage':{'output_tokens':241 if study=='q11' and body['max_tokens']==320 else 10}}, {'type':'message_stop'}]
             raw=''.join('data: '+json.dumps(e,ensure_ascii=False)+'\n\n' for e in events)
             return httpx.Response(200,headers={'content-type':'text/event-stream'},content=raw.encode())
         def provider(**options):
@@ -186,7 +190,7 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                  'financial_finalization':result.get('financial_finalization')}
         (evidence/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
         self.assertEqual(result['state'],'complete',summary)
-        expected={None:(1,8,60,69,61),'q7':(0,2,2,4,2),'q8':(3,9,60,72,63)}[study]
+        expected={None:(1,8,60,69,61),'q7':(0,2,2,4,2),'q8':(3,9,60,72,63),'q11':(2,6,42,50,44)}[study]
         for observed,wanted in zip((len(result['warmup_results']),len(result['prelude_results']),
                 len(result['results']),len(completed),len(result['readiness_checks'])),expected):
             self.assertEqual(observed,wanted)
@@ -209,15 +213,16 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
             if row['case_id']=='L03':
                 self.assertIs(row['resumed'],True)
                 self.assertIs(row['no_new_frame_after_resume'],True)
-        self.assertTrue(all(b['model']=='claude-haiku-5-5' and b['max_tokens']==240 for b in posted))
+        self.assertTrue(all(b['model']=='claude-haiku-5-5' for b in posted))
+        if study!='q11':self.assertTrue(all(b['max_tokens']==240 for b in posted))
 
         if study is not None:
             for body,payload in zip(posted,result['request_payloads']):
                 marker=isinstance(body['system'],list)
-                self.assertEqual(marker,payload['arm'] in ('BC','BCH'))
+                self.assertEqual(marker,payload['arm'] in ('BC','BCH','B2'))
                 if marker:
                     self.assertEqual(sum('cache_control' in b for b in body['system']),1)
-                    self.assertIn('Câu đầu chỉ một mệnh đề có ích',body['system'][0]['text'])
+                    self.assertIn('Câu đầu nêu ngay đáp án' if payload['arm']=='B2' else 'Câu đầu chỉ một mệnh đề có ích',body['system'][0]['text'])
                     self.assertTrue(payload['cache_prefix_sha256'])
             l02=[r for r in result['results'] if r['case_id']=='L02']
             self.assertTrue(l02)
@@ -235,3 +240,20 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual({v.vad.stt_hint_ms for v in voice_configs},{0,250})
                 self.assertEqual(result['paired_latency']['expected_triples'],20)
                 self.assertEqual(set(self.exp.budget.arms),{'B','BC','BCH'})
+
+            if study=='q11':
+                self.assertEqual(set(self.exp.budget.arms),{'BCH','B2'})
+                self.assertEqual({v.vad.stt_hint_ms for v in voice_configs},{250})
+                self.assertIn(('C04','key'),cache_keys)
+                for body,payload in zip(posted,result['request_payloads']):
+                    self.assertEqual(body['max_tokens'],320 if payload['arm']=='B2' else 240)
+                    self.assertEqual(payload['max_tokens'],body['max_tokens'])
+                for row in result['results']:
+                    self.assertTrue(row['stt_metadata']['stt_hint_used'])
+                analysis=result['paired_latency']
+                self.assertEqual(analysis['common_Q8_20']['all']['expected'],20)
+                self.assertEqual(analysis['extra_C04']['expected'],1)
+                self.assertEqual(analysis['output_tokens']['counts']['B2']['common_Q8_20']['above_240'],20)
+                self.assertEqual(analysis['output_tokens']['counts']['B2']['extra_C04']['above_240'],1)
+                self.assertEqual(len(analysis['output_tokens']['attempts']),50)
+                self.assertTrue(all(e['stop_reason']=='end_turn' for e in result['attempt_trace'] if e['type']=='attempt_end'))

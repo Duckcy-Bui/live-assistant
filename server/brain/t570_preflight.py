@@ -71,7 +71,7 @@ def schedule(plan, cases):
                 image=('general-01.png' if target['id']=='L02' else target['image']) if pair['suite']=='limits' else target['previous_image']
                 add(pair,arm,'prelude',{**target,'id':'previous-image','image':image,'question':PREVIOUS_QUESTION})
             add(pair,arm,'scored',target)
-    expected={'q7':[2,2],'q8':[24,24,24],None:[35,34]}[study]
+    expected={'q7':[2,2],'q8':[24,24,24],'q11':[25,25],None:[35,34]}[study]
     if [sum(r['arm']==a for r in result) for a in conditions(plan)]!=expected:
         raise ValueError('preflight_schedule_changed')
     return result
@@ -110,6 +110,7 @@ async def build_preflight(config, plan, catalogs, pricing_raw):
     rows=[]
     for scheduled in schedule(plan,cases):
         case=scheduled['case'];arm=scheduled['arm'];profile=catalogs[arm].get(case['profile'])
+        max_tokens=conditions(plan)[arm].get('max_output_tokens',config.policy.max_output_tokens)
         has_prelude=scheduled['kind']=='scored' and case['id'] in {'C05','G05','L02','L03'}
         no_frame=scheduled['kind']=='scored' and case['id'] in {'L01','L02','L03'}
         image=None if no_frame else jpeg(config.root/'tests/fixtures/g2'/case['image'],'a')
@@ -117,10 +118,10 @@ async def build_preflight(config, plan, catalogs, pricing_raw):
         p=await payload(config,profile,case,image,previous=has_prelude,history=low)
         def bound(h):return request_input_bound(p['prompt'],p['system'],image,h)
         def reserve(h):return Decimal(reserve_request(rate,p['prompt'],p['system'],image,h,
-                                        config.policy.max_output_tokens,config.cost['credit_to_vnd']))
+                                        max_tokens,config.cost['credit_to_vnd']))
         lo,hi=reserve(low),reserve(high)
         rows.append({k:v for k,v in scheduled.items() if k!='case'} | dict(
-            profile=profile.id,model=model,group=groups[model],max_tokens=config.policy.max_output_tokens,
+            profile=profile.id,model=model,group=groups[model],max_tokens=max_tokens,
             prompt=p['prompt'],system_sha256=digest(p['system'].encode()),
             image=None if image is None else case['image'],image_sha256=None if image is None else digest(image),
             history_basis='prelude_answer_unknown_context_utf8_bound' if has_prelude else 'empty_new_session',

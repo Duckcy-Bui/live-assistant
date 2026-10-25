@@ -157,7 +157,10 @@ def build_plan(root, *, study=None):
             'source_code_pins': source_code_pins(root), 'live_binding_reviewed': False}
     if study is not None:
         from .t570_study import apply_study
-        cats=apply_study(plan,cats,study)
+        cats=apply_study(plan,cats,study,root=root)
+        if study=='q11':
+            name='server/brain/t581-b2.json'
+            plan['pins'][name]=digest((root/name).read_bytes())
     plan['sha256'] = digest(canonical(plan))
     return plan, cats
 

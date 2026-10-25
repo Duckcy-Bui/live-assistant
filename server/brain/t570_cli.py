@@ -95,7 +95,7 @@ def parser():
     mode.add_argument('--prepare',action='store_true')
     mode.add_argument('--run',action='store_true')
     mode.add_argument('--child',action='store_true',help=argparse.SUPPRESS)
-    p.add_argument('--study', choices=('q7','q8'), help='Chỉ dùng với --prepare; run lấy study đã ghim trong plan')
+    p.add_argument('--study', choices=('q7','q8','q11'), help='Chỉ dùng với --prepare; run lấy study đã ghim trong plan')
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     p.add_argument('--pricing',type=Path,required=True)
     p.add_argument('--plan',type=Path,required=True)
@@ -119,7 +119,7 @@ def main(argv=None):
         raise ValueError('live_entrypoint_closed_pending_review_GO')
     if args.study is not None and not args.prepare:raise ValueError('study_only_at_prepare')
     # --run caps are checked against the signed plan in load_inputs before I/O.
-    max_run,max_arm,_=limits(args.study) if args.prepare else (3000,1000,())
+    max_run,max_arm,_=limits(args.study) if args.prepare else (3000,1250,())
     if not 0<args.max_run_vnd<=max_run or not 0<args.max_arm_vnd<=max_arm:
         raise ValueError('experiment_cap_invalid')
     if args.prepare:

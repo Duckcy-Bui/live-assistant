@@ -48,6 +48,9 @@ def pair_metrics(a, b, review):
 
 
 def summarize(report, *, pair_review=None):
+    if report['plan'].get('study',{}).get('id')=='q11':
+        from .t581_analysis import summarize_q11
+        return summarize_q11(report,pair_review=pair_review)
     if report['plan'].get('study',{}).get('id')=='q8':
         return summarize_conditions(report,pair_review=pair_review)
     pair_review=pair_review or {}
