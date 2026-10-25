@@ -1170,3 +1170,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:16 po rà A5 observe 641737c5 + AO1–AO5 (chưa gửi); 3 điểm → brain plan v2 sau E01–E04.
 - 10-25 15:16 watchdog: po → owner-pending v2 (+AO1–5); qa → APK main sau M4 + bảng cờ.
 - 10-25 15:22 GỘP T6.5c M4 tự viết ghi chú → main 5b225aea: frontend c11167bf/97ccbfee/020c007e/1a5cfc31, po copy a112039e (lead giải xung đột §6.7/§6.8 giữ cả hai, không mất dòng main) + rà 1c30eb45, qa 49d7d677. 6 bộ 0 FAILED; Gradle 444 JVM/lint OK, APK c38afa87. Cờ nhớ TẮT. po owner-pending v2 6a021648 (Q10–12, AM1–4, AO1–5).
+- 10-25 15:25 brain E01–E04 ứng viên 684f0b2f (PC+Kotlin, v3 139 nguồn); tác động PC: note cũ có nhãn mới bị ẩn → qa review, cần báo owner trước gộp.
+- 10-25 15:25 cron: brain plan A5 v2, voice tool pin/review pin-time, frontend a11y, qa APK→E01–E04, po chờ; A06 không nối; owner hỏi tình hình 15:2x, đã gửi tóm tắt + câu hỏi.
