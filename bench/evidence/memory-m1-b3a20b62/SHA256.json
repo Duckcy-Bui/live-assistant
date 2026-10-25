@@ -1,0 +1,17 @@
+{
+  "candidate": "b3a20b62ebad288a7ffd10bcec1fa7d0176e296c",
+  "files": {
+    "bench/T6.5c-M1-b3a20b62-REVIEW.md": "cef40b93ca180d460a117de9736ecd9f16d630bf05fbc6fbb0bcffc51b086cea",
+    "bench/evidence/memory-m1-b3a20b62/archive.json": "ca7f2f71957e6a14543a8b858b377ea12d4f726735d785985b4f1b940e8cfc77",
+    "bench/evidence/memory-m1-b3a20b62/audit.json": "b19da1b0cf254e4b21f684c93ccb63bc9b12e399fc09b9c63f6f2c73c090d989",
+    "bench/evidence/memory-m1-b3a20b62/build.json": "a7085970eb204b80da5fd2a335c7531b7a406842510caa6a2c4b659b820068db",
+    "bench/evidence/memory-m1-b3a20b62/pristine-build.log.gz": "ae3d2147e606950cddcb2dd24256bfaa01952d9ccef7c6ecbb0e190f7f650f86",
+    "bench/evidence/memory-m1-b3a20b62/pristine-junit.json.gz": "484379464ce0fe1dcc1ecdbc4f2e817230c7447596ee84239e904ecc59ebc81c",
+    "bench/evidence/memory-m1-b3a20b62/review-probes-junit.json.gz": "4958b006fb11e46fe07fed77b222a2aa21d0575e882dc73d8bda92a5cd91ac68",
+    "bench/evidence/memory-m1-b3a20b62/review-probes.log.gz": "018cdf65b5b9394b1959d04c3e9e96d0581a5c6cc58d646d0d0c6fc387b6e536",
+    "bench/fixtures/memory-m1/VoiceMemoryM1ReviewTest.kt": "a14946527884ed4348f311d755bc880a4f437b93124cd2dfe0d2da583c0b63be",
+    "bench/fixtures/memory-m1/VoiceMemoryOwnedFdReviewTest.kt": "78db041906c54325c820e16a70e89502dbc2afab3321c87ce327d97e76f5fef7",
+    "bench/fixtures/memory-m1/make_borrowed_fd_probe.py": "a4ad59956e26f7cda587d74dc44c0821d29260aa30754d2a3ea9793c71bc7376",
+    "bench/fixtures/memory-m1/make_owned_fd_probe.py": "f0db6c4fa8bd5e4fbbffb03b0e43d778c1642a5d4aacf9bac93d54b09bc0296c"
+  }
+}

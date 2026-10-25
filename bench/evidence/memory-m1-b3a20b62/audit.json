@@ -1,0 +1,63 @@
+{
+  "candidate": "b3a20b62ebad288a7ffd10bcec1fa7d0176e296c",
+  "parent": "8b47ee86e1e1c17496fd6b70469e3d288471aae7",
+  "candidate_files_unchanged_in_archive": true,
+  "source_hashes": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/AndroidNoteFiles.kt": "590681dffc8f397107374d82d779d6726a8d1b60ca584103dce21c07e8d7ead7",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "bbf0e519bc132825cd8dd2acff0bb4b68fe6670e26dfe3a009c8afdf584910d3",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "0b5e120a587ead3582c883070d1b395905ada292e76ca8f7f3b7f913c9aae4e5",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/NoteFiles.kt": "ba4c04c8e60a4b2f9d463331bd6b622ed04d469cda51f7bc77fdd7055abbcbfd",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/OwnedNoteDescriptor.kt": "2c461806b3390a1d210f8860c84e7ea2c02fa0c8c9fcf0046c4e5a9450e74d85",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/README.md": "8fe0a25958246672267e416d49aad0cc57e4a6f81db7293c42bf58b8cb01200b",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/JvmNoteFiles.kt": "d8acd8dc66b036d07a02a8acc2f6312080233d5d184d5174d1afd9ef25723f4a",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemoryNoteStoreTest.kt": "e6dceb1f96e36f4af8f8e049e9b523589a64e96f378a8c2b3fbae31095cc61f0",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemorySchemaTest.kt": "7f084aa7615ba4a0e16edd389c5d266f94f03a1326260d8d6949ea794f976920",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/OwnedNoteDescriptorTest.kt": "08f237a0ce6d468d12b47909b40d3db0c02c91d7876f73b6678ec8fa51957993",
+    "android/app/src/test/resources/brain/memory-note-v1.json": "1273e3b536aa8fbfb13776bd27059aead9214dc03ec4ef2d7c70a6e6fbca6914",
+    "android/tools/sinh_mau_memory_note.py": "30aaaafede2dadc8279bf4bc0d8afbe705db436c875f00e1e3a30bec151d8a29",
+    "server/brain/reviews/ANDROID-MEMORY-M1-FD-FIX.md": "da8d875ae195715e40bae2e1d84d7ea3d4badd4a2193a96d781c4ccc6f9d270d",
+    "server/brain/reviews/ANDROID-MEMORY-M1.md": "715ab5a3f02d56eafdf67f0e3628807837344704e7ff811fb6874fd6c0814e3b",
+    "server/brain/reviews/android-memory-m1-fd/evidence.json": "dc7fe8253b63823e4af47d2f1942b3c31163a30dff02ad038e0874635cefd758",
+    "server/brain/reviews/android-memory-m1-fd/final.log.gz": "32a50a2a064926713468b2ea99e928936fdb39060b2b58bbe597170b556eef97",
+    "server/brain/reviews/android-memory-m1-fd/junit.json.gz": "98940965e842c77e6327b7962fee4ec59f29cfa1ddc419065d0e71419fb794c8",
+    "server/brain/reviews/android-memory-m1-fd/negative.log.gz": "1000187761543048c47363dfcc21a8a8a9fb943bde26ec76b01dd140cc2b054d",
+    "server/brain/reviews/android-memory-m1-fd/negative.xml.gz": "2b0e797e0d02575a23256ac193f9420d309e11e955c9a96c3fd75d2398a36f43",
+    "server/brain/reviews/android-memory-m1/evidence.json": "d183f7006d5b5bf6b23ca373aae129ca471a9d8451d481ad5d12f944de298a6b",
+    "server/brain/reviews/android-memory-m1/junit.json.gz": "9fc385c2a7a96ba76f558ea5ecfa70d80bb97fe6edaf404448a2f2112f85ae07",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-final.log.gz": "63c90305d7fa27f3d6a2dd148f9d7c05474f3973df87e390c65fbc0823583c8e",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-final2.log.gz": "75938dd20ac819070d20b92bebbf601bee9c2e99a41661b312476a136554583a",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused.log.gz": "0b1df3e46d855da223ad2bf9d60d0d2d61b7c714cb33063bae9ef146d40b49d1",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused2.log.gz": "65393fe75df1618de0362fcfa6cb7a40a5d9a862cd22c6675385a430ccffdc7b",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused3.log.gz": "9f8800186b61c29cd2b24c0a66b9368c0aaf31fbfc8934aa798b05bf7621d81a",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-full.log.gz": "e7b9e3d8c5f0de66e075a80e6a1a252baf62067dd1d8ae5eb8c5d8c215c0081f"
+  },
+  "store_schema_interface_unchanged_from_parent": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "bbf0e519bc132825cd8dd2acff0bb4b68fe6670e26dfe3a009c8afdf584910d3",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "0b5e120a587ead3582c883070d1b395905ada292e76ca8f7f3b7f913c9aae4e5",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/NoteFiles.kt": "ba4c04c8e60a4b2f9d463331bd6b622ed04d469cda51f7bc77fdd7055abbcbfd"
+  },
+  "review_probe": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "author_ownership_tests_from_full_run": {
+    "name": "vn.live.assistant.brain.memory.OwnedNoteDescriptorTest",
+    "tests": "5",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-25T06:44:26",
+    "hostname": "duckcy-LOQ-15IAX9",
+    "time": "0.004"
+  },
+  "source_locked_body_sha256": "89be4f6040c625aabb1a6073e4d966f6c2eea1166545e789206af5667913de37",
+  "source_android_adapter_sha256": "590681dffc8f397107374d82d779d6726a8d1b60ca584103dce21c07e8d7ead7",
+  "closed_after_stream_and_reacquired_lock_before_fd_close": true,
+  "android_runtime": false,
+  "adb": false,
+  "paid_api": false,
+  "gpu": false,
+  "verdict": "DAT_SOURCE_JVM_P2_CLOSED"
+}

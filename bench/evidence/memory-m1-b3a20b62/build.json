@@ -1,0 +1,15 @@
+{
+  "pristine_jvm": {
+    "tests": 380,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pristine_build_log_tail": [
+    "",
+    "BUILD SUCCESSFUL in 11s",
+    "43 actionable tasks: 43 executed"
+  ],
+  "review_apk_sha256": "c711641181c5d3e683be210b8501365a2821c4576bc6201d7701bde40a119e21",
+  "installed": false
+}
