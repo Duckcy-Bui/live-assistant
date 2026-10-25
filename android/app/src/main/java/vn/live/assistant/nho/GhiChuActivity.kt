@@ -69,7 +69,8 @@ private fun ManNho(activity: GhiChuActivity) {
     val scope = rememberCoroutineScope()
     var model by remember { mutableStateOf<KhoMan?>(null) }
     var profile by remember { mutableStateOf("chung") }
-    var listing by remember { mutableStateOf<NoteListing?>(null) }
+    var docDanhSach by remember { mutableStateOf(DocDanhSachGhiChu()) }
+    val listing = docDanhSach.ketQua
     var selected by remember { mutableStateOf<NoteRead?>(null) }
     var edit by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf<NoteContent?>(null) }
@@ -86,18 +87,29 @@ private fun ManNho(activity: GhiChuActivity) {
             try { action() }
             catch (e: CancellationException) { throw e }
             catch (e: NoteError) {
+                if (baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
                 if (e.code == "master_disabled") { masterNow = false; edit = false; draft = null }
                 message = CauNho.loi(e.code, model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile,
                     baoDangLam == CauNho.DANG_LUU)
             }
-            catch (_: Exception) { message = if (baoDangLam == CauNho.DANG_LUU) CauNho.LOI_LUU else CauNho.LOI_DOC }
+            catch (_: Exception) {
+                if (baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
+                message = if (baoDangLam == CauNho.DANG_LUU) CauNho.LOI_LUU else CauNho.LOI_DOC
+            }
             finally { busy = false }
         }
     }
     fun boChon() { selected = null; draft = null; edit = false; token = null; model?.controller?.huyXoa() }
     suspend fun tai(p: String) {
-        val rows = withContext(Dispatchers.IO) { model!!.controller.danhSach(p) }
-        listing = rows
+        val yeuCau = docDanhSach.batDau(p)
+        docDanhSach = yeuCau // Bỏ kết quả cũ TRƯỚC khi chờ I/O.
+        try {
+            val rows = withContext(Dispatchers.IO) { model!!.controller.danhSach(p) }
+            docDanhSach = docDanhSach.thanhCong(yeuCau, rows)
+        } catch (e: Exception) {
+            docDanhSach = docDanhSach.thatBai(yeuCau)
+            throw e
+        }
     }
     LaunchedEffect(Unit) {
         chay {
@@ -123,7 +135,7 @@ private fun ManNho(activity: GhiChuActivity) {
         if (m != null) {
             if (!masterNow) Text(CauNho.CHUA_MO)
             for (p in m.profiles) OutlinedButton(enabled = !busy && p.id != profile, onClick = {
-                boChon(); listing = null; profile = p.id; message = null
+                boChon(); docDanhSach = docDanhSach.batDau(p.id); profile = p.id; message = null
                 chay { tai(p.id) }
             }) { Text(p.ten) }
             Text(CauNho.hoSo(ten), style = MaterialTheme.typography.titleLarge)
@@ -140,7 +152,7 @@ private fun ManNho(activity: GhiChuActivity) {
                     })
                 }
                 if (selected == null) {
-                    if (rows.notes.isEmpty()) Text(CauNho.RONG)
+                    if (!busy && docDanhSach.hienRong) Text(CauNho.RONG)
                     for (n in rows.notes) OutlinedButton(enabled = !busy, onClick = {
                         chay {
                             val read = withContext(Dispatchers.IO) { m.controller.xem(profile, n.id) }
