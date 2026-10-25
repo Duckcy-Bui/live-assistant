@@ -1,0 +1,21 @@
+{
+  "base": "762d531d41530192f2b9f619a91d2c20a925de17",
+  "changed_files": [
+    "server/brain/reviews/FRAME-HINT-FIXTURE-REVIEW.md",
+    "server/brain/reviews/frame-hint-fixture/cpu-guard.py.txt",
+    "server/brain/reviews/frame-hint-fixture/evidence.json",
+    "server/brain/reviews/frame-hint-fixture/frame.log.gz",
+    "server/brain/reviews/frame-hint-fixture/load-probe.py.txt",
+    "server/brain/reviews/frame-hint-fixture/property.log.gz",
+    "server/brain/test_frame_hint.py"
+  ],
+  "frame_source_sha256": "d6261ddb0a22cedc9c3d0e223e920308484d0d3ab1ffca4621c41553e130d7db",
+  "lead_180_500s_hang": "OPEN",
+  "owner_40_pass_not_qa_count": true,
+  "owner_artifact_hashes_verified": 4,
+  "peer": "97313c985d81f66254e6355eb69164a79ca18b54",
+  "production_or_shared_session_changed": false,
+  "sqlite_root": "OPEN",
+  "status": "PASS",
+  "unchanged_original_test_bodies": 8
+}
