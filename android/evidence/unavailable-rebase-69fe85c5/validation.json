@@ -1,0 +1,72 @@
+{
+  "source_pin": "69fe85c5834f8d8b2e8a230a77234dd71af1c06d",
+  "base_main": "75750d199c28ec71122948b442a79319946c6bca",
+  "branch": "la-android-unavailable-rebase",
+  "rebased_commit_map": [
+    {
+      "original": "a6041ff205039584b4148d87c0eb60736a7c0a31",
+      "rebased": "5d61ac87d79b238154b6860269ab21addb31cf0f"
+    },
+    {
+      "original": "113a2dd49943e3fdf59cc1fed34afb6f33e484fc",
+      "rebased": "76766ea83c441a430a079984a7f2081f9b23e66b"
+    },
+    {
+      "original": "eed937a964c7d2aa2b7f96a901ee6c3114936d89",
+      "rebased": "8faa858601a1aba3c5092fdbb97ae61557455707"
+    },
+    {
+      "original": "15d710d1377319beddafb5ee263585be626c54d4",
+      "rebased": "9e77752799a34fddb8a51061ded0eb0b1b050a76"
+    },
+    {
+      "original": "2e310d2aef893a2da7028b2eee994ae9f02a575b",
+      "rebased": "90e29f1c096d58208d9a9e8f2b70d71fbfdce1f0"
+    },
+    {
+      "original": "3f764fa8bb1c9965b6b4806b2f0eea8eee4fb5b0",
+      "rebased": "69fe85c5834f8d8b2e8a230a77234dd71af1c06d"
+    }
+  ],
+  "copy_po": "0e830b88cb42772fe2c5b409528f33e091a90df0",
+  "persistent_validation_root": "/home/duckcy/work/live-assistant/.worktrees/la-android-unavailable-rebase/android/build/validation-unavailable-rebase-69fe85c5-20261025",
+  "full_jvm": {
+    "suites": 67,
+    "tests": 487,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full_gradle_seconds": 67,
+  "lint": {
+    "Warning": 9,
+    "Information": 1
+  },
+  "qa_post_revoke": {
+    "source_commit": "c64fd6bb9dcac102aec46d82485c116a7ac88e3e",
+    "source_sha256": "8cd944ba59ec199443daacb755a9eeb4e55345fb4f644d58e6a759302ad03bd1",
+    "bytes_unchanged": true,
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 11,
+    "junit_seconds": "3.613",
+    "task_was_executed_not_up_to_date": true
+  },
+  "apk": {
+    "path": "/home/duckcy/work/live-assistant/.worktrees/la-android-unavailable-rebase/android/build/validation-unavailable-rebase-69fe85c5-20261025/archive/android/app/build/outputs/apk/debug/app-debug.apk",
+    "size_bytes": 23983094,
+    "sha256": "31b919bf94fb303c9857243e9be662195118aa803677aa19ee85843702eb497f",
+    "dex_classes": {
+      "Lvn/live/assistant/trogiup/MauTroNang;": true,
+      "Lvn/live/assistant/nho/XacNhanXoaGhiChu;": true
+    },
+    "manifest_equal_main_75750d19": true,
+    "tar_sha256": "ac7585a4b2adc23239a878418dd371d9e5bcc5cf220800493031433af66180c8"
+  },
+  "history_17h30_probe": "TIMELINE_REPORTED_TO_LEAD_NOT_USED_AS_POST_REVOKE_PROOF",
+  "runtime_device": "UNRUN",
+  "api_key_adb_gpu_hog_used": false,
+  "main_merged": false
+}

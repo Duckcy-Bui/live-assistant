@@ -1,0 +1,37 @@
+{
+  "source_pin": "69fe85c5834f8d8b2e8a230a77234dd71af1c06d",
+  "base_main": "75750d199c28ec71122948b442a79319946c6bca",
+  "a11y_other_files_equal_to_main": {
+    "MainActivity.kt": true,
+    "caidat/CaiDatActivity.kt": true,
+    "bimat/NutXoaKeyHaiBuoc.kt": true,
+    "chup/KhungNoi.kt": true,
+    "trogiup/MauTroNang.kt": true
+  },
+  "core_equal_to_brain_15d710d1": {
+    "brain/memory/MemoryNoteStore.kt": true,
+    "brain/memory/MemorySchema.kt": true,
+    "nho/QuanLyGhiChu.kt": true
+  },
+  "ui_helpers_equal_to_2e310d2a": {
+    "CauNho.kt": true,
+    "DanhSachGhiChu.kt": true,
+    "DocDanhSachGhiChu.kt": true,
+    "TaoGhiChu.kt": true
+  },
+  "GhiChu_a11y_markers": {
+    "safeDrawingPadding().imePadding()": true,
+    "isTraversalGroup = true": true,
+    "Role.Switch": true,
+    "onCheckedChange = null": true,
+    "clearAndSetSemantics": true,
+    "heading()": true,
+    "LiveRegionMode.Polite": true,
+    "heightIn(min = 56.dp)": true
+  },
+  "GhiChu_48dp_modifiers_base": 16,
+  "GhiChu_48dp_modifiers_merged": 17,
+  "archive_source_files_equal": true,
+  "archive_source_file_count": 222,
+  "GhiChu_sha256": "64e516a4d55e452614a4bfc53be4522baa948b7b25381a2c244f70ebf4de2c8a"
+}

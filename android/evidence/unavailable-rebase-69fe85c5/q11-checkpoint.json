@@ -1,0 +1,35 @@
+{
+  "reason": "LEAD_Q11_GO_HOLD",
+  "at": "2026-10-25T17:30:42.087869+07:00",
+  "pid": 88638,
+  "phase_before_stop": {
+    "phase": "qa",
+    "load_start": [
+      2.14697265625,
+      2.31005859375,
+      2.388671875
+    ],
+    "start": "2026-10-25T17:30:11.834286+07:00",
+    "command": [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=2",
+      ":app:testDebugUnitTest",
+      "--tests",
+      "vn.live.assistant.nho.QaAndroidRetentionTest"
+    ],
+    "q11_state_at_start": "LEAD_WAITING_FOR_FRONTEND_TO_FINISH_BEFORE_GO",
+    "state": "COMPLETED",
+    "pid": 88638,
+    "returncode": 0,
+    "load_end": [
+      2.3583984375,
+      2.35009765625,
+      2.40087890625
+    ],
+    "end": "2026-10-25T17:30:20.232058+07:00",
+    "elapsed_seconds": 8.398
+  },
+  "action": "NO_RUNNING_OWNED_PHASE"
+}

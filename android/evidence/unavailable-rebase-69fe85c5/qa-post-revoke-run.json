@@ -1,0 +1,29 @@
+{
+  "phase": "qa_post_revoke",
+  "load_start": [
+    1.6298828125,
+    1.70703125,
+    2.1005859375
+  ],
+  "start": "2026-10-25T17:36:35.692243+07:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.nho.QaAndroidRetentionTest"
+  ],
+  "q11_state_at_start": "REVOKED_BY_LEAD_MAIN_D78023AF",
+  "state": "COMPLETED",
+  "pid": 97391,
+  "returncode": 0,
+  "load_end": [
+    2.22216796875,
+    1.83203125,
+    2.13720703125
+  ],
+  "end": "2026-10-25T17:36:47.625593+07:00",
+  "elapsed_seconds": 11.933
+}

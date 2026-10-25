@@ -1,0 +1,30 @@
+{
+  "phase": "full",
+  "load_start": [
+    0.87451171875,
+    1.484375,
+    2.130859375
+  ],
+  "start": "2026-10-25T17:28:03.017356+07:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "clean",
+    ":app:assembleDebug",
+    ":app:testDebugUnitTest",
+    ":app:lintDebug"
+  ],
+  "q11_state_at_start": "FREEZE_BEFORE_GO",
+  "state": "COMPLETED",
+  "pid": 85017,
+  "returncode": 0,
+  "load_end": [
+    5.26318359375,
+    2.7236328125,
+    2.5185546875
+  ],
+  "end": "2026-10-25T17:29:11.209844+07:00",
+  "elapsed_seconds": 68.192
+}
