@@ -1,0 +1,97 @@
+{
+  "verdict": "PASS_OFFLINE_AUDIT",
+  "pin": "65854e5131086b3b1326459fc664d181978def70",
+  "artifact_sha256": {
+    "data/t570/20261025-103754-l63-q8-preflight/result-q8-20261025.json": "729c94e1c66acb003a16e893bb90997cac686149521f45cc82c062b7b426f36d",
+    "data/t570/20261025-103754-l63-q8-preflight/plan-final.json": "97a11930b2aefc848c8f99dbe7cddebb4e51d61a15cce21e73a479e9e521c478",
+    "data/t570/20261025-103754-l63-q8-preflight/pricing.raw.json": "eea1e6c92e34352f1aff229f5178158b294ce969f3f75fa5ac5c9ae7224820c3",
+    "data/t570/20261025-160557-l65-q11-run2-preflight/result-q11-run2-20261025.json": "3795be6c3b0f31e669ce1ae0734d7ba00ec3625cee4b754bbda16dc217a94f6f",
+    "data/t570/20261025-160557-l65-q11-run2-preflight/plan-final.json": "5f82eccabae3d3b29d8fdaa39d5caea6298528b64e953220acedbb2b3a4bac1e",
+    "data/t570/20261025-160557-l65-q11-run2-preflight/pricing.raw.json": "9ccfc3c5ee9d373c1d649b117aad5f660dddfde25e7eeab37e7f484bdd0804f7",
+    "data/t570/20261025-161749-l65-q11-run3-preflight/result-q11-run3-20261025.json": "8a5f6be3b874d3e3c68515832cb304ea9ef4184aa1a089647082756e07715c3f",
+    "data/t570/20261025-161749-l65-q11-run3-preflight/plan-final.json": "bb5166821fc41c94acefbe859523890f746b2cc5e227001d6f77accc10c2a745",
+    "data/t570/20261025-161749-l65-q11-run3-preflight/pricing.raw.json": "c1439df2d2b1b615b37e14fc4759f8d69ab36547c1e62f7706b95987a44327bd",
+    "data/t570/20261025-172436-l65-q11-run4-preflight/result-q11-run4-20261025.json": "3d3595b7cea77361514357603f84d351a4e80562619615ae575efbec48561234",
+    "data/t570/20261025-172436-l65-q11-run4-preflight/plan-final.json": "5d74cfa6619d25965901ca7683b53edff7dcc4621c50b16898a6284d648ff90b",
+    "data/t570/20261025-172436-l65-q11-run4-preflight/pricing.raw.json": "bd0510bdd0ff1b3e1eb8fae74aeb5047a1c22f5906f25b4233426450d19e0f6b"
+  },
+  "unique_selected_bodies": 13,
+  "runs": {
+    "Q8": {
+      "attempts": 72,
+      "headers_ms": {
+        "p50": 2550.3698510037793,
+        "p90": 5293.880093201733
+      },
+      "unknown_count": 0,
+      "unknown_vnd": "0",
+      "ledger_vnd": "450.30537500",
+      "shop_vnd": "450.339500",
+      "no_header_attempts": []
+    },
+    "Q11-2": {
+      "attempts": 5,
+      "headers_ms": {
+        "p50": 2967.9385225099395,
+        "p90": 3600.3102441958617
+      },
+      "unknown_count": 1,
+      "unknown_vnd": "25.17531250",
+      "ledger_vnd": "74.18043750",
+      "shop_vnd": "53.202500",
+      "no_header_attempts": [
+        "800cb685-7e05-4c78-b2af-8d8ca25a203b"
+      ]
+    },
+    "Q11-3": {
+      "attempts": 1,
+      "headers_ms": null,
+      "unknown_count": 1,
+      "unknown_vnd": "23.35531250",
+      "ledger_vnd": "23.35531250",
+      "shop_vnd": "4.049500",
+      "no_header_attempts": [
+        "ddaa21de-c797-41df-a9b7-39872eccae3e"
+      ]
+    },
+    "Q11-4": {
+      "attempts": 1,
+      "headers_ms": null,
+      "unknown_count": 1,
+      "unknown_vnd": "23.35531250",
+      "ledger_vnd": "23.35531250",
+      "shop_vnd": "4.0494999999993500",
+      "no_header_attempts": [
+        "d89f37bf-1e73-4983-955b-f659e5a8c711"
+      ]
+    }
+  },
+  "d02_bch_derived_body_sha256": "a9f0d073542b407c93d4e2d96016082224e1e3f3f87b75f3d73b9dc79d786984",
+  "d02_bch_body_bytes": 80581,
+  "q11_totals_vnd": {
+    "shop": "61.3014999999993500",
+    "ledger": "120.89106250",
+    "unknown_retained": "71.88593750",
+    "known": "49.00512500"
+  },
+  "readonly_ledger_confirmed_unknown": {
+    "800cb685-7e05-4c78-b2af-8d8ca25a203b": {
+      "status": "unknown",
+      "amount_vnd": "25.17531250",
+      "reserved_vnd": "25.17531250"
+    },
+    "ddaa21de-c797-41df-a9b7-39872eccae3e": {
+      "status": "unknown",
+      "amount_vnd": "23.35531250",
+      "reserved_vnd": "23.35531250"
+    },
+    "d89f37bf-1e73-4983-955b-f659e5a8c711": {
+      "status": "unknown",
+      "amount_vnd": "23.35531250",
+      "reserved_vnd": "23.35531250"
+    }
+  },
+  "tcp_tls_body_sent_per_attempt": "UNMEASURED",
+  "attribution_to_shop": "UNPROVEN",
+  "qa_GET_POST_key_GPU_ADB": false
+}
