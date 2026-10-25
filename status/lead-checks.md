@@ -964,3 +964,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 09:04 bài cáp 30 câu (Q9+Q6): 30/30 có chữ, WER 40/379 = 10,55% (chưa đạt ≤10%), rejected 0; code 10,00/nestwidget 19,61/viet-tai-lieu 7,87/chung 3,41; 30 WAV 600 lưu (manifest c07a4761…). A4 bắt đầu: run a4-20261025-0904, usage-before 117,2948 cents 09:04:26, GO cap 1000 đặt trên A06; APK 846da84a… (chỉ khác 54a74b09 ở regex GhiAmBaiCap, viewer không đổi → dùng hiệu chỉnh ảnh 15/15 hôm qua, cổng ảnh vẫn tính từng request). HOLD mọi run trả tiền khác.
 - 10-25 09:05 cron: A4 đang chạy trên A06 (lead giữ máy, voice giữ /stt).
 - 10-25 09:08 bench/results/a4-run/ đưa vào .git/info/exclude: wer.json/conversation.json chứa lời owner thật — KHÔNG commit.
+- 10-25 09:15 cron: A06 nối; A4 GO đặt, chưa có phiên; voice giữ /stt.
