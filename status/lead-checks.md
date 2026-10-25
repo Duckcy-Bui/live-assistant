@@ -1292,3 +1292,4 @@ T5.70 GO-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781
 - 10-25 18:35 watchdog: brain finalizer Q11 lượt 5; khác chờ (sau release sẽ giao phân tích/chấm mù).
 T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a
 - 10-25 18:35 Q11 lượt 5 REVOKE + release (6737094c đọc đủ, dry → apply SLOT_RELEASED). Đối soát lead: shop 18:35:37 = 145,8438 cents; Δ 10,6482 = 346,07đ = ledger 346,03đ (−0,01%). Q11 tổng shop 61,30 + 346,07 = 407,37đ. Ngày ≈1.490đ thật. MỞ BĂNG main.
+- 10-25 18:36 cron: brain ghim/phân tích Q11 lượt 5, qa review O2, po chờ gói mù, voice/frontend chờ; A06 không nối.
