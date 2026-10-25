@@ -1,12 +1,12 @@
 # A4 sáng — lead thao tác PC, owner thao tác điện thoại
 
-Đối chiếu main `bd07637d`; đây là hướng dẫn, chưa cấp GO/slot A06. Chỉ chạy khi lead chốt bản, quỹ/headroom, cùng key/ngày và các cổng chuẩn bị; không dùng dữ liệu cá nhân.
+Đã rà main `2fec5871`; [L-63 Q1](../decisions.md) duyệt A4 trần 1.000đ. Chỉ chạy khi lead cấp GO/slot A06 riêng, chốt bản, quỹ/headroom, cùng key/ngày và các cổng chuẩn bị; không dùng dữ liệu cá nhân.
 
 1. Lead làm từ cây main sạch của lượt: `cd /home/duckcy/work/live-assistant`; ghim `git rev-parse HEAD`, cấu hình/giá/bộ ảnh/rubric và APK cuối, không đổi bản giữa buổi.
 2. Lead đặt `A4_SERIAL` đúng máy được giao, `A4_RUN_ID` mới và `A4_DIR` tuyệt đối trong repo cho buổi mới; tạo thư mục 0700/tệp 0600, không tái dùng file cũ; `umask 077` cho toàn bộ lệnh sau.
 3. Chuẩn bị shell: `export ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21`; `ADB="$ANDROID_HOME/platform-tools/adb"`.
-4. Build/kiểm bản main: `./android/gradlew -p android --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`.
-5. Owner mở khóa, bật USB debugging và cho phép đúng PC; lead ghi HEAD/SHA/giờ và QA vào hồ sơ: `sha256sum android/app/build/outputs/apk/debug/app-debug.apk`; sau khi lead giao lượt cài, `"$ADB" -s "$A4_SERIAL" install -r android/app/build/outputs/apk/debug/app-debug.apk`; không gỡ app/key.
+4. APK lead ghim: `A4_APK=/home/duckcy/work/live-assistant/.worktrees/la-android-cap-audio/android/app/build/outputs/apk/debug/app-debug.apk`, SHA256 `54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad`, nguồn app6033e62b trùng main. Nếu build lại main: `./android/gradlew -p android --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`; đặt A4_APK sang APK vừa build và ghim lại SHA/QA trước cài.
+5. Owner mở khóa, bật USB debugging và cho phép đúng PC; lead ghi commit nguồn APK + main PC/SHA/giờ và QA vào hồ sơ: `sha256sum "$A4_APK"`; sau khi lead giao lượt cài và SHA khớp pin, `"$ADB" -s "$A4_SERIAL" install -r "$A4_APK"`; không gỡ app/key.
 6. Team nối cáp/Whisper theo [hướng dẫn cáp](android-cap-guide.md), giữ stt_hint tắt, không mở máy chủ thứ hai; chỉ dùng giọng Google offline trên điện thoại.
 7. Trước GO: hoàn tất bài WER owner đủ 30 câu ở A2 riêng (không model), QA lưu `wer.json` đúng schema [tool A4](../../bench/ANDROID-A4-TOOL.md); dừng bài A2 trước phiên A4.
 8. Trên đúng APK cuối, tắt khung nổi, xác nhận hiệu chỉnh 0đ đủ 15 ảnh theo [android-a4-cases.md](android-a4-cases.md); thiếu bằng chứng setup thì chưa mở lượt model.
