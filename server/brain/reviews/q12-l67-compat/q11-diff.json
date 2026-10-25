@@ -1,0 +1,8 @@
+{
+  "only_difference_before_l67_normalization": [
+    "/source_sha256/config/config.toml"
+  ],
+  "historical_config_sha256": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+  "current_config_sha256": "bd3e5ea7e3b611fd620389a6ab7115994cd2472c6048eb2c0f8a60fe494473b9",
+  "rows_and_totals_equal": true
+}

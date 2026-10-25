@@ -1,0 +1,21 @@
+{
+  "controls": [
+    {
+      "control": "comment_only",
+      "rejected": true,
+      "guard_line": 98
+    },
+    {
+      "control": "other_cap",
+      "rejected": true,
+      "guard_line": 98
+    },
+    {
+      "control": "endpoint_not_L67",
+      "rejected": true,
+      "guard_line": 98
+    }
+  ],
+  "source_config_unchanged": true,
+  "runtime": "CPU_fixture_only"
+}

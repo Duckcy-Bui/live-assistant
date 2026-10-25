@@ -1,0 +1,107 @@
+[
+  {
+    "file": "after.txt.gz",
+    "raw_sha256": "2f67617376fc42845dfffcb37999f0ca57f727b7d83fae88bc8bfdc874b3f88d",
+    "raw_bytes": 98
+  },
+  {
+    "file": "after.xml.gz",
+    "raw_sha256": "c4a337f5df179ae48a6fa4a2a01c9dace718f9e7560ce9e3ff430d1667c9b72a",
+    "raw_bytes": 667
+  },
+  {
+    "file": "before.txt.gz",
+    "raw_sha256": "41134dedcbb6dfad51370023aed23049bdd8868c5902c86be44f6b0084f24df9",
+    "raw_bytes": 155793
+  },
+  {
+    "file": "before.xml.gz",
+    "raw_sha256": "abbbfdb117d538b90e4887de720d3ebb9dfc3b77269f6e537f945fa889e2f667",
+    "raw_bytes": 151877
+  },
+  {
+    "file": "full/app.txt.gz",
+    "raw_sha256": "bbd219eaa80d99a34aeff3e78679d404ef689bf7cd2ddc5203d26d778726fd54",
+    "raw_bytes": 447
+  },
+  {
+    "file": "full/app.xml.gz",
+    "raw_sha256": "7932a8a22409c922851c8036d62d2cbbe1d1512716c0be7f82f4187128dfdf82",
+    "raw_bytes": 8453013
+  },
+  {
+    "file": "full/brain.txt.gz",
+    "raw_sha256": "369ecabff2b6f9d4873eb59bc42404c4b69fff9f3f392d5a26acf3364e9ec2e2",
+    "raw_bytes": 1184
+  },
+  {
+    "file": "full/brain.xml.gz",
+    "raw_sha256": "62db534897ec3926ec46f39c55761ebdbe7eb4fa65630cd741a9b707d29fa819",
+    "raw_bytes": 116034
+  },
+  {
+    "file": "full/voice.txt.gz",
+    "raw_sha256": "6df7b75771ecfd03fd403f97369d46bf0e5eaca2b9509c6fb5822e1a86a6757b",
+    "raw_bytes": 723
+  },
+  {
+    "file": "post-reboot/android-tools.txt.gz",
+    "raw_sha256": "ce35455d4fa490d9c0f08ade5b06c2a5dd48a80129df88d5cee86a5792c215c4",
+    "raw_bytes": 476
+  },
+  {
+    "file": "post-reboot/android-tools.xml.gz",
+    "raw_sha256": "b7018a720bbc3ed6c6f763bb1c347aa3e49985b855d909bedb46e6ec19178e58",
+    "raw_bytes": 47858
+  },
+  {
+    "file": "post-reboot/app.txt.gz",
+    "raw_sha256": "c25bb84c50ec932cce52f917f014a1ee14e955a7e16234d72055a7246144a4f9",
+    "raw_bytes": 447
+  },
+  {
+    "file": "post-reboot/app.xml.gz",
+    "raw_sha256": "d18479b841f52aeaa8116513527a38bf8b71d08905f27ccfd7a925b73fffe571",
+    "raw_bytes": 8453028
+  },
+  {
+    "file": "post-reboot/brain.txt.gz",
+    "raw_sha256": "b41abfb9e392c4a7cf124c8d380a48dafcfb5c936b5384bd397f06697c4a260f",
+    "raw_bytes": 1184
+  },
+  {
+    "file": "post-reboot/brain.xml.gz",
+    "raw_sha256": "02a09dba519474c7f45310c6eb1b40c0a80de4606c16af9436e111b7a7437724",
+    "raw_bytes": 116034
+  },
+  {
+    "file": "post-reboot/ops.txt.gz",
+    "raw_sha256": "e0e3360d4a619bd582699507706c789a2e3dbf7e4199549c159e166f92de597c",
+    "raw_bytes": 348
+  },
+  {
+    "file": "post-reboot/ops.xml.gz",
+    "raw_sha256": "706296069320c8cf0728aa33e89a676cd73fb6b410eaf79f8a8a6a937de5398f",
+    "raw_bytes": 13847
+  },
+  {
+    "file": "post-reboot/tests.txt.gz",
+    "raw_sha256": "4807faf8718dd5c4a19b67056dfdb52d60e5eae6e347ff40a15143176f6be4f8",
+    "raw_bytes": 1176
+  },
+  {
+    "file": "post-reboot/tests.xml.gz",
+    "raw_sha256": "ef25bf0b40b0434de808c55cd1ee3937f5ed5292bfe4e3b14f7b9c5479da60b5",
+    "raw_bytes": 178691
+  },
+  {
+    "file": "post-reboot/voice.txt.gz",
+    "raw_sha256": "cc05081b90bdb017fd2aa37511d282653be386cc51c461663cf6c45f6862168a",
+    "raw_bytes": 1023
+  },
+  {
+    "file": "post-reboot/voice.xml.gz",
+    "raw_sha256": "3f25913ce60e80e9535f4ae740130f8fb69caa7abbf4b7be8ac81abd609ffc3d",
+    "raw_bytes": 173673
+  }
+]

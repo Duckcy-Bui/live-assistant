@@ -1,0 +1,52 @@
+[
+  {
+    "suite": "brain",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/brain",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/full/brain.xml"
+    ],
+    "started": "2026-10-25T16:43:56+07:00",
+    "exit_code": 0,
+    "seconds": 115.267,
+    "summary": [
+      "799 passed, 4 skipped, 3194 subtests passed in 114.66s (0:01:54)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 114.851, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "app",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/app/tests",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/full/app.xml"
+    ],
+    "started": "2026-10-25T16:45:51+07:00",
+    "exit_code": 0,
+    "seconds": 67.85,
+    "summary": [
+      "191 passed in 67.20s (0:01:07)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 67.589, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  }
+]

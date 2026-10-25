@@ -1,0 +1,23 @@
+{
+  "recovery_at": "2026-10-25T17:09:47+07:00",
+  "reason": "lead yêu cầu chạy lại đủ sáu bộ sau reboot16:57; lượt trước bị ngắt",
+  "tested_revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+  "previous_output": "full/",
+  "current_output": "post-reboot/",
+  "previous_summary_completed_suites": 2,
+  "previous_voice_junit_present": false,
+  "cpu_hog": false,
+  "commands": {
+    "six_cpu": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/sqlite_close_voice_runner.py server/brain/reviews/q12-l67-compat/post-reboot",
+    "pin_controls": "PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/q12_l67_pin_probe.py"
+  },
+  "source_sha256": {
+    "config/config.toml": "bd3e5ea7e3b611fd620389a6ab7115994cd2472c6048eb2c0f8a60fe494473b9",
+    "server/brain/test_config.py": "788787d9bcfdd6e469a6092ad9ad90c00a5d3e8a997dc2cdd06b3019521a8d01",
+    "server/brain/test_q11_candidate.py": "c48800a179cd1afac56618ca16da69770d7e6cc5ba33e1313a63edacef8eb954",
+    "server/brain/test_t570_entrypoint.py": "9a4c9d693b7fa4b490ac32246ff57eb2e94cf9fc0dfed3e521d9f3559ff0a5f8",
+    "server/brain/reviews/q12_l67_pin_probe.py": "680d25ab6fb85901466f71777d614d0e21b9588dda470e217b04ee8a0f91b13c",
+    "server/brain/reviews/sqlite_close_voice_runner.py": "30af6dc6eabc4b143d09176a787c0593b973c0cf695c526854c48ccf500443fc",
+    "server/brain/reviews/sqlite_close_voice_cpu.py": "b54c63f24cb9449f59fd2dbc60c1d69a21540b251a4a0561b08e5a9ab930d116"
+  }
+}

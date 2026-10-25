@@ -1,0 +1,21 @@
+{
+  "base": "d03d2805b419327d41260ed2aecc0e976ed4e3fb",
+  "test_ast": {
+    "server/brain/test_config.py": {
+      "expected_endpoint_5000_to_3000": 1,
+      "remaining_entire_module_ast_equal": true
+    },
+    "server/brain/test_q11_candidate.py": {
+      "added_statements": 8,
+      "added_assertions": 3,
+      "remaining_entire_module_ast_equal": true
+    },
+    "server/brain/test_t570_entrypoint.py": {
+      "expected_endpoint_5000_to_3000": 1,
+      "remaining_entire_module_ast_equal": true
+    }
+  },
+  "non_test_root_brain_files_unchanged": 73,
+  "config_unchanged_from_q12": true,
+  "historical_bounds_sha256": "918e617d9cba72639865863eaeaca65c0fed9d0097eebc4ee1366dfec3dc0849"
+}

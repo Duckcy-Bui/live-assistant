@@ -1,0 +1,264 @@
+[
+  {
+    "suite": "brain",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/brain",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/brain.xml"
+    ],
+    "started": "2026-10-25T17:09:08+07:00",
+    "exit_code": 0,
+    "seconds": 107.709,
+    "summary": [
+      "799 passed, 4 skipped, 3194 subtests passed in 107.19s (0:01:47)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 107.356, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3997",
+        "time": "107.084",
+        "timestamp": "2026-10-25T17:09:08.477662+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 107.356,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  },
+  {
+    "suite": "app",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/app/tests",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/app.xml"
+    ],
+    "started": "2026-10-25T17:10:56+07:00",
+    "exit_code": 0,
+    "seconds": 70.909,
+    "summary": [
+      "191 passed in 70.16s (0:01:10)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 70.555, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "191",
+        "time": "70.138",
+        "timestamp": "2026-10-25T17:10:56.444968+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 70.555,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  },
+  {
+    "suite": "voice",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/voice",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/voice.xml"
+    ],
+    "started": "2026-10-25T17:12:06+07:00",
+    "exit_code": 0,
+    "seconds": 147.108,
+    "summary": [
+      "675 passed, 4 deselected in 146.53s (0:02:26)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 146.757, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "675",
+        "time": "146.514",
+        "timestamp": "2026-10-25T17:12:07.198207+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 146.757,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  },
+  {
+    "suite": "tests",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "-c",
+      "tests/pytest.ini",
+      "tests",
+      "-m",
+      "not gpu and not live_api",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/tests.xml"
+    ],
+    "started": "2026-10-25T17:14:34+07:00",
+    "exit_code": 0,
+    "seconds": 40.201,
+    "summary": [
+      "800 passed, 81 subtests passed in 39.56s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 39.761, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "881",
+        "time": "39.548",
+        "timestamp": "2026-10-25T17:14:34.215593+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 39.761,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  },
+  {
+    "suite": "ops",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "ops",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/ops.xml"
+    ],
+    "started": "2026-10-25T17:15:14+07:00",
+    "exit_code": 0,
+    "seconds": 0.967,
+    "summary": [
+      "105 passed, 27 subtests passed in 0.54s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.667, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "132",
+        "time": "0.539",
+        "timestamp": "2026-10-25T17:15:14.538954+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 0.667,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  },
+  {
+    "suite": "android-tools",
+    "revision": "e566851be03a57ffe430aeab3ec6f67743c1d26e",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "android/tools",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-3s-enable/server/brain/reviews/q12-l67-compat/post-reboot/android-tools.xml"
+    ],
+    "started": "2026-10-25T17:15:15+07:00",
+    "exit_code": 0,
+    "seconds": 2.773,
+    "summary": [
+      "207 passed, 124 subtests passed in 2.38s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 2.504, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "331",
+        "time": "2.356",
+        "timestamp": "2026-10-25T17:15:15.450900+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "audit": {
+      "blocked_attempts": [],
+      "seconds": 2.504,
+      "local_hostname_resolution_allowed": true,
+      "local_self_interface_connect_allowed": true,
+      "inherited_by_subprocess": false
+    }
+  }
+]
