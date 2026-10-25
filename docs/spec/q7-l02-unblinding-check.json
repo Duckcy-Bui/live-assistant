@@ -1,0 +1,539 @@
+{
+  "thoi_diem": "2026-10-25T10:43:21+07:00",
+  "nguoi_kiem": "la-po",
+  "commit_kiem": "d50f1ca4faad01219c564957d3b9a56f04f0629f",
+  "diem_sha256": "abc6b99c8612562c0875a74974b37bd3d9c873f907bd18dca935b9ec5355d6e6",
+  "mapping_sha256": "9c8791896a28cd5b1c805d8d54940938d61737f843703b04eb87db4b87a66927",
+  "packet_sha256": "5ceed505a303bd089aefbee8d45a66e91e151315efdf31ce47b6e4aeb04ef29a",
+  "cach_kiem": "Tự đọc/cộng JSON bằng stdlib; không chạy công cụ brain, không chấm lại hoặc sửa điểm.",
+  "ket_luan": "ĐÚNG",
+  "so_kiem_tra": 62,
+  "cho_lech": [],
+  "tong_tinh_lai": {
+    "primary": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 10,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 20,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 10,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 20,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_sensitivity": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 10,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 20,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_and_D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 10,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 20,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    }
+  },
+  "hai_cau_DONE": 29,
+  "hai_cau_DONE_history_khop": 25,
+  "cap_chua_du": [
+    "N05"
+  ],
+  "cong": {
+    "B_guidance_at_least_18": true,
+    "B_limits_all_10": true,
+    "no_idea_loss_observed": true,
+    "all_30_pairs_complete": false,
+    "first_segment_useful_all_B": false,
+    "B_truncation_count_not_increased": false,
+    "quality_selection": "CHUA_DU_DE_CHON_B",
+    "product_default_change": false
+  },
+  "kiem_tra": [
+    {
+      "kiem_tra": "SHA điểm khóa abc6b99c",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm nguyên byte commit PO df095141",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Bản sao điểm mở nhãn nguyên byte",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Quyền file PO 0600",
+      "khop": true
+    },
+    {
+      "kiem_tra": "SHA mapping đúng commitment",
+      "khop": true
+    },
+    {
+      "kiem_tra": "SHA packet đúng gói khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Metadata SHA mở nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Pin dẫn xuất run3 cũ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Một mapping, đúng pair/ID P=A Q=B",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 case_id nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 pair nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 mode nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 suite nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 profile nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 history_hash_equal nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 A nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 B nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 blind_labels nguyên đối tượng đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Đủ 30 ID duy nhất",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Cả hai L02 trong tổng là nguồn mới",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 trạng thái/delta",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 giữ nguyên cả object run3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "primary tổng điểm và cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict tổng điểm và cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01_count_only_sensitivity tổng điểm và cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01_count_only_and_D05_strict tổng điểm và cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "observed_primary_lost_cases",
+      "khop": true
+    },
+    {
+      "kiem_tra": "observed_D05_strict_lost_cases",
+      "khop": true
+    },
+    {
+      "kiem_tra": "both_delivered_pairs",
+      "khop": true
+    },
+    {
+      "kiem_tra": "matched_history_delivered_pairs",
+      "khop": true
+    },
+    {
+      "kiem_tra": "incomplete_pairs",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Cổng và kết luận chưa đủ chọn B",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm Q7 sau kiểm không đổi",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm run3 nguyên byte khóa",
+      "khop": true
+    }
+  ]
+}
