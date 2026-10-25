@@ -1,0 +1,31 @@
+{
+  "a11y_gradle_seconds": 37,
+  "a11y_exit": 0,
+  "lint_a11y_severities": {
+    "Warning": 3
+  },
+  "lint_a11y_issues": [
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "file": "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+      "line": "69"
+    },
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "file": "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+      "line": "76"
+    },
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "file": "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+      "line": "76"
+    }
+  ],
+  "source_files_unchanged": 9,
+  "contrast_unit_tests": 4,
+  "contrast_unit_failures": 0,
+  "cpu_hog": false
+}

@@ -1,0 +1,44 @@
+{
+  "candidate": "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae",
+  "archive": "/tmp/la-voice-a11y-bfc712cb-04y7erww",
+  "completed_at": "2026-10-25T16:38:07+07:00",
+  "authorization": "lead opened main5be994b0, run regular CPU build/tests, no hog",
+  "env": {
+    "ANDROID_HOME": "/home/duckcy/Android/Sdk",
+    "JAVA_HOME": "/home/duckcy/Android/jdk-21",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "full": [
+    "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/gradlew",
+    "-p",
+    "/tmp/la-voice-a11y-bfc712cb-04y7erww/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "clean",
+    ":app:assembleDebug",
+    ":app:testDebugUnitTest",
+    ":app:lintDebug",
+    "--console=plain"
+  ],
+  "a11y": [
+    "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/gradlew",
+    "-p",
+    "/tmp/la-voice-a11y-bfc712cb-04y7erww/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "--init-script",
+    "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/tools/a11y-only.init.gradle",
+    ":app:lintDebug",
+    "--console=plain"
+  ],
+  "exit_codes": {
+    "full": 0,
+    "a11y": 0
+  },
+  "cpu_hog": false,
+  "device": false,
+  "main_mutated_by_voice": false,
+  "apk_path": "/tmp/la-voice-a11y-bfc712cb-04y7erww/android/app/build/outputs/apk/debug/app-debug.apk"
+}

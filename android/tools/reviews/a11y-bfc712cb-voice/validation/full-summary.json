@@ -1,0 +1,72 @@
+{
+  "candidate": "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae",
+  "full_gradle_seconds": 78,
+  "full_exit": 0,
+  "junit": {
+    "tests": 448,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_suites": 61,
+  "lint_severities": {
+    "Warning": 9,
+    "Information": 1
+  },
+  "lint_issues": [
+    {
+      "id": "DiscouragedApi",
+      "severity": "Warning",
+      "line": "50"
+    },
+    {
+      "id": "DiscouragedApi",
+      "severity": "Warning",
+      "line": "27"
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "line": "27"
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "line": "33"
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "line": "58"
+    },
+    {
+      "id": "AutoboxingStateCreation",
+      "severity": "Information",
+      "line": "46"
+    },
+    {
+      "id": "MissingApplicationIcon",
+      "severity": "Warning",
+      "line": "22"
+    },
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "line": "69"
+    },
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "line": "76"
+    },
+    {
+      "id": "ClickableViewAccessibility",
+      "severity": "Warning",
+      "line": "76"
+    }
+  ],
+  "apk_sha256": "9cc640b0884bf7066c3eb76da2315e2488a4f4a53dcce07fb1099d13334501f4",
+  "apk_bytes": 23966710,
+  "full_lint_captured_before_a11y_lint": true,
+  "cpu_hog": false
+}

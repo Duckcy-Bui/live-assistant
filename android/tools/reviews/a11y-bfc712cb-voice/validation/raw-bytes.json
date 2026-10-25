@@ -1,0 +1,266 @@
+{
+  "a11y-lint-gradle.txt": {
+    "sha256": "a28e5ce8b2bc871e21792e55d400d6b210b0c083f682f1011cdc0ec33006ec23",
+    "bytes": 2344
+  },
+  "archive-path.txt": {
+    "sha256": "4df5555c34cd9254f85c35ca46c514a74260c3484d075d56c3a82aeaff529468",
+    "bytes": 37
+  },
+  "full-gradle.txt": {
+    "sha256": "023341ed2762141a3e397157e18b2cf491db931e43f5cbe010ff9571668d4064",
+    "bytes": 3966
+  },
+  "full-junit/TEST-vn.live.assistant.bimat.KhoKeyTest.xml": {
+    "sha256": "508f47fd12ddc34a2df1c28985f6b8604aac51c98db434d6c87bdbe83c86827d",
+    "bytes": 1158
+  },
+  "full-junit/TEST-vn.live.assistant.bimat.XacNhanXoaKeyTest.xml": {
+    "sha256": "0ca6bf0c5e89515114fd509a76fa22400f4e009128eb547663cb2c0aa1c6ded5",
+    "bytes": 973
+  },
+  "full-junit/TEST-vn.live.assistant.brain.A3SilenceReviewTest.xml": {
+    "sha256": "bc84583e3d492c6f9c4fb64de51816bf45d7d9d738de2cf93f8f529c9e0f2bca",
+    "bytes": 812
+  },
+  "full-junit/TEST-vn.live.assistant.brain.BrainInvariantsTest.xml": {
+    "sha256": "2f448fc60cd9b7b9b93763970e3f0190cb27992c1103e73de2ed64c539a3c282",
+    "bytes": 1710
+  },
+  "full-junit/TEST-vn.live.assistant.brain.ConnectionBoundaryTest.xml": {
+    "sha256": "6307719dc3ebdcee8ad4f0792f877e5d1a2e4a60d4949b5648f1f7a76164ee9b",
+    "bytes": 1226
+  },
+  "full-junit/TEST-vn.live.assistant.brain.KhoKeyClientReviewTest.xml": {
+    "sha256": "c6906b79b17eb65bbd340b48afe223977668731c16bf9944521b4bcfdc8d74a6",
+    "bytes": 1306
+  },
+  "full-junit/TEST-vn.live.assistant.brain.MessagesSseTest.xml": {
+    "sha256": "9f66b7f8b0d542f8ca827974e1919e99af20d6d4b6f4d345324b12d18eac1e81",
+    "bytes": 1147
+  },
+  "full-junit/TEST-vn.live.assistant.brain.PythonVectorsTest.xml": {
+    "sha256": "8c599629d225f8b432a47de5bb0f2c3ac826e6b53ffcaafc0c3eb3cd5086e2e7",
+    "bytes": 9968
+  },
+  "full-junit/TEST-vn.live.assistant.brain.RunBudgetTest.xml": {
+    "sha256": "8e6c3de170bcde4fc0382a741dbb69683ae04fbcafba4da3d297646be56c8d9f",
+    "bytes": 1309
+  },
+  "full-junit/TEST-vn.live.assistant.brain.ShopMessagesClientTest.xml": {
+    "sha256": "29a638fc8eef55d3ceebac958539fa8e0248eaef64a90c4e2961a85524910711",
+    "bytes": 2229
+  },
+  "full-junit/TEST-vn.live.assistant.brain.StreamLifecycleRegressionTest.xml": {
+    "sha256": "0c55878a7bb41f7045f58610d335e59c130c89917293c525b42ad30206293957",
+    "bytes": 1574
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.MemoryNoteStoreTest.xml": {
+    "sha256": "3f292caf99460f8eca4d8a49cef69b4fe613d3d60cd9b8bf517f90dd5e5da2c5",
+    "bytes": 2801
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.MemorySchemaTest.xml": {
+    "sha256": "cdfe5a3af51232ed297204c626a6703dab09a18bdc6ee4b66db9a20cd7472bf6",
+    "bytes": 744
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.OwnedNoteDescriptorTest.xml": {
+    "sha256": "a21adeb1fcf03432528c537469f50360d3804bfb9da987df9e63a494caa35153",
+    "bytes": 1080
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.SummarySourceCodepointTest.xml": {
+    "sha256": "cb0f7b78d9297bee860f98c6ca04d632034f1cca2cc0629701fa5942d4648574",
+    "bytes": 903
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.SummarySourceFilterTest.xml": {
+    "sha256": "18b85351dc041ebbef030cd92371a3b7e577911a22e2ed0baaa67ffaf2b1660b",
+    "bytes": 1498
+  },
+  "full-junit/TEST-vn.live.assistant.brain.memory.SummarySourceVnTest.xml": {
+    "sha256": "6fbec046a1b4bb0284d39c8d4b471a2eb675bd65051692590fb77fdc8d17fb71",
+    "bytes": 1188
+  },
+  "full-junit/TEST-vn.live.assistant.caidat.CauCaiDatPromptTest.xml": {
+    "sha256": "723c1ef80ab48a32f38dd18f08cbf519ad938800e668bcbbd2a0253c2195cb18",
+    "bytes": 594
+  },
+  "full-junit/TEST-vn.live.assistant.caidat.ChonHoSoMacDinhTest.xml": {
+    "sha256": "2d6dacdcfc33380b09aba0ef3c0ee2180bfbd6baa389aad49822da1991c84efd",
+    "bytes": 1223
+  },
+  "full-junit/TEST-vn.live.assistant.caidat.CoPromptHoSoTest.xml": {
+    "sha256": "5373cba94d1cec8ea722dcf9f3ff14c7614e61b239fe4d096b6b32ddb00f54c3",
+    "bytes": 577
+  },
+  "full-junit/TEST-vn.live.assistant.caidat.PromptHoSoTest.xml": {
+    "sha256": "30c43c7101b1b6086b2eb676e6b6ba96e4c0bba1e1bb49ef6f24b30481bdcf98",
+    "bytes": 873
+  },
+  "full-junit/TEST-vn.live.assistant.chup.DoKhungTest.xml": {
+    "sha256": "f2abd63b78f0f8e5ecb58f7eef6274f485ea5c5daff0205f01de2502e8f68b45",
+    "bytes": 730
+  },
+  "full-junit/TEST-vn.live.assistant.giong.BaiDocCapTest.xml": {
+    "sha256": "b43d944ef4158a03d23a66d360f30b8447ddaecd283f27a2616bfb8bd47fdbe7",
+    "bytes": 1111
+  },
+  "full-junit/TEST-vn.live.assistant.giong.CatCauTest.xml": {
+    "sha256": "ff5d2eca0438c0f98df9210d941970ee566ae72d01ff7128d774ae918f930898",
+    "bytes": 520
+  },
+  "full-junit/TEST-vn.live.assistant.giong.ChonDuongNgheTest.xml": {
+    "sha256": "69c53719813d50d072543bee3bcb5cc3c23921f583a75da2de1e71770e64bc5a",
+    "bytes": 787
+  },
+  "full-junit/TEST-vn.live.assistant.giong.ChonGiongTest.xml": {
+    "sha256": "a147d92a1ab742dcfe5fb29335cebe69f3c1cae387549e9efac1b927cd6e824d",
+    "bytes": 539
+  },
+  "full-junit/TEST-vn.live.assistant.giong.CongDocTest.xml": {
+    "sha256": "5c2aea1472ac7816ebb07e2bbdda29fd6d326faa218ac615ca3c9412e09b3360",
+    "bytes": 768
+  },
+  "full-junit/TEST-vn.live.assistant.giong.DocTheoDoanTest.xml": {
+    "sha256": "73702e0f544447ac6d1fae478dd55e2ea27bae12ee7623b42769650f39c7273a",
+    "bytes": 776
+  },
+  "full-junit/TEST-vn.live.assistant.giong.DocTheoDongTest.xml": {
+    "sha256": "36797a717cb82323df8307cf490f9bcf412a5da7951e10ae81ea0e0b89ca9fb3",
+    "bytes": 1178
+  },
+  "full-junit/TEST-vn.live.assistant.giong.GhiAmBaiCapTest.xml": {
+    "sha256": "b4d0f89fa2abe9f5478d8c399eb6aebad7358e2f4f1788abd45096c8d84e8a97",
+    "bytes": 1221
+  },
+  "full-junit/TEST-vn.live.assistant.giong.HistoryDaDocVectorTest.xml": {
+    "sha256": "f189b55c5bce2be16e1341b527a12b2d2aaee96c40a353758b5a347d21958b15",
+    "bytes": 619
+  },
+  "full-junit/TEST-vn.live.assistant.giong.JsonPhangTest.xml": {
+    "sha256": "0d590ace919d3f55cf07be1e1bb3c79e8c6a51f39ca9353758916fce69f0f574",
+    "bytes": 517
+  },
+  "full-junit/TEST-vn.live.assistant.giong.KetNoiWsBatTayTest.xml": {
+    "sha256": "efb67e5f7aab92921d19449d912a22daac9fc2364fff0e3bfe976ecc34d5cb35",
+    "bytes": 1944
+  },
+  "full-junit/TEST-vn.live.assistant.giong.KetNoiWsKiemPhanHoiTest.xml": {
+    "sha256": "bb19fb89e81cd214dc4fd20dd058bfa9dc17b08d1ec229091d842877450f4c93",
+    "bytes": 435
+  },
+  "full-junit/TEST-vn.live.assistant.giong.KetNoiWsNonceTest.xml": {
+    "sha256": "b14600d81fa062d0d94c84378e6a6de6fa38d538e590e78942833dcc18588c49",
+    "bytes": 446
+  },
+  "full-junit/TEST-vn.live.assistant.giong.KetNoiWsTest.xml": {
+    "sha256": "d2fd53b1ad783e03f32a23854242cb1de8f49558672a485f93bdcc1990fc72ea",
+    "bytes": 846
+  },
+  "full-junit/TEST-vn.live.assistant.giong.LamSachTest.xml": {
+    "sha256": "c0413363ae48d5d4f9cf0a0239320014d0aa4fc0d98f662270c9ef3e8612eda6",
+    "bytes": 427
+  },
+  "full-junit/TEST-vn.live.assistant.giong.MayGoiTest.xml": {
+    "sha256": "a7bba478811f9e227bfccd3f99d5c7f321282f7d1eeacc7363295bf1db029289",
+    "bytes": 739
+  },
+  "full-junit/TEST-vn.live.assistant.giong.PhienNgheCapTest.xml": {
+    "sha256": "b25e6e9a0647d4b80c6ad6cf49716fa5207a83072d73992097a937ddec5b3c51",
+    "bytes": 1210
+  },
+  "full-junit/TEST-vn.live.assistant.giong.PhienNgheTest.xml": {
+    "sha256": "dcb55e1239215aaabf42c7f5f254e8e488ec288075b9682069b36ec309767a8f",
+    "bytes": 2397
+  },
+  "full-junit/TEST-vn.live.assistant.nho.CauNhoTest.xml": {
+    "sha256": "e2493aa9ef5445e8c4ee09dadf4f37c2a130d8dd49239bfa21196fc828533635",
+    "bytes": 573
+  },
+  "full-junit/TEST-vn.live.assistant.nho.CauTaoGhiChuTest.xml": {
+    "sha256": "d6de8468a92ab7201de58de3c98d0eb31908fc47416ae92cd42f92ea561a168e",
+    "bytes": 564
+  },
+  "full-junit/TEST-vn.live.assistant.nho.CoNhoTest.xml": {
+    "sha256": "ea7b885ee876e682a04b9b65e163c4081c06d59582e283a3852c221a01a2b243",
+    "bytes": 663
+  },
+  "full-junit/TEST-vn.live.assistant.nho.DocDanhSachGhiChuTest.xml": {
+    "sha256": "6913544b9b45365cf31107ed6042f192342c9bbacd450e645148de70d9ff91d9",
+    "bytes": 1317
+  },
+  "full-junit/TEST-vn.live.assistant.nho.QuanLyGhiChuTest.xml": {
+    "sha256": "5632bdc4a19111230740cf7df60991709c77b92b43394ad42dbef01a430541b4",
+    "bytes": 1800
+  },
+  "full-junit/TEST-vn.live.assistant.nho.TaoGhiChuTest.xml": {
+    "sha256": "2bd0126e9293195f1267242b0ae07f452c7ba4e2871583e91ac51314c98d7408",
+    "bytes": 2032
+  },
+  "full-junit/TEST-vn.live.assistant.phien.CauHinhGoTest.xml": {
+    "sha256": "91858bb3e95923fcd6add930f0640baa34c1b32b76f34d448e74c81405d0a1a8",
+    "bytes": 552
+  },
+  "full-junit/TEST-vn.live.assistant.phien.CauHinhTraLoiTest.xml": {
+    "sha256": "42f87a10d33a320d2f9f39e8bab0abd2868bbbbe3b41d774eb8aa6d92740642f",
+    "bytes": 558
+  },
+  "full-junit/TEST-vn.live.assistant.phien.CauLoiTraLoiTest.xml": {
+    "sha256": "ec38fc752b6854a02ea2a3cde6239c061189a5c75e9f7ed9ab1079be02162246",
+    "bytes": 541
+  },
+  "full-junit/TEST-vn.live.assistant.phien.CauPhienTest.xml": {
+    "sha256": "0ee0332afe7c9345a70992c4ab7fa7250bb64144f27ab392e5db55548e3f610f",
+    "bytes": 976
+  },
+  "full-junit/TEST-vn.live.assistant.phien.DieuPhienCapTest.xml": {
+    "sha256": "121c37c93dfccd8a5bab29219eb09534348b4e192bcf52e6f54c69c4f73295bc",
+    "bytes": 1069
+  },
+  "full-junit/TEST-vn.live.assistant.phien.DieuPhienTest.xml": {
+    "sha256": "7ecb03a9fd39e51d82ce282507ac9b5855e15d58dd4a1ca970fd99908addacdf",
+    "bytes": 3634
+  },
+  "full-junit/TEST-vn.live.assistant.phien.NguonShopTest.xml": {
+    "sha256": "407c19ce9146e35342269c4282508a03839441ad22cb0cb451667eee35e700a7",
+    "bytes": 2329
+  },
+  "full-junit/TEST-vn.live.assistant.phien.TrangThaiPhienTest.xml": {
+    "sha256": "e4d63eefe20c09ab423f6f7fd1af2cdb3499e797e6861ec57562fd2aec4fad29",
+    "bytes": 980
+  },
+  "full-junit/TEST-vn.live.assistant.pin.GhiPinNhietTest.xml": {
+    "sha256": "98dc1ede13779fc2d0157e9a259eae812e81af70ddcfa0c8d2e15e034205768f",
+    "bytes": 1783
+  },
+  "full-junit/TEST-vn.live.assistant.pin.GoPinNhietTest.xml": {
+    "sha256": "8dcfc4c2182c8cfe1ba682b69b685bab7e9ea6258ead76e796315d8f4a6ba4d6",
+    "bytes": 841
+  },
+  "full-junit/TEST-vn.live.assistant.pin.KhoPinNhietTest.xml": {
+    "sha256": "3786ed3da69038358cf8b46bb5bae9267fbf4cd8a63f6d5fe9e04cd480fbcf44",
+    "bytes": 940
+  },
+  "full-junit/TEST-vn.live.assistant.trogiup.MauTroNangTest.xml": {
+    "sha256": "46693fbece3c5e978849d4260df9d8789374147d16fdf60e501b4e6460c9340f",
+    "bytes": 790
+  },
+  "full-junit/TEST-vn.live.assistant.xemanh.BoAnhA4Test.xml": {
+    "sha256": "c429b69dc8376eb91bb2b54b8fc652ef758456dff5965a70e6811ae5ebfe2a54",
+    "bytes": 640
+  },
+  "full-junit/TEST-vn.live.assistant.xemanh.HieuChinhA4Test.xml": {
+    "sha256": "e5e7eddf7a596d1b8d91ad21343b412197bc194d8ca83f031a0388fb6f85b09f",
+    "bytes": 686
+  },
+  "full-junit/TEST-vn.live.assistant.xemanh.SoAnhTest.xml": {
+    "sha256": "147379033cbc50de8e5e539bebfbc4929f130aab79720ec5bf1d781d96b795a9",
+    "bytes": 731
+  },
+  "lint-a11y.xml": {
+    "sha256": "ff0691e39dc0995669ba6988f0775c403461daeb712c187f6259f42b5c5402f0",
+    "bytes": 3189
+  },
+  "lint-full.xml": {
+    "sha256": "a04ed846ba042345c6de2068c77c156ce7f11353f1d153cae169cd39eaef24d8",
+    "bytes": 10885
+  }
+}

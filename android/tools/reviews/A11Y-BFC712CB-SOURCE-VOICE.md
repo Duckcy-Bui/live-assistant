@@ -1,8 +1,8 @@
-# A11y bfc712cb — ĐẠT review nguồn; build/JVM/lint chờ REVOKE Q11
+# A11y bfc712cb — ĐẠT nguồn/archive/JVM/lint
 
-Candidate **bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae**, nền **fe76486e443fbd4a3daaf41e0f88304d2a0bcd88**, evidence frontend **01ea9538**. Reviewer chỉ đọc nguồn, đối chiếu văn bản và tính trên hằng màu; không chạy mã ứng viên, suite, Gradle, lint, GPU hoặc thiết bị. Main vẫn FREEZE tại **0c1082a96da92ad37866a5383986ba7e70e4d055** sau khi khôi phục terminal.
+Candidate **bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae**, nền **fe76486e443fbd4a3daaf41e0f88304d2a0bcd88**, evidence frontend **01ea9538**. Phần nguồn đã ghim riêng ở **586c81dc** trong lúc Q11 đóng băng. Sau khi lead mở băng main **5be994b0**, reviewer kiểm archive/JVM/lint độc lập dưới đây; không dùng kết quả producer thay số reviewer.
 
-**Không thấy blocker mới trong phạm vi nguồn đã giao.** Đây chưa phải kết luận reviewer build/JVM/lint hoặc nghiệm thu trợ năng.
+**Không thấy blocker mới trong phạm vi đã giao; ĐẠT nguồn/archive/JVM/lint.** TalkBack/render/vùng chạm thực vẫn chưa nghiệm thu trên thiết bị.
 
 ## Phạm vi đã đọc
 
@@ -42,14 +42,37 @@ Tính độc lập từ RGB đục, không gọi helper Kotlin hay chạy test �
 
 Các giá trị này hỗ trợ ngưỡng thiết kế trong nguồn cho cặp active đã đọc. Không thay bằng kết quả render/pressed/disabled/alpha/high contrast/system theme; độ tương phản toàn ứng dụng chưa được kiểm từ các hằng này.
 
-## Còn chờ, không được nâng thành PASS runtime
+## Kiểm độc lập sau mở băng Q11
 
-- **Reviewer archive build, toàn JVM và lint: CHƯA CHẠY, chờ lead REVOKE Q11.** Sau REVOKE mới tạo archive đúng candidate, đối chiếu9 file rồi chạy các lệnh ở `android/tools/TRO-NANG.md`; lưu riêng report lint full và lint-a11y để tránh ghi đè artifact.
-- Frontend báo 448 JVM test, lint full0error/9warning/1information và lint-a11y0error/3warning trong evidence01ea9538. Đây là số **producer gửi**, không phải lượt reviewer. Reviewer chưa kiểm lại archive/APK/JUnit/lint đó.
+Archive `/tmp/la-voice-a11y-bfc712cb-04y7erww` tạo bằng `git archive bfc712cb android profiles`; đối chiếu đủ9 file nguồn trước/sau kiểm, không sửa candidate.
+
+| Reviewer chạy thực | Kết quả |
+|---|---|
+| Clean assembleDebug + toàn JVM + lintDebug | **SUCCESS78s;448 test/61 suite,0 failure/error/skip** |
+| Bốn test palette/contrast | **4 PASS**, có trong full448 |
+| Lint full, chụp trước lượt a11y | **0error/9warning/1information** |
+| Lint riêng4check qua init script | **SUCCESS37s;0error/3warning** |
+| APK debug | **9cc640b0884bf7066c3eb76da2315e2488a4f4a53dcce07fb1099d13334501f4**,23.966.710byte, khớp producer |
+
+Full JUnit/lint được chép ngay sau lượt full trước khi task `copyDebugLintReports` của lượt a11y chạy, nên hai bộ XML được giữ riêng. Lint nguồn còn cảnh báo, không gọi là không có warning. Kết quả build/JVM/lint độc lập khớp số producer đã báo, không có lượt thất bại bị thay bằng retry.
+
+Lệnh đã chạy từ archive, `ANDROID_HOME=/home/duckcy/Android/Sdk`, `JAVA_HOME=/home/duckcy/Android/jdk-21`, `CUDA_VISIBLE_DEVICES=''`:
+
+```sh
+android/gradlew -p android --offline --no-daemon --max-workers=2 clean :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --console=plain
+android/gradlew -p android --offline --no-daemon --max-workers=2 --init-script android/tools/a11y-only.init.gradle :app:lintDebug --console=plain
+```
+
+## Giới hạn thiết bị còn giữ
+
 - Ba warning ClickableViewAccessibility tại các TextView kéo Khung nổi là giới hạn nguồn đã có từ nền; không sửa cử chỉ hoặc thêm click giả trong scope này. Cần kiểm thao tác với TalkBack trước khi kết luận về khả năng kéo/focus.
 - TalkBack thứ tự/nhãn/đọc trùng/action, font200% ở360dp/landscape/IME, vùng chạm/tương phản render, privacy/recents/FLAG_SECURE/A06: **UNRUN**. Source có cuộn/insets/min bounds không chứng minh giao diện không vỡ.
 - APK producer dựa trên fe764, chưa có pin schema2 `11820f87`; không dùng APK đó thay bằng chứng cho main đã có pin-time.
 
-Review/report ở nhánh riêng `la-voice-review-a11y` từ freeze0c1082a9; không commit hoặc gộp main, không sửa production peer. Q12 chỉ dry-run trước đó, cấu hình đang dùng chưa được voice đổi sang3s; chờ Q11 xong và route lead riêng. Không API/key/adb/GPU/model/listener/CPU hog hoặc công việc nặng trong giai đoạn review nguồn.
+Review/report ở nhánh riêng `la-voice-review-a11y` từ freeze0c1082a9; không commit hoặc gộp main, không sửa production peer. Hai lượt Gradle CPU thường chỉ chạy sau khi lead mở băng. Không API/key/adb/GPU/model/listener/CPU hog/cài máy. Q12 đã có commit config/test riêng **d03d2805** từ main5be994b0 để lead ghép copyPO7811c9ec; không nằm trong APK candidate a11y này.
 
 Manifest nguồn `a11y-bfc712cb-voice/SHA256.json` SHA256 **75a67f9fe470cadf3d02ad5f56577c3573a256cea19e6ca537a91e99d4c3f20f**; đã readback SHA9 file candidate và5 file nền sau khôi phục, không chạy lại kiểm thử.
+
+## Bằng chứng reviewer build/JVM/lint
+
+`a11y-bfc712cb-voice/validation/SHA256.json` SHA256 **f5d5131506f5997eb62e9ef75ac5d133a47bcddeb499a1aad32b2bbb049a388c**. Full JUnit61suite, XML lint full/a11y, log gzip, commands/sourceSHA/APK metadata lưu riêng; đã readback manifest và SHA raw sau giải nén. Hai session build14622/lint24045 đã exit0, không còn job của lượt kiểm.

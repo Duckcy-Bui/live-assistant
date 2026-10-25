@@ -1,0 +1,11 @@
+{
+  "android/app/src/main/java/vn/live/assistant/MainActivity.kt": "ef578aed6bb65bbf02dc848652f410129ba829cbfeb89d6b068e7c8cc8726f11",
+  "android/app/src/main/java/vn/live/assistant/caidat/CaiDatActivity.kt": "401a00b58459257244a3a006d1e448f750e1a40cb5f9f67be9be522498272e59",
+  "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": "5f15d6d2bb83b95d33e5ce8d5b876375029b1f92e2cc37cfc5f7e50e2c364027",
+  "android/app/src/main/java/vn/live/assistant/bimat/NutXoaKeyHaiBuoc.kt": "942f4f3cfb8b55d481e1ec53698fb5aafde9fac683aba26c745ab0f0f070b19f",
+  "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt": "bfa6c6bfdbd253643231cf6feb3236bcb89e84e9890d045e03839d6d429c4200",
+  "android/app/src/main/java/vn/live/assistant/trogiup/MauTroNang.kt": "c68d7907fb711613576d114ef3dcdb82dbcb4d6e2c4c0e4e48c21c5f47cd8429",
+  "android/app/src/test/java/vn/live/assistant/trogiup/MauTroNangTest.kt": "319bd484f9dcd4836befce689043a901e76a5994624cac692cb75f7a1b343ef3",
+  "android/tools/TRO-NANG.md": "7b606472dc996c81c711c459334ef76de0734df6498e61f14daba10e89351a82",
+  "android/tools/a11y-only.init.gradle": "d018219a76c4908b1d50c212eafb55f8ac55fe21e6edf6524b277bcdf1106810"
+}
