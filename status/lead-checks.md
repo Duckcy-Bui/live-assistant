@@ -1127,3 +1127,11 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:25 cron: brain lô 5, frontend M3, qa review M2, po copy 6.7, voice chờ; A06 không nối; cand lô 3 chạy.
 - 10-25 14:26 watchdog: voice rảnh → làm thay brain sửa closing() SQLite; brain còn lô 5 → M2 VN.
 - 10-25 14:28 GỘP lô 3 test brain + qa reports → main 6a5b2784: brain e5a38810, frontend review a8415fd9, qa 29f9c6de (hotfix), 6573cb85 (APK), b9f2c6b9/173b98ea (SQLite khép). 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED.
+- 10-25 14:29 qa M2 ĐẠT 82764f51+d57b0ee8 (2020 chuỗi PC differential, 1923 reject đều chặn); VN V01–V16 đã biết thiếu. Gộp M2 + po 923e0ecf sau lô 4. qa hàng: lô 5 → M3.
+- 10-25 14:29 brain lô 5 91a55f08 (5 file cuối, 787 PASS thường+tải) → qa review. brain → M2 VN.
+- 10-25 14:29 po copy M3 a4ac3111 §6.7 → frontend.
+- 10-25 14:33 voice closing() 4745fda9 (2 wrapper prod, 10 FAIL→PASS), 6 bộ đang chạy. frontend M3 404b8a71 build cuối.
+- 10-25 14:33 cand lô 4: brain 4 FAIL/783 (test_runtime first_text_timeout + hedge_winner… , 2 tên mất do tail -3) lúc load 11,5 (voice 6 bộ + QA lô 5 tải + frontend Gradle). test_runtime chạy riêng 11/11 PASS. Chạy lại brain khi máy bớt tải rồi mới gộp.
+- 10-25 14:33 brain lô 5 helper 3326411f → qa review cả chuỗi.
+- 10-25 14:34 qa lô 5 thường: 1 FAIL test_runtime.py:69 hedge_winner (policy .4/.2s total_turn_timeout, pump trễ 147ms) — ngoài lô 5, cùng ca lead thấy ở cand lô 4 dưới tải. test_runtime dùng policy thời gian thật nhỏ → cần ManualTimers/nhân tỉ lệ, giao brain sau M2 VN.
+- 10-25 14:35 cron: brain M2 VN, voice 6 bộ closing, frontend M3 build, qa lô 5 tải, po chờ; A06 không nối.

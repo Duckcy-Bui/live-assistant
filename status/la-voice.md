@@ -593,3 +593,5 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T14:13:18.419606+07:00 BẮT ĐẦU lô4 waits brain làm thay la-brain; nhánh la-voice-brain-waits-lot4 từmain2ba116c993235b0201458caf37318e11ad914e0e. Chọn≤5file ngoài lô1/2/3, chỉtest; giữassertion/deadline nghiệpvụ, chạybrain thường+tải, khôngGPU/API/key/adb.
 
 - 2026-10-25T14:24:59.537343+07:00 XONG lô 4 test brain (làm thay la-brain): source 82c9b30e2be1b58d0a5bda0a420d023fe31342df + report/evidence 081b0be0b2986d1b032d79d6d9670f5b61876e26. Đúng 5 file, 5 watchdog/4 import; toàn AST còn lại khớp, giữ 134+2 assertion, 11 file lô1/2/3 nguyên byte. Brain thường 787 PASS+3194sub/4skip111,98s; tải cùng kết quả152,36s, worker đã reaped. Cây sạch, không sản phẩm/GPU/API/key/adb; chờ QA/lead, chưa gộp.
+
+- 2026-10-25T14:30:06+07:00 — START SQLite explicit-close, làm thay cho la-brain. Nhánh la-voice-sqlite-close từ main 62d1e604bf96fe3eb63feacbde53e560402e03a2; sửa 2 reader RO + fixture legacy theo QA173b98ea, rà root brain non-test, regression close + đủ6suite CPU; không đổi ledger/tiền, khôngGPU/API/adb.
