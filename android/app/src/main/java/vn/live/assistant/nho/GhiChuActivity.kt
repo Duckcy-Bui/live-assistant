@@ -178,12 +178,12 @@ private fun ManNho(activity: GhiChuActivity) {
                         onCheckedChange = null, modifier = Modifier.clearAndSetSemantics {})
                 }
                 if (banMoi != null) {
-                    Text(CauTaoGhiChu.TIEU_DE)
+                    Text(CauTaoGhiChu.TIEU_DE, modifier = Modifier.semantics { heading() })
                     Text(CauTaoGhiChu.NHAP)
                     Text(CauTaoGhiChu.PHAM_VI)
                     Text("${CauNho.NGUON}: ${CauTaoGhiChu.TU_GHI}")
                     SuaGhiChu(draft!!, !busy, tuGhi = true) { draft = it }
-                    Button(enabled = !busy && taoHopLe && masterNow && rows.state.enabled, onClick = {
+                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && taoHopLe && masterNow && rows.state.enabled, onClick = {
                         val ban = banMoi ?: return@Button
                         val content = draft ?: return@Button
                         dangKiemTao = true
@@ -191,12 +191,12 @@ private fun ManNho(activity: GhiChuActivity) {
                             xacNhanLuu = withContext(Dispatchers.IO) { m.tao.xacNhan(ban, BanSuaGhiChu.noiDung(content)) }
                         }
                     }) { Text(CauTaoGhiChu.LUU) }
-                    OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(CauCaiDat.HUY) }
+                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(CauCaiDat.HUY) }
                 } else if (selected == null) {
                     if (!masterNow) Text(CauTaoGhiChu.MASTER_TAT)
                     else if (!rows.state.enabled) Text(CauTaoGhiChu.hoSoTat(ten))
                     if (rows.notes.size >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))
-                    Button(enabled = !busy && masterNow && rows.state.enabled && rows.notes.size < MAX_NOTES, onClick = {
+                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && rows.state.enabled && rows.notes.size < MAX_NOTES, onClick = {
                         boChon(); dangKiemTao = true
                         chay {
                             banMoi = withContext(Dispatchers.IO) { m.tao.mo(profile) }
@@ -249,8 +249,8 @@ private fun ManNho(activity: GhiChuActivity) {
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { m?.tao?.huyXacNhan(); xacNhanLuu = null },
         title = { Text(CauTaoGhiChu.TIEU_DE_XAC_NHAN) },
-        text = { Text(CauTaoGhiChu.noiDung(ten)) },
-        confirmButton = { TextButton(enabled = !busy, onClick = {
+        text = { Text(CauTaoGhiChu.noiDung(ten), modifier = Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = { TextButton(modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
             if (busy) return@TextButton
             val confirmed = xacNhanLuu ?: return@TextButton
             xacNhanLuu = null
@@ -264,7 +264,7 @@ private fun ManNho(activity: GhiChuActivity) {
                 }
             }
         }) { Text(CauTaoGhiChu.XAC_NHAN) } },
-        dismissButton = { TextButton(onClick = { m?.tao?.huyXacNhan(); xacNhanLuu = null }) { Text(CauCaiDat.HUY) } },
+        dismissButton = { TextButton(modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.tao?.huyXacNhan(); xacNhanLuu = null }) { Text(CauCaiDat.HUY) } },
     )
     if (token != null) AlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
