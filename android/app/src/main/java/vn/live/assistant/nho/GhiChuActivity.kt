@@ -62,7 +62,7 @@ class GhiChuActivity : ComponentActivity() {
     }
 }
 
-private data class KhoMan(val controller: QuanLyGhiChu, val master: Boolean, val profiles: List<HoSoHienThi>)
+private data class KhoMan(val controller: QuanLyGhiChu, val tao: TaoGhiChu, val master: Boolean, val profiles: List<HoSoHienThi>)
 
 @Composable
 private fun ManNho(activity: GhiChuActivity) {
@@ -73,6 +73,10 @@ private fun ManNho(activity: GhiChuActivity) {
     val listing = docDanhSach.ketQua
     var selected by remember { mutableStateOf<NoteRead?>(null) }
     var edit by remember { mutableStateOf(false) }
+    var taoHopLe by remember { mutableStateOf(false) }
+    var dangKiemTao by remember { mutableStateOf(false) }
+    var banMoi by remember { mutableStateOf<TaoGhiChu.BanMoi?>(null) }
+    var xacNhanLuu by remember { mutableStateOf<TaoGhiChu.XacNhan?>(null) }
     var draft by remember { mutableStateOf<NoteContent?>(null) }
     var token by remember { mutableStateOf<QuanLyGhiChu.XacNhan?>(null) }
     var all by remember { mutableStateOf(false) }
@@ -82,24 +86,33 @@ private fun ManNho(activity: GhiChuActivity) {
     var message by remember { mutableStateOf<String?>(null) }
     fun chay(baoDangLam: String = CauNho.DANG_DOC, action: suspend () -> Unit) {
         if (busy) return
+        val tao = dangKiemTao || baoDangLam == CauTaoGhiChu.DANG_LUU
         busy = true; operation = baoDangLam; message = null
         scope.launch {
             try { action() }
             catch (e: CancellationException) { throw e }
             catch (e: NoteError) {
-                if (baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
-                if (e.code == "master_disabled") { masterNow = false; edit = false; draft = null }
-                message = CauNho.loi(e.code, model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile,
+                if (!tao && baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
+                if (e.code == "master_disabled") {
+                    masterNow = false; edit = false
+                    if (banMoi == null) draft = null
+                }
+                if (tao && !TaoGhiChu.loiNoiDung(e.code)) taoHopLe = false
+                val tenLoi = model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile
+                message = if (tao) CauTaoGhiChu.loi(e.code, tenLoi, baoDangLam == CauTaoGhiChu.DANG_LUU) else CauNho.loi(e.code, model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile,
                     baoDangLam == CauNho.DANG_LUU)
             }
             catch (_: Exception) {
-                if (baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
-                message = if (baoDangLam == CauNho.DANG_LUU) CauNho.LOI_LUU else CauNho.LOI_DOC
+                if (!tao && baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
+                if (tao) taoHopLe = false
+                message = if (tao) {
+                    if (baoDangLam == CauTaoGhiChu.DANG_LUU) CauTaoGhiChu.LOI_LUU else CauTaoGhiChu.CHUA_KIEM
+                } else if (baoDangLam == CauNho.DANG_LUU) CauNho.LOI_LUU else CauNho.LOI_DOC
             }
-            finally { busy = false }
+            finally { busy = false; dangKiemTao = false }
         }
     }
-    fun boChon() { selected = null; draft = null; edit = false; token = null; model?.controller?.huyXoa() }
+    fun boChon() { selected = null; draft = null; edit = false; token = null; model?.controller?.huyXoa(); model?.tao?.huy(); banMoi = null; xacNhanLuu = null; taoHopLe = false }
     suspend fun tai(p: String) {
         val yeuCau = docDanhSach.batDau(p)
         docDanhSach = yeuCau // Bỏ kết quả cũ TRƯỚC khi chờ I/O.
@@ -119,13 +132,14 @@ private fun ManNho(activity: GhiChuActivity) {
                 val profiles = activity.assets.open("settings/profiles.json").bufferedReader(Charsets.UTF_8).use {
                     DanhSachHoSo.doc(it.readText()).muc
                 }
-                KhoMan(QuanLyGhiChu(MemoryNoteStore.forApp(activity, flag), flag,
-                    { CoNho.docTep(files) }, { SystemClock.elapsedRealtime() }), flag, profiles)
+                val store = MemoryNoteStore.forApp(activity, flag)
+                KhoMan(QuanLyGhiChu(store, flag, { CoNho.docTep(files) }, { SystemClock.elapsedRealtime() }),
+                    TaoGhiChu(store, flag, { CoNho.docTep(files) }, { SystemClock.elapsedRealtime() }), flag, profiles)
             }
             model = loaded; masterNow = loaded.master; tai(profile)
         }
     }
-    DisposableEffect(model) { onDispose { model?.controller?.huyXoa() } }
+    DisposableEffect(model) { onDispose { model?.controller?.huyXoa(); model?.tao?.huy() } }
     val m = model
     val ten = m?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -151,7 +165,30 @@ private fun ManNho(activity: GhiChuActivity) {
                         }
                     })
                 }
-                if (selected == null) {
+                if (banMoi != null) {
+                    Text(CauTaoGhiChu.TIEU_DE)
+                    Text(CauTaoGhiChu.NHAP)
+                    Text(CauTaoGhiChu.PHAM_VI)
+                    Text("${CauNho.NGUON}: ${CauTaoGhiChu.TU_GHI}")
+                    SuaGhiChu(draft!!, !busy, tuGhi = true) { draft = it }
+                    Button(enabled = !busy && taoHopLe && masterNow && rows.state.enabled, onClick = {
+                        dangKiemTao = true
+                        chay {
+                            xacNhanLuu = withContext(Dispatchers.IO) { m.tao.xacNhan(banMoi!!, BanSuaGhiChu.noiDung(draft!!)) }
+                        }
+                    }) { Text(CauTaoGhiChu.LUU) }
+                    OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(CauCaiDat.HUY) }
+                } else if (selected == null) {
+                    if (!masterNow) Text(CauTaoGhiChu.MASTER_TAT)
+                    else if (!rows.state.enabled) Text(CauTaoGhiChu.hoSoTat(ten))
+                    if (rows.notes.size >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))
+                    Button(enabled = !busy && masterNow && rows.state.enabled && rows.notes.size < MAX_NOTES, onClick = {
+                        boChon(); dangKiemTao = true
+                        chay {
+                            banMoi = withContext(Dispatchers.IO) { m.tao.mo(profile) }
+                            draft = BanSuaGhiChu.mo(NoteContent("", "", emptyList(), emptyList(), "", emptyList())); taoHopLe = true
+                        }
+                    }) { Text(CauTaoGhiChu.TAO) }
                     if (!busy && docDanhSach.hienRong) Text(CauNho.RONG)
                     for (n in rows.notes) OutlinedButton(enabled = !busy, onClick = {
                         chay {
@@ -168,7 +205,7 @@ private fun ManNho(activity: GhiChuActivity) {
                     Text(han(read.note.expiresAt))
                     if (edit) {
                         Text(CauNho.NHAP)
-                        SuaGhiChu(draft!!, !busy) { draft = it }
+                        SuaGhiChu(draft!!, !busy, tuGhi = read.note.scope.kind == "manual") { draft = it }
                         Button(enabled = !busy, onClick = {
                             chay(CauNho.DANG_LUU) {
                                 withContext(Dispatchers.IO) { m.controller.luu(read, BanSuaGhiChu.noiDung(draft!!)) }
@@ -176,7 +213,7 @@ private fun ManNho(activity: GhiChuActivity) {
                             }
                         }) { Text(CauNho.LUU) }
                     } else {
-                        XemGhiChu(read.note.content)
+                        XemGhiChu(read.note.content, read.note.scope.kind == "manual")
                         if (masterNow && !read.state.enabled) Text(CauNho.khoaHoSo(ten))
                         Button(enabled = !busy && masterNow && read.state.enabled, onClick = { draft = BanSuaGhiChu.mo(read.note.content); edit = true }) { Text(CauNho.SUA) }
                     }
@@ -194,6 +231,25 @@ private fun ManNho(activity: GhiChuActivity) {
         if (busy) { Text(operation); CircularProgressIndicator() }
         OutlinedButton(onClick = { activity.finish() }) { Text(CauCaiDat.DONG) }
     }
+    if (xacNhanLuu != null) AlertDialog(
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        onDismissRequest = { m?.tao?.huyXacNhan(); xacNhanLuu = null },
+        title = { Text(CauTaoGhiChu.TIEU_DE_XAC_NHAN) },
+        text = { Text(CauTaoGhiChu.noiDung(ten)) },
+        confirmButton = { TextButton(enabled = !busy, onClick = {
+            val confirmed = xacNhanLuu!!; xacNhanLuu = null
+            chay(CauTaoGhiChu.DANG_LUU) {
+                try {
+                    withContext(Dispatchers.IO) { m!!.tao.luu(confirmed) }
+                    boChon(); message = CauTaoGhiChu.daLuu(ten); tai(profile)
+                } catch (e: NoteError) {
+                    if (!TaoGhiChu.loiNoiDung(e.code)) taoHopLe = false // Giữ nháp, yêu cầu kiểm lại danh sách; không retry tự động.
+                    throw e
+                }
+            }
+        }) { Text(CauTaoGhiChu.XAC_NHAN) } },
+        dismissButton = { TextButton(onClick = { m?.tao?.huyXacNhan(); xacNhanLuu = null }) { Text(CauCaiDat.HUY) } },
+    )
     if (token != null) AlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { m?.controller?.huyXoa(); token = null },
@@ -220,18 +276,19 @@ private fun ManNho(activity: GhiChuActivity) {
 
 private fun han(seconds: Long): String = CauNho.hetHan(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
     .withZone(ZoneId.systemDefault()).format(Instant.ofEpochSecond(seconds)))
-@Composable private fun XemGhiChu(c: NoteContent) {
-    val fields = listOf(c.title, c.goal, c.done.joinToString("\n") { "${CauNho.NGUON}: ${CauNho.nguon(it.source)}: ${it.text}" },
+@Composable private fun XemGhiChu(c: NoteContent, tuGhi: Boolean) {
+    if (tuGhi) Text("${CauNho.NGUON}: ${CauTaoGhiChu.TU_GHI}")
+    val fields = listOf(c.title, c.goal, c.done.joinToString("\n") { "${CauNho.NGUON}: ${nguonMuc(it.source, tuGhi)}: ${it.text}" },
         c.pending.joinToString("\n"), c.nextStep, c.uncertain.joinToString("\n"))
     fields.forEachIndexed { i, value -> Text("${CauNho.nhan[i]}: ${value.ifBlank { CauNho.CHUA_GHI }}") }
 }
-@Composable private fun SuaGhiChu(c: NoteContent, enabled: Boolean, change: (NoteContent) -> Unit) {
+@Composable private fun SuaGhiChu(c: NoteContent, enabled: Boolean, tuGhi: Boolean = false, change: (NoteContent) -> Unit) {
     OutlinedTextField(c.title, { change(c.copy(title = it)) }, label = { Text(CauNho.nhan[0]) }, enabled = enabled)
     OutlinedTextField(c.goal, { change(c.copy(goal = it)) }, label = { Text(CauNho.nhan[1]) }, enabled = enabled)
     // Giữ nguồn từng mục đã lưu, không đổi lời trợ lý thành việc người dùng đã làm.
     for (i in c.done.indices) OutlinedTextField(c.done[i].text, { text ->
         change(c.copy(done = c.done.mapIndexed { j, d -> if (i == j) d.copy(text = text) else d }))
-    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${CauNho.NGUON}: ${CauNho.nguon(c.done[i].source)})") }, enabled = enabled)
+    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${CauNho.NGUON}: ${nguonMuc(c.done[i].source, tuGhi)})") }, enabled = enabled)
     for (i in c.pending.indices) OutlinedTextField(c.pending[i], { text ->
         change(c.copy(pending = c.pending.mapIndexed { j, s -> if (i == j) text else s }))
     }, label = { Text("${CauNho.nhan[3]} ${i + 1}") }, enabled = enabled)
@@ -240,3 +297,5 @@ private fun han(seconds: Long): String = CauNho.hetHan(DateTimeFormatter.ofPatte
         change(c.copy(uncertain = c.uncertain.mapIndexed { j, s -> if (i == j) text else s }))
     }, label = { Text("${CauNho.nhan[5]} ${i + 1}") }, enabled = enabled)
 }
+
+private fun nguonMuc(source: String, tuGhi: Boolean) = if (tuGhi && source == "user_reported") CauTaoGhiChu.TU_GHI else CauNho.nguon(source)
