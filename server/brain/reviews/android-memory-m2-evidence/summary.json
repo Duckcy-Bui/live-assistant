@@ -1,0 +1,36 @@
+{
+  "android_runtime": "UNRUN",
+  "api_gpu_adb": "not used",
+  "apk_sha256": "53555feef518dc7c3a30382cd2b50de8bb6eed7c9c117c55d4734aeab9524b83",
+  "artifacts_sha256": {
+    "server/brain/reviews/android-memory-m2-evidence/SummarySourceFilterTest.xml.gz": "f5276b842b0a449969d5b36900311654ecbddafe2fe9a52beb8e44c8deef9be0",
+    "server/brain/reviews/android-memory-m2-evidence/gradle-final.log.gz": "d19fad9ba8499f4c10db2167d57914f131e94337153d3c8ff9f27dc24f7858a5",
+    "server/brain/reviews/android-memory-m2-evidence/python-final.log.gz": "aeac2d41671a4c53f33ec0bea5dd59df98b1dd67f0d3d4bd2bfbdbdd0385af6b",
+    "server/brain/reviews/android-memory-m2-evidence/unicode-before.log.gz": "c4a1113de256c57f94870655c612f09decc3d15db3405f33bdfaa87201995883"
+  },
+  "base": "483b7920fdf7e0cabe8256ad9c119055fd9d1fc4",
+  "gradle": "--offline testDebugUnitTest assembleDebug; BUILD SUCCESSFUL in 5s",
+  "jvm": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 393
+  },
+  "m2_jvm_tests": 8,
+  "negative_control": "before explicit Python word boundary: boundary_combining expected false but got true; preserved failed Gradle log",
+  "new_runtime_dependencies": 0,
+  "oracle_fixtures": 65,
+  "pc_reject_preserved": "all rejected cases from real safe_text in 65 fixtures blocked; not universal Unicode equivalence proof",
+  "production_bindings": 0,
+  "python_tests": 7,
+  "schema": 1,
+  "scope": "source/JVM only; Android runtime UNRUN; no POST/UI binding",
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/SummarySourceFilter.kt": "0e8e3552567a1c33ce0d3f8e2ecdbd171185a6646791a298352e25a356282913",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/SummarySourceFilterTest.kt": "458269645a26644c89ed2807dbd3f197183821a398c70a50cd30a2aede6df226",
+    "android/app/src/test/resources/brain/memory-source-v1.json": "dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137",
+    "android/tools/memory_source_vectors.py": "8f155f23198f87eda505909e0965b0ab1a4b9c273191db5317d724b4ceaf9418",
+    "android/tools/test_memory_source_vectors.py": "e4e770359377b48cc7b11683a6af053c43c17872980cf5b00ea859a93b93b9d9"
+  },
+  "test_vector_in_apk": false
+}

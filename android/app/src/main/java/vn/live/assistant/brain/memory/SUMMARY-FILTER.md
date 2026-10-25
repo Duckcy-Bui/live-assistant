@@ -1,0 +1,45 @@
+# M2 — kiểm nguồn trước khi xin tóm tắt
+
+Ứng viên từ `483b7920`, theo điểm R1 của PO `73482fc1`. Chỉ có hàm Kotlin thuần, chưa nối POST, UI hoặc kho M1; không đổi cờ mặc định, model, STT, quỹ hay token. Không tự bật nhớ qua buổi.
+
+PC hiện gọi `memory_schema.safe_text` trên từng nguồn trước `begin_memory` và trước model (`server/brain/memory.py`). PC **từ chối**, không tự gửi bản đã che để model sửa. M2 giữ nguyên nguyên tắc này: phát hiện mẫu cấm thì `canSend=false`, `sendableText=null`. `redactedText` không phải giấy phép gửi. Bộ lọc không thay thế bước người dùng xem/xác nhận nháp hoặc xác nhận riêng tư.
+
+## Giao diện
+
+- `SummarySourceFilter.inspect(String?)`: kiểm một nguồn chữ.
+- `inspectMessages(List<String>)`: ghép toàn bộ nguồn bằng LF rồi kiểm; phát hiện được nhãn `mật khẩu` và giá trị nằm ở hai đoạn liên tiếp. Đây là **kiểm cả nguồn**, không tự loại dòng nguy hiểm rồi gửi phần còn lại.
+- `SummarySourceCheck`: `canSend`, `sendableText`, `redactedText`, tập mã `reasons` bất biến. `toString()` chỉ chứa mã và cờ, không chứa chữ nguồn.
+- Mã đóng: `INVALID_TEXT`, `TOO_LONG`, `PC_UNSAFE`, `CREDENTIAL`, `OTP`, `EMAIL`, `CARD`. Không dùng exception chứa dữ liệu nguồn để báo lỗi nội dung.
+
+Caller ở lát sau phải gửi **chính `sendableText` của nguồn đã kiểm**, không kiểm rồi lấy nguồn cũ/nguồn mới để gửi. Hiện chưa có caller sản phẩm nên chưa có bằng chứng 0 POST trên Android. Giá trị rỗng chỉ có nghĩa không thấy mẫu cấm; kiểm nguồn rỗng, quota, cờ, quyền xác nhận vẫn là trách nhiệm lớp gọi sau này.
+
+## Quy tắc phiên bản 1
+
+| Nhóm | Cách xử lý |
+|---|---|
+| PC | Cùng 9 mẫu của `safe_text`: tiền tố key; nhãn mật khẩu/API key/secret/authorization; Bearer; PEM private key; data ảnh/âm; chuỗi dài giống binary; transcript có vai; HTML; code fence. |
+| Credential mở rộng | Nhãn token/access/refresh/auth/id token, client secret, session key/token/id, Cookie/Set-Cookie, JWT có ba phần. Che **cả nguồn** khi có credential hoặc bất kỳ mẫu cấm PC; không để đuôi mật khẩu nhiều từ/nhiều dòng hiện lại. |
+| OTP/PIN | Nhãn OTP/PIN hoặc mã xác thực/xác minh/dùng một lần/bảo mật, sau đó 4–8 chữ số ASCII (có thể cách bằng khoảng trắng hoặc dấu gạch). Không che số đơn 123456 không có ngữ cảnh. |
+| Email | Nhận diện rộng địa chỉ có `@`, cả Unicode/tên miền nội bộ; che vùng khớp. Đây không phải trình xác thực RFC. |
+| Số thẻ | Dãy 13–19 chữ số ASCII, cách bằng khoảng trắng/gạch, đúng Luhn; hoặc có nhãn số thẻ/card number/PAN thì chặn cả khi checksum sai/giá trị ngắn. Che vùng khớp. |
+
+Các nhóm mở rộng không được nhận là hành vi PC đã có. Vector lưu `pc.allowed` riêng, gọi **hàm PC thật** để tạo giá trị; mọi ca PC từ chối trong vector đều bị Kotlin chặn. Chưa chứng minh tương đương mọi chuỗi Unicode hoặc khả năng phát hiện mọi bí mật.
+
+Ranh giới từ dùng chữ/số Unicode và `_` như Python `re`; không dùng trực tiếp `\b` của JVM vì JVM còn nhận dấu kết hợp/connector/joiner là từ. Có vector phản ví dụ cho cả ba và chữ số La Mã.
+
+Giới hạn 12.000 Unicode code point/40 nguồn theo `MemoryPolicy` PC. Kiểm kích thước trước regex; từ chối C0 trừ LF/tab, surrogate đơn và null. Sau đó chuẩn hoá NFC, bỏ khoảng trắng hai đầu như `safe_text`. Không đụng byte prompt/profile. Số quá dài được quét tuyến tính khi kiểm Luhn. Đầu vào quá hạn/sai Unicode chỉ trả dấu che, không echo.
+
+## Giới hạn riêng tư
+
+`[ĐÃ CHE]` là marker nội bộ, chưa phải câu chữ UI được duyệt. Bản đã che vẫn có thể chứa thông tin cá nhân không thuộc các mẫu này: không log, không telemetry, không dùng nó làm nguồn gửi thay thế. Bộ lọc hữu hạn có thể chặn nhầm (ví dụ chuỗi số hợp lệ Luhn hoặc email trong tài liệu) và bỏ sót bí mật không nhãn, bị mã hoá, viết cách điệu/zero-width, số viết bằng chữ hoặc tách giữa các ký tự. Kết quả `canSend=true` chỉ xác nhận không thấy các mẫu đã định nghĩa, không xác nhận nguồn không còn dữ liệu riêng tư. Màn nháp/recents và quy tắc quota khi huỷ/lỗi vẫn thuộc các lát sau.
+
+## Kiểm offline
+
+```sh
+python3 android/tools/memory_source_vectors.py --check
+python3 -m unittest discover -s android/tools -p test_memory_source_vectors.py -v
+ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21 \
+  ./android/gradlew -p android --offline testDebugUnitTest assembleDebug
+```
+
+`memory-source-v1.json` chỉ ở test resources, 65 fixture giả; ghim SHA oracle Python + ba file PC liên quan. `--check` so nguyên artifact và các SHA, không sửa artifact. Nếu PC thay quy tắc, cần review/release vector mới, không âm thầm coi oracle cũ vẫn khớp. Không key thật, tài khoản thật hoặc hội thoại người dùng trong fixture. JVM/build không phải chứng cứ runtime Android hay nghiệm thu riêng tư.
