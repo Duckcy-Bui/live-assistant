@@ -1,0 +1,20 @@
+{
+  "candidate": "8d5c9f5cc4b7b499cd2568954574ee37577aa2ca",
+  "producer_probe_commit": "13c9349f71a14aac17dab9a60496e02ceb291e87",
+  "files": {
+    "server/brain/reviews/T5.84-LOT2-VOICE-REVIEW.md": "49aa200edc5e5be6652bb588f02d4da21cfb6bd022d1e8f2de7415bbbaa0d936",
+    "server/brain/reviews/check_waits_lot2_frontend.py": "daee6ac5f841d3e3e0e3a9c07e08f128d32e6673755b57c51acfbcbd821e4cb0",
+    "server/brain/reviews/check_waits_lot2_voice.py": "553d1478d1c7ca771666eda666acad6c06ec9d4b1bd6a3e1dcee0846a0f2dbe0",
+    "server/brain/reviews/waits-lot2-voice/audit.json": "999da865cc64741c2f11f9e18948311b17830b2e57b5142517240190b0042fd0",
+    "server/brain/reviews/waits-lot2-voice/author-probe.json": "edf737acf865eb4e6c58a25c46baa4bdde5a7e2bcd82b33621f6df0aa34c0c12",
+    "server/brain/reviews/waits-lot2-voice/load-workers.json": "075e36c8057db54c14f0501247da2cb124d3bbbb63db9892d2a638594ecd0476",
+    "server/brain/reviews/waits-lot2-voice/load.log.gz": "4fc32da8c1d2d5bd7f1926a6a2a414a04d3d1a13ce93fd41c99064592dd77bcb",
+    "server/brain/reviews/waits-lot2-voice/load.xml.gz": "3970b14f72bc7898da0dbd950353ae1739bd9919ad675b88203bcb31197d9c68",
+    "server/brain/reviews/waits-lot2-voice/normal.log.gz": "6d765710fd64a36bcb8e89491c7c78c4c777453cfaad4e829e1c02a7b779cf70",
+    "server/brain/reviews/waits-lot2-voice/normal.xml.gz": "ce7167b475b019e7745cc07686a8187f6b9460e1bafe651b3224a85cd7a58557",
+    "server/brain/reviews/waits-lot2-voice/runs.json": "b4759da8f639cb1013d96038c0e49b8eae994f0b84dd32bab473ca8ea8c882c2",
+    "server/brain/reviews/waits-lot2-voice/source-hashes.json": "3f24a013c3eb5253a2521896a7410e9057676e6711b19251610bfc3b8f8bad89",
+    "server/brain/reviews/waits-lot2-voice/voice-probe.json": "43386a847ba7724da6e6e003f00eeaf734c4923dc3cd251495789569f9620e01",
+    "server/brain/reviews/waits_lot2_voice_runner.py": "0d12ac0cc84271f75ad50202060b8f89e2ae1a44591adc53b4cf870137a9e900"
+  }
+}

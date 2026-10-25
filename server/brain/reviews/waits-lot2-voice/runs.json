@@ -1,0 +1,106 @@
+[
+  {
+    "name": "normal",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "not gpu",
+      "server/brain",
+      "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-voice-review-brain-waits-lot2/server/brain/reviews/waits-lot2-voice/normal.xml"
+    ],
+    "returncode": 0,
+    "wall_seconds": 113.2710779400004,
+    "worker_ready": [],
+    "load_affinity": null,
+    "worker_finished": []
+  },
+  {
+    "name": "load",
+    "command": [
+      "taskset",
+      "-c",
+      "0,1,2,3",
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "not gpu",
+      "server/brain",
+      "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-voice-review-brain-waits-lot2/server/brain/reviews/waits-lot2-voice/load.xml"
+    ],
+    "returncode": 0,
+    "wall_seconds": 140.38809440100158,
+    "worker_ready": [
+      {
+        "ready": true,
+        "pid": 2338551,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "ready": true,
+        "pid": 2338552,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "load_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "worker_finished": [
+      {
+        "pid": 2338551,
+        "alive_until_suite_finished": true,
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "output": [
+          {
+            "pid": 2338551,
+            "wall_seconds": 140.3760963140012,
+            "cpu_seconds": 140.359601,
+            "loops": 182710,
+            "checksum": 2886309511
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "pid": 2338552,
+        "alive_until_suite_finished": true,
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "output": [
+          {
+            "pid": 2338552,
+            "wall_seconds": 140.3665072310032,
+            "cpu_seconds": 140.341109,
+            "loops": 187624,
+            "checksum": 2293225095
+          }
+        ],
+        "stderr": ""
+      }
+    ]
+  }
+]
