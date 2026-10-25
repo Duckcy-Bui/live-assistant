@@ -1,0 +1,12 @@
+{
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/TEST-vn.live.assistant.brain.memory.SummarySourceFilterTest.xml.gz": "6dc07bed8efce65d0aad82617e8e8fa38523a63f43d4a5f67954d5f194a22532",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/before.log.gz": "2bc1d74544a706470321830a414d32b3b27fe80fbcf1c2f64d1c9594557d3d67",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/before.xml.gz": "401d9981d662c53e2b30bca991a79d0b8132d2b51143dc456d7b4e95600cc340",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/final.log.gz": "d0cd1f589dc7e3238101325e07437aa5844627f73e88e6da59e1bc3ce12e0686",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/summary.json": "638bc58040377a7526fb1527a9fdcd54f33f9fdd74ef2b3bd5fcdbc6bbfd312b",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/TEST-vn.live.assistant.brain.memory.SummarySourceCodepointTest.xml.gz": "1b1b98a66f3c39e28d984419847a69f60c4ea19f48e09e27a0fb0dfac8de8be8",
+  "server/brain/reviews/android-memory-m2-codepoints-evidence/TEST-vn.live.assistant.brain.memory.SummarySourceVnTest.xml.gz": "5f880f82fd55a008a882d6cc8a49d22e1b950a8c69bafe0e1311b9a760eca8e6",
+  "android/app/src/main/java/vn/live/assistant/brain/memory/SummarySourceFilter.kt": "aabe3509ad4acbcbba676644543e0544aa5add233179e400887a8835325b1836",
+  "android/tools/memory_source_codepoint_vectors.py": "b9f6f142455a4bf39514c782fdb29b70ac72ce68e34621c3a203f381712cc640",
+  "android/app/src/test/resources/brain/memory-source-codepoints.json": "30438ba8a75cd3a4b7b1b26265c1254dc6c4747f1faeafbbdca30849a0d6c7cb"
+}

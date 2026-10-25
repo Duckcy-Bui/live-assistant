@@ -1,0 +1,23 @@
+{
+  "base": "03c5f671fdccfc21e95f3c17420153fb633e55cc",
+  "review": "bb4a0879",
+  "jvm": {
+    "tests": 403,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "before": {
+    "tests": 4,
+    "failures": 2
+  },
+  "vectors": {
+    "source": 18,
+    "messages": 15,
+    "v1_unchanged": true,
+    "v2_unchanged": true
+  },
+  "apk_sha256": "91ff7dc0588cee9367749286a86a8e047c4ebe2a060e9fed44608517e872cd85",
+  "android_runtime": "UNRUN",
+  "gpu_adb_api": false
+}

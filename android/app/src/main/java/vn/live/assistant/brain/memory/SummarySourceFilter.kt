@@ -47,11 +47,15 @@ object SummarySourceFilter {
         SummaryBlockReason.PHONE to regex("\\b(?:sdt|dt|(?:so\\s*)?dien\\s*thoai)\\b"+OWN+OPTIONAL+"\\+?[0-9]")
     )
     private fun detectionView(s: String): String = buildString {
-        for(c in Normalizer.normalize(s,Normalizer.Form.NFD)) {
-            when(Character.getType(c)) {
+        val nfd = Normalizer.normalize(s, Normalizer.Form.NFD)
+        var offset = 0
+        while (offset < nfd.length) {
+            val cp = nfd.codePointAt(offset)
+            offset += Character.charCount(cp)
+            when(Character.getType(cp)) {
                 Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt(),
                 Character.ENCLOSING_MARK.toInt() -> Unit
-                else -> append(when(c) { 'đ' -> 'd'; 'Đ' -> 'D'; else -> c })
+                else -> appendCodePoint(when(cp) { 'đ'.code -> 'd'.code; 'Đ'.code -> 'D'.code; else -> cp })
             }
         }
     }.lowercase(java.util.Locale.ROOT)

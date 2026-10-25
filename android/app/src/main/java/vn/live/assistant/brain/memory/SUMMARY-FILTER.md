@@ -52,3 +52,11 @@ ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21 \
 `memory-source-v1.json` chỉ ở test resources, 65 fixture giả; ghim SHA oracle Python + ba file PC liên quan. `--check` so nguyên artifact và các SHA, không sửa artifact. Nếu PC thay quy tắc, cần review/release vector mới, không âm thầm coi oracle cũ vẫn khớp. Không key thật, tài khoản thật hoặc hội thoại người dùng trong fixture. JVM/build không phải chứng cứ runtime Android hay nghiệm thu riêng tư.
 
 V2 có 103 nguồn + 30 ca ghép messages, ghim oracle Python/PC và SHA artifact v1. Chỉ fixture giả, chưa kiểm regex trên Android thật.
+
+## Hồi quy E05 — code point (review bb4a0879)
+
+View bỏ dấu duyệt NFD theo Unicode code point, không theo từng Char UTF-16; xét Mn/Mc/Me trên Int và appendCodePoint khi giữ. Vector bổ sung riêng `memory-source-codepoints.json` (18 nguồn + 15 messages) dùng Python v2 làm oracle, giữ nguyên v1/v2 lịch sử. Mn U+101FD và Mc U+1D165 ngoài BMP; Me U+20DD trong BMP (Unicode của oracle không có Me ngoài BMP). Emoji/ký tự ngoài BMP an toàn không bị tách hoặc biến đổi trong nguồn trả.
+
+Giới hạn đã đo bởi voice bb4a0879, chưa sửa: E01 zero-width chen trong nhãn; E02 sở hữu “của em”; E03 số CCCD fullwidth; E04 LF chen trong một từ. Oracle Python v2 lẫn Kotlin hiện cho qua; không gọi đây là bảo đảm không có bí mật. Bộ lọc chưa nối POST. Đề xuất mở rộng phải có quy tắc chung Python/Kotlin và review riêng; E05 không tự mở rộng các quy tắc đó.
+
+Kiểm bổ sung: `python3 android/tools/memory_source_codepoint_vectors.py --check`.
