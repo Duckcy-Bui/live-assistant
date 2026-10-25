@@ -1,0 +1,28 @@
+F.........                                                               [100%]
+=================================== FAILURES ===================================
+___________ IndependentTests.test_attempts_and_stages_from_original ____________
+
+self = <qa_check.IndependentTests testMethod=test_attempts_and_stages_from_original>
+
+    def test_attempts_and_stages_from_original(self):
+        self.assertEqual(Counter(r['run'] for r in ROWS),dict(run3=68,q7=4,q8=72))
+        self.assertEqual(len({r['attempt_id'] for r in ROWS}),144)
+        max_residual=0
+        for run,p in V['sources'].items():
+            raw=gzip.decompress(git(p['report_commit'],p['path']))
+            self.assertEqual(digest(raw),p['raw_sha256']);src=json.loads(raw)
+            starts={e['attempt_id']:e for e in src['attempt_trace'] if e['type']=='attempt_start'}
+            ends={e['attempt_id']:e for e in src['attempt_trace'] if e['type']=='attempt_end'}
+            payload={p['attempt_id']:p for p in src['request_payloads']}
+            records=src['results']+src['prelude_results']+src['warmup_results']
+            for row in (r for r in ROWS if r['run']==run):
+                rid=row['attempt_id'];s,e,p=starts[rid],ends[rid],payload[rid]
+>               joined=[r for r in records if r['session_id']==p['session_id'] and r['turn']==s['turn']]
+                                                                                   ^^^^^^^^^
+E               KeyError: 'turn'
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t580-review/qa_check.py:44: KeyError
+=========================== short test summary info ============================
+FAILED ::IndependentTests::test_attempts_and_stages_from_original - KeyError:...
+1 failed, 9 passed in 2.58s
+QA_AUDIT={"blocked_attempts": [], "seconds": 2.704, "local_hostname_resolution_allowed": true, "local_self_interface_connect_allowed": true, "inherited_by_subprocess": false}
