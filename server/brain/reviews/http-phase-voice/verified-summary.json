@@ -1,0 +1,100 @@
+{
+  "candidate": "a517c92c1591aebfcb5483c0bc2d0c80ccaaf36c",
+  "base": "6f88955b2d60b106e5b73abca97d395066945a56",
+  "candidate_source_sha256": {
+    "server/brain/CONTRACT.md": "b60a61dfc95131120637ae76b115b6339c96ba65a5fdb9d45fae97638a8f0e57",
+    "server/brain/async_provider.py": "db9e3ed7a2500939ab519624ca969e13dea8ded4d9f31c5b8a4cf90028138ee8",
+    "server/brain/engine.py": "e822f53b674dc020e148a84ba7d14188ed3ca237955e0be18c0bcc4b3bfb7da2",
+    "server/brain/reviews/Q11-TRANSPORT-PHASES-EVIDENCE.json": "082ee6d8b076adc9451fc5948562329eab7b684097954ccffe990f6e1408c347",
+    "server/brain/reviews/Q11-TRANSPORT-PHASES.md": "59ce557bcb7311f1d55b4e01d1071264a29b7f06f0099de0a0761ce561f8e015",
+    "server/brain/runtime.py": "16511413460ac219a4921727dc7bb94dc4033dbeb6452b6f2936bdbd066a252a",
+    "server/brain/test_transport_trace.py": "3f56dce1e9357573f80cd8a640db5834fcb3a67479c8321ab83a932533b02b80",
+    "server/brain/transport_trace.py": "597629a0eeb13dd0d2477e81516787705da1b57202ba60cbf80519934b39de71"
+  },
+  "candidate_files_unchanged": true,
+  "results": {
+    "brain": {
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "4",
+          "tests": "4200",
+          "time": "110.129",
+          "timestamp": "2026-10-25T17:59:14.776955+07:00",
+          "hostname": "duckcy-LOQ-15IAX9"
+        }
+      ],
+      "audit": {
+        "exit_code": 0,
+        "blocked_attempts": [],
+        "seconds": 110.31433304000029,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+      },
+      "skipped_names": [
+        "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+        "test_q11_50_payloads_through_real_entrypoint",
+        "test_q7_four_payloads_through_real_entrypoint",
+        "test_q8_72_payloads_through_real_entrypoint"
+      ]
+    },
+    "probe-final": {
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "5",
+          "time": "0.263",
+          "timestamp": "2026-10-25T18:00:59.541766+07:00",
+          "hostname": "duckcy-LOQ-15IAX9"
+        }
+      ],
+      "audit": {
+        "exit_code": 0,
+        "blocked_attempts": [],
+        "seconds": 0.3766039779998209,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+      },
+      "skipped_names": []
+    }
+  },
+  "off_equivalence_cases": 13,
+  "off_equivalence_helper_and_expected_unchanged_from_base": true,
+  "versions": {
+    "httpx": "0.28.1",
+    "httpcore": "1.0.9"
+  },
+  "probes_command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 <venv>/python -m server.brain.reviews.check_t584c_offline <out>/probe-final server/brain/reviews/http-phase-voice/probes/test_http_phase_voice.py",
+  "initial_reviewer_probe": "1 failed/4 passed; thiếu thinking=disabled cho model5.5 ở fixture; đã sửa duy nhất cấu hình fake provider rồi 5/5PASS; không sửa production/expected"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "brain/junit.xml.gz",
+    "raw_sha256": "0e116a5feea14d90281a259bc1af47c5d55034d0cdb916b0c5568ed9d0959f24",
+    "raw_bytes": 120532
+  },
+  {
+    "file": "brain.txt.gz",
+    "raw_sha256": "e9f5faf15457bff701f8eb1fc0bab7cdc13b422e6b748e4f61b3c8e57f9f0517",
+    "raw_bytes": 112199
+  },
+  {
+    "file": "probe-final/junit.xml.gz",
+    "raw_sha256": "5e573a8a74a5c96b1da0b6a3719564dd6243ab54078a4790da60d96069901bf0",
+    "raw_bytes": 1219
+  },
+  {
+    "file": "probe-run/junit.xml.gz",
+    "raw_sha256": "dd42fd02c5e08cefb1fe34070cffc7bef80514ad56df9190286db3f8fc54e5a6",
+    "raw_bytes": 3645
+  },
+  {
+    "file": "probes-final.txt.gz",
+    "raw_sha256": "4556b75d3701fe4427dd7219e5b269db747f76cf4013fa7d097d7e4fa4ae546a",
+    "raw_bytes": 2000
+  },
+  {
+    "file": "probes.txt.gz",
+    "raw_sha256": "4e4c536a3182fd969650cec52ef8a36993db9da56aef22beb61ee8f57d61af9c",
+    "raw_bytes": 4720
+  }
+]

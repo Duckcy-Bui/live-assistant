@@ -1,0 +1,25 @@
+{
+  "revision": "a517c92c1591aebfcb5483c0bc2d0c80ccaaf36c",
+  "started": "2026-10-25T17:59:14+07:00",
+  "load_start": [
+    1.94775390625,
+    3.60302734375,
+    3.28955078125
+  ],
+  "cpu_hog": false,
+  "command": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "server.brain.reviews.check_t584c_offline",
+    "/home/duckcy/work/live-assistant/.worktrees/la-voice-review-http-phases/server/brain/reviews/http-phase-voice/brain",
+    "server/brain"
+  ],
+  "exit_code": 0,
+  "seconds": 110.637,
+  "load_end": [
+    1.99267578125,
+    3.109375,
+    3.14453125
+  ],
+  "finished": "2026-10-25T18:01:05+07:00"
+}
