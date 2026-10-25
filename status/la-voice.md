@@ -515,3 +515,7 @@
 - 2026-10-25T09:57:33+07:00 — QA659e30e ĐẠT docs/source/CPU:74b09fe97f4ba15704cbf10c9b28ad1df1d26138, bench/NESTWIDGET-PROMPT-659e30e-REVIEW.md;17QA PASS0,24s/audit[],16cụm/19lần/170byte/hashkhớp. Runtimevẫn4mục,WER/latency16UNRUN,khôngGOđotiếp/khôngblockermới. Reviewerkhôngmodel/GPU/API/adb/âmowner;Q6review0527fb9dđãgửi. Voiceghinhận+báolead,chờroute,khôngtest/rerun/runtime/merge.
 
 - 2026-10-25T11:38:09+07:00 — START T6.2b theo lead11:36:nhánhmới la-voice-t62b-prep từmain54a9dda3;runbook1trang+collector chỉdumpsysbattery/thermalservice+testfakeCPU. Khôngadb/GPU/API/máythật,khôngđổi runtime.
+
+- 2026-10-25T11:50:01+07:00 — XONG T6.2boffline833e84c5/mainbase54a9dda3:runbook1trang+collector2dumpsys+50CPUPASS,fakeadb/clock,khôngmáythật/GPU/API. A2mixed/block0WERchính/10,20optional/haopinnull,đãbáolead,chờreview/GOmáy.
+
+- 2026-10-25T11:51:04+07:00 — START T5.82 chữ→đoạn đầu theo lead:la-voice-t582-first-chunk từmain8993ec13;offline replayQ8/run3,ngưỡng25/20/15+phrase;chưađổimặcđịnh. GPUVieNeu/STTchỉsauxácnhậnrảnh/khôngruntimekhác,0đAPI.

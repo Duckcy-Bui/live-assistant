@@ -1005,3 +1005,12 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:44 brain T5.81: lead duyệt Q11 21 ca/arm (+C04 báo riêng, so trên 20 ca chung).
 - 10-25 11:45 watchdog: po/voice/brain/frontend/qa đang chạy (B2 chữ, T6.2b, T5.81, T6.5a, review T5.80 + rà test). Không chặn.
 - 10-25 11:45 cron: 5 agent đang chạy, không chặn; A06 không nối.
+- 10-25 11:46 QA T5.80 ĐẠT e48697a8 (10 PASS, 144 attempt khớp); chờ hash evidence cuối rồi gộp 6eba1472.
+- 10-25 11:50 voice T6.2b 833e84c5 xong (runbook + collector, 50 PASS fake); giao qa review.
+- 10-25 11:50 giao voice T5.82: mô phỏng cắt đoạn đầu (ngưỡng 25 vs 15/20) giảm khâu chữ→đoạn, VieNeu GPU khi rảnh, chưa đổi mặc định.
+- 10-25 11:51 frontend T6.5a adffde73 xong (322 JVM, lint 0 error); giao po kiểm chữ, qa review; frontend T6.2c app tự ghi pin/nhiệt khi rút cáp (tắt mặc định).
+- 10-25 11:51 brain T5.81(1) 5edd4100 stop_reason trace (755 PASS); qa review ưu tiên 1 trước T6.2b/T6.5a.
+- 10-25 11:51 brain T5.81: B2 (PO fdd64211) vượt loader 2400 byte; lead duyệt đo qua harness, không nới loader, bật sau cần bản ≤2400 hoặc quyết riêng.
+- 10-25 11:52 po B2 pin fdd64211 (doc SHA 6e47973f); po đang kiểm chữ T6.5a.
+- 10-25 11:52 qa CPU 2 lượt 6b8bd978 trên 54a9dda3: 12/12 exit0, không outcome đổi, 5 node >10s (limits_runner 24,5s max). Không flake; giữ nguyên.
+- 10-25 11:53 GỘP T5.80 → main 6d5188ca: brain 6eba1472 + qa e48697a8/ad1ed6b3. CPU: brain 753/3skip, tests 800, voice 643, app 190, android-tools 93, node 284.
