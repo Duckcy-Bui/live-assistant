@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 
@@ -35,10 +36,15 @@ def main():
     root = Path(__file__).resolve().parents[2]
     output = args.output.resolve()
     output.mkdir(mode=0o700)  # Không ghi đè bằng chứng lượt cũ.
+    # live_selftest có guard report phải thuộc project. Giữ guard, cô lập tmp
+    # trong chính worktree thay vì dùng /tmp làm đường report của fixture.
+    temp_parent = root/"tests/.pytest-tmp"
+    temp_parent.mkdir(mode=0o700, exist_ok=True)
+    basetemp = Path(tempfile.mkdtemp(prefix="t584b-", dir=temp_parent))
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
     cmd = [sys.executable, "-m", "pytest", "-c", "tests/pytest.ini", "--rootdir=.",
            "-q", "-p", "no:cacheprovider", "server/app/tests", "tests",
-           "--basetemp=" + str(output/"tmp"), "--junitxml=" + str(output/"junit.xml")]
+           "--basetemp=" + str(basetemp), "--junitxml=" + str(output/"junit.xml")]
     workers, load = [], []
     context = mp.get_context("spawn")
     stop = context.Event()
