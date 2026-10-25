@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import vn.live.assistant.MainActivity
+import vn.live.assistant.pin.PinNhietAndroid
 
 /**
  * A3 (lead 23:45): foreground service loại microphone trong lúc phiên bật và có micro, để bộ nhận dạng trên máy vẫn nghe
@@ -26,6 +27,7 @@ import vn.live.assistant.MainActivity
 class PhienService : Service() {
     private var theoPhien: Job? = null
     private var dangChay = false
+    private var pinNhiet: PinNhietAndroid? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -45,6 +47,7 @@ class PhienService : Service() {
             return START_NOT_STICKY
         }
         dangChay = true
+        pinNhiet = PinNhietAndroid(this).also { it.batDau() }
         val nm = getSystemService(NotificationManager::class.java)
         theoPhien = CoroutineScope(Dispatchers.Main).launch {
             PhienChung.trangThai.collect { tt ->
@@ -58,6 +61,7 @@ class PhienService : Service() {
 
     private fun dung() {
         dangChay = false
+        pinNhiet?.dung(); pinNhiet = null
         theoPhien?.cancel(); theoPhien = null
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
