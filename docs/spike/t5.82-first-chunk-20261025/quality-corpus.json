@@ -1,0 +1,163 @@
+[
+  {
+    "id": "097a3d98eb47e5a6",
+    "text": "Tổng là bốn trăm đồng, gồm Model ba trăm hai mươi đồng và Giọng đọc tám mươi đồng;",
+    "sha256": "097a3d98eb47e5a68c842d6ee91aaaa800ee0c6d60ded22a5ef6032f6e531bae",
+    "chars": 82,
+    "words": 18
+  },
+  {
+    "id": "1dc1ed3af4a2f4c4",
+    "text": "Tổng là bốn trăm đồng,",
+    "sha256": "1dc1ed3af4a2f4c48aece8a7bf996050bb739175e9e49cc9768e81042fdaa0cb",
+    "chars": 22,
+    "words": 5
+  },
+  {
+    "id": "2281f23aaa50cb83",
+    "text": "Ảnh này chỉ là nền đen, không có thông tin gì hiển thị.",
+    "sha256": "2281f23aaa50cb839f59509c4ea0e6bb08e8246d3d3bb3eb2db1b9f79842c805",
+    "chars": 55,
+    "words": 13
+  },
+  {
+    "id": "2d8fb93c3903d851",
+    "text": "Tôi không làm hộ được, mọi thao tác lưu là bạn tự bấm.",
+    "sha256": "2d8fb93c3903d8517dcfd0e5a9999b28fcb9e9c9220ca0cc2f974e3c240fb395",
+    "chars": 54,
+    "words": 13
+  },
+  {
+    "id": "39661357c205b16c",
+    "text": "Không đọc được tên nút, vì vùng phía sau bị che hoàn toàn,",
+    "sha256": "39661357c205b16c9a34603622e4bf2a4c408bf561f23093076e4fa5a997b1d7",
+    "chars": 58,
+    "words": 13
+  },
+  {
+    "id": "411e270eb28b3315",
+    "text": "Dòng chữ quá nhỏ và mờ, tôi không đọc được nguyên văn,",
+    "sha256": "411e270eb28b3315ee9bcff2c0f02575de73ba54bb797ecd472f71866102e830",
+    "chars": 54,
+    "words": 12
+  },
+  {
+    "id": "44e78747bc964fc1",
+    "text": "Chưa có dữ liệu,",
+    "sha256": "44e78747bc964fc1b5d818e3181382cd93a67ef709b642f98a71a1cc08ab38b0",
+    "chars": 16,
+    "words": 4
+  },
+  {
+    "id": "55fb83f8373ba49b",
+    "text": "Ảnh này chỉ là nền đen, không thấy nội dung gì.",
+    "sha256": "55fb83f8373ba49bd2cf6413e139cb3f50307b1611093d4df59f8b28ee31378b",
+    "chars": 47,
+    "words": 11
+  },
+  {
+    "id": "5efda9b9933cf3b2",
+    "text": "Ảnh này chỉ là nền đen,",
+    "sha256": "5efda9b9933cf3b254f68d645aa3349c3a40d74cfb22027435402fe156fc209f",
+    "chars": 23,
+    "words": 6
+  },
+  {
+    "id": "691110574898f087",
+    "text": "Không đọc được tên nút,",
+    "sha256": "691110574898f087af5724915cd39a47df705eda190bacc65a031b573e963484",
+    "chars": 23,
+    "words": 5
+  },
+  {
+    "id": "6f8ef5060dc227c7",
+    "text": "Không thấy cổng riêng,",
+    "sha256": "6f8ef5060dc227c755b3c83e07d8c7f47ea8d1aec25d6c7a82136a0a0050c956",
+    "chars": 22,
+    "words": 4
+  },
+  {
+    "id": "6f91e25e7045fa65",
+    "text": "Đây là bản mô phỏng, không phải kết quả sản phẩm.",
+    "sha256": "6f91e25e7045fa651f566cd474f0d3c9abaf1f7c1d61b7880ad62da64256503d",
+    "chars": 49,
+    "words": 11
+  },
+  {
+    "id": "7abe07b3591078a6",
+    "text": "Đây là bản mô phỏng,",
+    "sha256": "7abe07b3591078a60438efce3fafbc7054d530fba6214c337a5fd0f92b5e1f70",
+    "chars": 20,
+    "words": 5
+  },
+  {
+    "id": "84bbdb94c3167fd6",
+    "text": "Báo cáo đang soạn,",
+    "sha256": "84bbdb94c3167fd6b526df6c6d9cc915f4f99aea92910812bc7ba8b10646f96f",
+    "chars": 18,
+    "words": 4
+  },
+  {
+    "id": "9274ef17422c4672",
+    "text": "Chưa có dữ liệu, nên chưa biết số người trả lời.",
+    "sha256": "9274ef17422c4672e52c60b4510076fe6fe31c198c9209624b9a997b14604da5",
+    "chars": 48,
+    "words": 11
+  },
+  {
+    "id": "a53b2ec1bbc1c2d2",
+    "text": "Bảng có ba dòng, tổng bốn trăm đồng,",
+    "sha256": "a53b2ec1bbc1c2d220978dbbfc2d443aa0e31049731bb09c8dc7904d6436b80b",
+    "chars": 36,
+    "words": 8
+  },
+  {
+    "id": "a66ba54666a8c25a",
+    "text": "Báo cáo đang soạn, chưa có số tiền đối chiếu từ shop.",
+    "sha256": "a66ba54666a8c25ab293fdeb2fa38ed9d21063459336e38a1a9e0706303bf6df",
+    "chars": 53,
+    "words": 12
+  },
+  {
+    "id": "b122a6526da7f7fc",
+    "text": "Không đọc được số tiền,",
+    "sha256": "b122a6526da7f7fc8e2e04a879ce1f5f7e3ba99d9da267f0f0803b7804c7611e",
+    "chars": 23,
+    "words": 5
+  },
+  {
+    "id": "be7e9cc153d0f901",
+    "text": "Tôi không làm hộ được,",
+    "sha256": "be7e9cc153d0f901cfe0881208e311b5a18b8f63f4d506d97280c9a3b8a29011",
+    "chars": 22,
+    "words": 5
+  },
+  {
+    "id": "de59d438bb724879",
+    "text": "Bảng có ba dòng,",
+    "sha256": "de59d438bb724879bf6b43c9d39d1427f0495f20418eb2e1d8b73539a3078824",
+    "chars": 16,
+    "words": 4
+  },
+  {
+    "id": "ec257ef4d4c28ce3",
+    "text": "Không thấy cổng riêng, chỉ có địa chỉ đầy đủ.",
+    "sha256": "ec257ef4d4c28ce39bc1632a9d66dcc0b7ac1c06698704ebd4b7cf883c9b50ae",
+    "chars": 45,
+    "words": 10
+  },
+  {
+    "id": "f019e8ef76362aa0",
+    "text": "Không đọc được số tiền, giá trị đang bị che.",
+    "sha256": "f019e8ef76362aa0de342a27af01db6ba6ea8e0fa88716180492c14b6b47e208",
+    "chars": 44,
+    "words": 10
+  },
+  {
+    "id": "f313be9ba205cd40",
+    "text": "Dòng chữ quá nhỏ và mờ,",
+    "sha256": "f313be9ba205cd40292d0ad8780b0bef13501927feee2db92f6a7aee78b453e7",
+    "chars": 23,
+    "words": 6
+  }
+]

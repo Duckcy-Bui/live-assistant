@@ -1,0 +1,16 @@
+{
+  "snapshot_at": "2026-10-25T11:59:45+07:00",
+  "compute_processes": [],
+  "gpu_used_mib": 60,
+  "gpu_utilization_pct": 0,
+  "ports_8770_8771_18770": [],
+  "synth_complete": true,
+  "synth_count": 23,
+  "stt_complete": true,
+  "stt_count": 23,
+  "synth_warmups": 0,
+  "stt_warmups": 0,
+  "source_revision": "25b82fbb50bf651460fd81fb943997eb7b28d9df",
+  "api_vnd": 0,
+  "owner_audio_used": false
+}

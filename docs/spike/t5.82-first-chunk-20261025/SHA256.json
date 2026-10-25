@@ -1,0 +1,10 @@
+{
+  "per-case.csv": "084a9a8a3e798f3cfe88696d4151542eef542a14bb7d25324b6c6f9b8a2ee53d",
+  "replay.json.gz": "2f53a7a69a571f8d3fa224f827778a92d5356480e93cf151643c59c9b6d5761c",
+  "quality-corpus.json": "0436f89a236a9bd28406c0485cac3b610146a6a9900541ae319d2e5ddb212503",
+  "synth.json": "8b621a220dbbab2d4085a96a0214c151cd2d3d43c2d084df7c96df0fe62c86a8",
+  "synth-done.json": "dd3bd4547307dfe9af088e973613cf0c51c4768dc8f49dfebd57d77393b4c003",
+  "quality.json": "fa8890dc1c647d77b419b4b2178a769a1ed14eb5845d0a5afda5c78ddd864b75",
+  "stt-done.json": "e5a04f677db9968476db1bbf5f461735c295a5a907830ae382efd0426661fb0c",
+  "post-clean.json": "f85c8537dcb8d5b22716c82be9d77af93fc457dbac8b2d8e47286de610ddf6a1"
+}
