@@ -1,0 +1,22 @@
+{
+  "cpu.txt.gz": {
+    "sha256": "16babf1830a22585b735d7d19ecc4c38e730fa0f3b24e8d64adacb6bfceb77a7",
+    "raw_sha256": "de4e2676c033697ab77586f927a7c84a05e36885054cc434491a585b91efcdc3"
+  },
+  "junit.xml.gz": {
+    "sha256": "54aeb700d02655a15c90df541a27cbec049aad3ad5ed9e32a1b8b22e18befe25",
+    "raw_sha256": "94760e5780cb60f23716f1d7088b5043c0c06afb404cc2505d28fe303a912f6b"
+  },
+  "audit.json.gz": {
+    "sha256": "dc5614563c62d1d69e744e21ac52c4c4dbe120a8554ca3510a8e0aa4437935c8",
+    "raw_sha256": "fc328ae2a8df5b06749eff73ce374933950af17c2ef4ab0dcb1000d62237ec85"
+  },
+  "summary.json.gz": {
+    "sha256": "0ff715e3f048b55799bf5c6e9447fb814b4bfea3c150fc4a6270c267ba444bfb",
+    "raw_sha256": "317e8f5dbc0757819dbe7eab51c0be735045ce5903dc6b680d75af7ed588332a"
+  },
+  "fake50-result.json.gz": {
+    "sha256": "81241bc6e0cf62ddc72ebd12fc9d862ef9ab6cc0ffcf9c50884c89179d718a8c",
+    "raw_sha256": "0bc9e320d8678073ae97cc6be77b1f8e037b5639060fec9cfb5db4a3fbe4e123"
+  }
+}

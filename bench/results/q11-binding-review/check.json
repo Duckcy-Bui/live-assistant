@@ -1,0 +1,23 @@
+{
+  "candidate": "9f8f18353b0e1a9b4c9c4258c87a3b74b408d2f6",
+  "raw_result_sha256": "0bc9e320d8678073ae97cc6be77b1f8e037b5639060fec9cfb5db4a3fbe4e123",
+  "DONE": {
+    "target": 42,
+    "prelude": 6,
+    "warmup": 2
+  },
+  "attempts": 50,
+  "readiness": 44,
+  "exact_PO_prefixes_verified": 50,
+  "exact_system_suffix_verified": 50,
+  "settle_offsets": [
+    0,
+    30,
+    120
+  ],
+  "ledger_shop_fake_vnd": "118.218750",
+  "unknown": 0,
+  "reserved": 0,
+  "real_runtime": false,
+  "model_generated_241_tokens": false
+}
