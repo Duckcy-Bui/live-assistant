@@ -525,3 +525,9 @@
 - 2026-10-25T12:06:36+07:00 — XONG T5.82report6398bb03/19CPUPASS+GPU23TTS23ASR,CLEAN11:59:45trảslot;P2FIFO sửa riêng25669381/56CPU+3QAprobePASS,đãgửiQA,CHỜreview. Khôngadbthật/runtimecollector/API/GPUcòngiữ.
 
 - 2026-10-25T12:11:50+07:00 — XONG T5.83 `931dd067`: 5 CPU fake PASS, xác nhận warmup sản phẩm có sẵn/startup+restart; không GPU/runtime. Đã báo lead. QA `f2e1feda` khép P2 T6.2b `25669381`/59PASS; chờ route mới.
+
+- 2026-10-25T12:16:11.747383+07:00 — BẮT ĐẦU review chéo T6.2c 8503a4cf thay QA theo lead; git archive riêng, build/JVM/lint CPU, không adb/cài/API/GPU. Nhánh la-voice-review-t62c.
+
+- 2026-10-25T12:21:09.770380+07:00 — XONG T6.2c 8503a4cf ĐẠT source/CPU; review 43a37c8040a0efb7691ffc08b9fc16d56f13590e, bench/T6.2c-BATTERY-LOG-REVIEW.md. Archive build 53s/JVM331 PASS +8 probe reviewer PASS0,308s; lint0 lỗi/9 cảnh báo; không adb/cài/A06/GPU/API. Không blocker, không gộp main.
+
+- 2026-10-25T12:22:18.105104+07:00 — BẮT ĐẦU T5.84 test-only từ main 8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e; rà waits/sleep ≤5s, chỉ server/voice/tests; chạy voice suite2lần +1lần CPUload, khôngGPU/API/adb. Nhánh la-voice-t584-test-waits.
