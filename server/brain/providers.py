@@ -36,6 +36,18 @@ class StreamEvent:
     usage: Usage | None = None
     elapsed_s: float = 0
     usage_source: str | None = None
+    stop_reason: str | None = None
+    finish_reason: str | None = None
+
+
+def termination_reason(value, protocol):
+    """Metadata only: never log arbitrary upstream text as a reason."""
+    if value is None:
+        return None
+    allowed = ({'end_turn', 'max_tokens', 'stop_sequence', 'tool_use', 'pause_turn',
+                'refusal', 'model_context_window_exceeded'} if protocol == 'anthropic'
+               else {'stop', 'length', 'tool_calls', 'content_filter', 'function_call'})
+    return value if isinstance(value, str) and value in allowed else 'other'
 
 
 def sse_data(lines: Iterable[bytes]) -> Iterator[str]:
@@ -81,6 +93,10 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
                     raw_usage.update(event["message"].get("usage", {}))
                 elif kind == "message_delta":
                     raw_usage.update(event.get("usage", {}))
+                    delta = event.get('delta')
+                    reason = termination_reason(delta.get('stop_reason') if isinstance(delta, dict) else None, 'anthropic')
+                    if reason is not None:
+                        yield StreamEvent('finish', stop_reason=reason, elapsed_s=time.monotonic() - start)
                 elif kind == "content_block_delta" and event["delta"].get("type") == "text_delta":
                     text = event["delta"]["text"]
                 elif kind == "message_stop":
@@ -94,6 +110,9 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
                 choices = event.get("choices", [])
                 if choices:
                     text = choices[0].get("delta", {}).get("content") or ""
+                    reason = termination_reason(choices[0].get('finish_reason'), 'openai')
+                    if reason is not None:
+                        yield StreamEvent('finish', finish_reason=reason, elapsed_s=time.monotonic() - start)
                 u = event.get("usage")
                 if u is not None:
                     cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens", 0)

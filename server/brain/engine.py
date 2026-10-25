@@ -7,7 +7,7 @@ import time
 from uuid import uuid4
 
 from .costs import estimate
-from .providers import ProviderError
+from .providers import ProviderError, termination_reason
 from .usage_estimation import request_input_bound, interrupted_usage
 
 
@@ -250,6 +250,10 @@ class BrainEngine:
                         row['usage'] = event.usage
                         usage_source = event.usage_source
                         bytes_at_usage = output_bytes
+                    elif event.kind == 'finish':
+                        # A provider reason is not physical EOF: keep draining usage.
+                        if event.stop_reason is not None: row['stop_reason'] = termination_reason(event.stop_reason, 'anthropic')
+                        if event.finish_reason is not None: row['finish_reason'] = termination_reason(event.finish_reason, 'openai')
                     elif event.kind == 'done': complete = True
                 if not complete: raise ProviderError('truncated_stream')
                 row['state'] = 'complete'
@@ -302,6 +306,7 @@ class BrainEngine:
                     'outcome': row['state'], 'discard_reason': row.get('discard_reason'), 'at_ms': time.time()*1000,
                     'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
                     'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
+                    'stop_reason': row['stop_reason'], 'finish_reason': row['finish_reason'],
                     'ttft_ms': row['ttft_ms'], 'header_ms': row['header_ms'],
                     'collect_header': row['collect_header'],
                     'effective_header_timeout_s': row['effective_header_timeout_s'],
@@ -315,7 +320,8 @@ class BrainEngine:
             row = {'attempt_id': str(uuid4()), 'model': model, 'source': label, 'state': 'reserving',
                    'provider': selected.provider_id if selected else 'shopaikey',
                    'provider_pricing_version': selected.pricing_version if selected else None,
-                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(),
+                   'usage': None, 'cost': None, 'stop_reason': None, 'finish_reason': None,
+                   'started_ms': time.time()*1000, 'mono': self.timers.monotonic(),
                    'ttft_ms': None, 'header_ms': None, 'collect_header': False, 'effective_header_timeout_s': None}
             result.attempts.append(row)
             attempt = {'row': row, 'deliver': True,

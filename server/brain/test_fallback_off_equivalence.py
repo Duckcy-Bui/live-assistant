@@ -16,7 +16,7 @@ class EquivalenceTests(unittest.TestCase):
         self.assertTrue(result['equal'])
         self.assertEqual([case['case'] for case in result['cases']], list(CASES))
         self.assertEqual(result['dropped_trace_fields'],
-                         ['collect_header', 'effective_header_timeout_s', 'provider', 'provider_pricing_version'])
+                         ['collect_header', 'effective_header_timeout_s', 'finish_reason', 'provider', 'provider_pricing_version', 'stop_reason'])
 
 
 class MissingRateTests(unittest.IsolatedAsyncioTestCase):

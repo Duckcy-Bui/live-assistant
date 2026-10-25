@@ -5,7 +5,7 @@ import time
 
 import httpx
 
-from .providers import ProviderError, StreamEvent, Usage, request_body
+from .providers import ProviderError, StreamEvent, Usage, request_body, termination_reason
 from .credentials import SHOP_KEY_PATH, brain_key_path, validate_model_key_paths, model_key_path
 from .request_policy import validate_model_requests
 
@@ -99,7 +99,12 @@ class AsyncProvider:
                         kind = data.get('type')
                         if kind == 'error' or 'error' in data: raise ProviderError('upstream_error')
                         if kind == 'message_start': raw_usage.update(data['message'].get('usage', {}))
-                        elif kind == 'message_delta': raw_usage.update(data.get('usage', {}))
+                        elif kind == 'message_delta':
+                            raw_usage.update(data.get('usage', {}))
+                            delta = data.get('delta')
+                            reason = termination_reason(delta.get('stop_reason') if isinstance(delta, dict) else None, 'anthropic')
+                            if reason is not None:
+                                yield StreamEvent('finish', stop_reason=reason, elapsed_s=self.monotonic()-start)
                         elif kind == 'content_block_delta' and data['delta'].get('type') == 'text_delta':
                             text = data['delta']['text']
                             if not isinstance(text, str): raise ProviderError('invalid_text')

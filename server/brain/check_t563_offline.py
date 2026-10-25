@@ -22,7 +22,8 @@ MODULES = ('__init__.py', 'engine.py', 'ledger.py', 'providers.py', 'async_provi
 CASES = ('normal', 'hedge_wins', 'primary_wins_after_hedge', 'first_text_timeout',
          'midstream_error', 'budget_denied', 'missing_rate', 'header_timeout',
          'cancel_drain_eof', 'close_drain_eof', 'drain_idle', 'drain_90s', 'rate_change_during_drain')
-NEW_TRACE_FIELDS = {'provider', 'provider_pricing_version', 'collect_header', 'effective_header_timeout_s'}
+NEW_TRACE_FIELDS = {'provider', 'provider_pricing_version', 'collect_header', 'effective_header_timeout_s',
+                    'stop_reason', 'finish_reason'}
 
 
 def digest(data): return sha256(data).hexdigest()
