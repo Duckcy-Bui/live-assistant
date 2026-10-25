@@ -1,0 +1,77 @@
+{
+  "revision": "88ffba35781df7239f57bab83a6545caf37d4104",
+  "runs": [
+    {
+      "name": "normal",
+      "load": [],
+      "cpus": null,
+      "exit_code": 0,
+      "elapsed_s": 136.58199651200266,
+      "pid": 2077475,
+      "argv": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t584-review/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-m",
+        "not gpu",
+        "-rf",
+        "server/voice/tests",
+        "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584-review/normal.xml"
+      ],
+      "reaped": []
+    },
+    {
+      "name": "loaded",
+      "load": [
+        {
+          "pid": 2082781,
+          "cpu_s": 140.78,
+          "alive_at_suite_exit": true
+        },
+        {
+          "pid": 2082782,
+          "cpu_s": 140.79,
+          "alive_at_suite_exit": true
+        }
+      ],
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exit_code": 0,
+      "elapsed_s": 141.18113847600034,
+      "pid": 2082783,
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1,2,3",
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t584-review/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-m",
+        "not gpu",
+        "-rf",
+        "server/voice/tests",
+        "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584-review/loaded.xml"
+      ],
+      "reaped": [
+        {
+          "pid": 2082781,
+          "exit_code": -15,
+          "reaped": true
+        },
+        {
+          "pid": 2082782,
+          "exit_code": -15,
+          "reaped": true
+        }
+      ]
+    }
+  ]
+}

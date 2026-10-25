@@ -1,0 +1,25 @@
+{
+  "calls": [
+    {
+      "upper": 1.0,
+      "allowed": false,
+      "day_mode": false
+    },
+    {
+      "upper": 1.0,
+      "allowed": false,
+      "day_mode": false
+    },
+    {
+      "gate_switch": true
+    },
+    {
+      "upper": 1.0,
+      "allowed": true,
+      "day_mode": true
+    }
+  ],
+  "deferred": 1,
+  "synth_calls": 1,
+  "played": 1
+}

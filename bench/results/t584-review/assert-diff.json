@@ -1,0 +1,167 @@
+{
+  "revision": "88ffba35781df7239f57bab83a6545caf37d4104",
+  "base": "8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e",
+  "assert_counts": [
+    646,
+    656
+  ],
+  "changes": [
+    {
+      "file": "server/voice/tests/test_bridge.py",
+      "function": "run_app",
+      "removed": [
+        "time.monotonic() < deadline"
+      ],
+      "added": [
+        "ready.wait(TEST_WAIT_S)",
+        "not th.is_alive()"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_cancel_save_drains_thread_before_close_fd.go",
+      "removed": [
+        "await asyncio.to_thread(began.wait, 1)"
+      ],
+      "added": [
+        "await asyncio.to_thread(began.wait, TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_repeated_cancel_save_and_close_never_close_before_thread_finished.go",
+      "removed": [
+        "await asyncio.to_thread(began.wait, 1)"
+      ],
+      "added": [
+        "await asyncio.to_thread(began.wait, TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_repeated_cancel_start_closes_late_result.go",
+      "removed": [
+        "await asyncio.to_thread(began.wait, 1)"
+      ],
+      "added": [
+        "await asyncio.to_thread(began.wait, TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_repeated_cancel_save_and_close_never_close_before_thread_finished.go.slow",
+      "removed": [
+        "release.wait(2)"
+      ],
+      "added": [
+        "release.wait(TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_repeated_cancel_start_closes_late_result.__init__",
+      "removed": [
+        "release.wait(2)"
+      ],
+      "added": [
+        "release.wait(TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "function": "test_cancel_start_closes_store_opened_in_thread.go",
+      "removed": [
+        "await asyncio.to_thread(began.wait, 1)"
+      ],
+      "added": [
+        "await asyncio.to_thread(began.wait, TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_recovery.py",
+      "function": "transcribe",
+      "removed": [],
+      "added": [
+        "self.release.wait(TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_recovery.py",
+      "function": "test_stt_hang_times_out_and_recovers.go",
+      "removed": [],
+      "added": [
+        "await asyncio.to_thread(model.finished.wait, TEST_WAIT_S)"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_speaker.py",
+      "function": "test_l27_promote_before_gate_switch_still_retries.go",
+      "removed": [],
+      "added": [
+        "s.deferred == 1"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_vieneu_local.py",
+      "function": "test_cleanup_orphans_in_default_dir_only_when_parent_dead",
+      "removed": [
+        "killed == [orphan.pid] and orphan.wait(5) is not None"
+      ],
+      "added": [
+        "killed == [orphan.pid] and orphan.wait(TEST_WAIT_S) is not None"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_vieneu_local.py",
+      "function": "test_start_cleans_stale_worker_same_socket",
+      "removed": [
+        "old.wait(5) is not None"
+      ],
+      "added": [
+        "old.wait(TEST_WAIT_S) is not None"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_vieneu_local.py",
+      "function": "test_bridge_forwards_local_tts_notices.go",
+      "removed": [],
+      "added": [
+        "vl._LISTENERS == []"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_voice_preview.py",
+      "function": "ack_all",
+      "removed": [],
+      "added": [
+        "st is not None"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_wait_helpers.py",
+      "function": "test_signal_before_wait_and_unrelated_notification.go",
+      "removed": [],
+      "added": [
+        "not task.done()"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_wait_helpers.py",
+      "function": "test_drain_tracks_tasks_spawned_by_pending_task.go",
+      "removed": [],
+      "added": [
+        "finished == ['child']"
+      ]
+    },
+    {
+      "file": "server/voice/tests/test_wer.py",
+      "function": "test_mic_close_kills_when_terminate_ignored",
+      "removed": [],
+      "added": [
+        "select([src.proc.stdout], [], [], TEST_WAIT_S)[0]",
+        "src.proc.stdout.readline() == b'READY\\n'"
+      ]
+    }
+  ],
+  "note": "removed assertions manually classified as fixture startup/thread/process waits; timed behavioral assertions unchanged"
+}

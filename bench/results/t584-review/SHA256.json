@@ -1,0 +1,59 @@
+{
+  "normal.txt": {
+    "raw_sha256": "54cd83f964e4727892da59f133d25184318808a0875e7a8677c183df5e395d5b",
+    "gzip_sha256": "9b68a843270094f771b488847520d2dd6a078c1e8d75565ea1432d5945c30afe"
+  },
+  "normal.xml": {
+    "raw_sha256": "11b7cc83e2017e7b68a06d272ee6afbb07c4992a1d20ff31224a0ee9f1217687",
+    "gzip_sha256": "0f40603d7ecce073a37da5e7697dcdc7cd4a4d1bdcfbf657574ef1357c4b74dc"
+  },
+  "normal.jsonl": {
+    "raw_sha256": "51549ec5efc423a5a9097cac46ce13c855b0ba28f95c5e37f0136003af16a90a",
+    "gzip_sha256": "b6647f013967c7f29eccf5e55bea72db527bbf26f9b7022cb9ac14c6d8596698"
+  },
+  "loaded.jsonl": {
+    "raw_sha256": "5c3b31bda9c28371e3e4c77e846d1ce263545022c50739b79fb46c352f5c74f4",
+    "gzip_sha256": "f54f975643aa9dc52e288140014bb0690fd04768857488feb093fa35cfebcc5c"
+  },
+  "loaded.xml": {
+    "raw_sha256": "45160bc1d942bf0a9f6d29b0574ad11031eba284a7bc7ca35a9298da1f764e09",
+    "gzip_sha256": "a9c3470c2be1094ac29f8849348b38391319ce360f47a7044d491f63c6fb1a86"
+  },
+  "focused.jsonl": {
+    "raw_sha256": "e78fb4c56e073cc6251536979ab9360f8a93b9b647a0b37ccba3e819cba0ee2a",
+    "gzip_sha256": "243a8d28eac7acac068643342decec3e9b45928bbe2294b4ed6fb2da44f8f3a0"
+  },
+  "focused.xml": {
+    "raw_sha256": "d00553dda06f2c4a743faee185da790e566a9909723db4cdc92a404717f2b37e",
+    "gzip_sha256": "4e1a90a40f669f0df4d9a5bd9af8e02b19f67d63a5d036bad7ea9071e595884b"
+  },
+  "loaded.txt": {
+    "raw_sha256": "a402a1289c86560d45e095d0358b94bf7b99a3dd7c9cf66c65facdecce7c71a8",
+    "gzip_sha256": "9a4c282be8bfe008843554d3033d8dac5829b0ac05f222fc107b65d07f21252c"
+  },
+  "focused.txt": {
+    "raw_sha256": "07564868bbe7b38a39d8d6107e12f8789c6c7c8b3e7acfe8a8adc788d5bc7c66",
+    "gzip_sha256": "a431606416c6a0a3ff0bf24feada7e23f3e533908ce01c22bf86fad79f177d1e"
+  },
+  "bench/results/t584-review/runs.json": {
+    "sha256": "60d8a9fc4289430a341e3f659b2f0ab1cddb7e188195fcb5b0f0303a623bb722"
+  },
+  "bench/results/t584-review/l27.json": {
+    "sha256": "5f46402bc69561baa46dab35d1f1053bca5d570e37338a2a1ab1a21f631b63ab"
+  },
+  "bench/results/t584-review/assert-diff.json": {
+    "sha256": "9e1045f3fb16c7e4bdc2aba9cba357ad56b4ff3e19e72b0dfe1e569ea8766b8f"
+  },
+  "bench/results/t584-review/summary.json": {
+    "sha256": "208c254c77af18daf8371d67e508d620482e74c503ea7ed63365e246b571f4c4"
+  },
+  "tests/fixtures/t584-review/run.py": {
+    "sha256": "675fde947925c1afbafdb12dbc68990623e5013cd8cc15da58abd76361ee490f"
+  },
+  "tests/fixtures/t584-review/qa_assertions.py": {
+    "sha256": "9cd088d12ff8ecd911d2c4b07ba85cad69c30ed411f90d202540332dae921bda"
+  },
+  "tests/fixtures/t584-review/cpu_audit.py": {
+    "sha256": "dd8303f53a98de9e7d780eec074da131345abec88d5a969727a5813d2fe09c1e"
+  }
+}
