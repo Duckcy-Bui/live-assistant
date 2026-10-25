@@ -677,3 +677,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - la-android-pin-time từ3f859006: source11820f8779ca90df41483d09e8f26b93bb597007, report/evidence8b503a1619440367514d0fb688d9352de2f6b612, android/evidence/pin-time-11820f87/README.md. Schema2 clockđầutick at/now từSystemClock/Systemcurrent inject; parserlegacy4khóa clocksnull; bytecap30720 giữ120mẫu/2h.
 - Archive /tmp/la-frontend-pin-time-11820f87 focused pin.*28JVM/0fail-error-skip/14s;7mới gồmlegacy/clockwallnhảy/codecstrict/120dòngmaxlong. KhôngAPK/lint/full/device,khôngAPI/adb/GPU/hog/mainmerge. Báovoice+lead.
 - A11y la-android-a11y đã rebase nhánh chưa có code lên869e21df7fbc472378b158e8cef7a45f4f197396 theo hash lead, cóM3/E01. Khôngcherry-picktay. TiếpMain/Cài đặt commitriêng, rồiGhi chú commitriêng; M4đợi leadgộp.
+
+## 2026-10-25T15:21:22+07:00 — A11y đang build archive
+- la-android-a11y nền869e21df (rebase nhánh trống theo lead, khôngpicktay). Commit89174a23 Main/Cài đặt +3be61e15 Ghi chú M3 (tách riêng) +39ab31e74cd2c8f3b1b886556f45d07927795077 docs/lintinit. M4 chưa gộp nên không chạm ứng viên.
+- Sửa tương phản nút chính3,24→4,81/viền nút>=3; headerdọc, paddinginsets/IME, heading/traversalgroup; radio group/row nhãn duy nhất; GhiChu switch cảrow Role.Switch/caption sẵn có; boundsbutton>=48dp/textfield>=56, dialogcuộn. Copy/callbacks/GO/tiền giữ.4unitcontrast mới, sourcekhôngchứngminhfont200/TalkBackdevice.
+- Archive /tmp/la-frontend-a11y-39ab31e7 đang clean assembleDebug testDebugUnitTest lintDebug; tiếp lint riêng --init-script tools/a11y-only.init.gradle :app:lintDebug rồi ghimSHA/report/báolead. KhôngAPI/adb/GPU/hog/cài/runtime.

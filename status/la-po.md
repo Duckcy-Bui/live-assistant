@@ -858,3 +858,9 @@
 - 2026-10-25T15:11:27+07:00 — XONG rà chữ M4 source-only: ĐÚNG trong phạm vi 1a3ee976..1a5cfc31, đối chiếu a112039e §6.8; 13 hằng + 4 mẫu câu khớp nguyên văn, không hứa tóm tắt/gửi. Báo cáo docs/spec/m4-copy-source-review.md, commit 1c30eb45c2133bc9b205cc0f86f9491a727169cc. Đã kiểm NFC, 3 SHA nguồn và diff sạch; không build/test/UI/A06/API/GPU. Không mở lại M3/M1, không sửa code/copy.
 
 - 2026-10-25T15:14:27+07:00 — BẮT ĐẦU rà kế hoạch tự quan sát Android 979f1a9a: riêng tư/MediaProjection/M2 ảnh, giữ chỗ/trần tiền, AO1–AO5. Chỉ đọc tài liệu và kiểm phép tính, viết report trên nhánh mới từ main; không mã/runtime/API/A06.
+
+- 2026-10-25T15:16:06+07:00 — XONG rà A5 observe plan 979f1a9a: commit 641737c5d2900aabe7fb34dd54f46a26eaf29457, docs/spec/a5-observe-plan-review.md; AO1–AO5 nháp chưa gửi. Ba phép tính 17,16/20,28/27,30đ khớp, hai mẫu lớn không lọt hold20đ. Cần khép nguồn/ảnh nhạy cảm (M2 không che JPEG), thời hạn metadata và tách 40 ca khỏi phiên60phút vì quota12xem/giờ. Không duyệt thiết kế/GO, không sửa mã/cờ, không API/A06/GPU/build/test.
+
+- 2026-10-25T15:17:40+07:00 — BẮT ĐẦU bản mới owner-pending-20261025-2.md: Q10/Q11/Q12, AM1–AM4, AO1–AO5, ≤35 dòng; giữ bản cũ, Q11 recheck main63b4908b chỉ là kiểm offline, chưa owner/GO. Chỉ viết điều phối, không gửi owner.
+
+- 2026-10-25T15:17:59+07:00 — XONG status/owner-pending-20261025-2.md: 33 dòng, SHA256 6a0216483d01bbd4657f5f6d341d0f7e2df0dd61a969eb8c08ed0e18bf51bee4; đủ Q10/Q11/Q12, AM1–AM4, AO1–AO5 và mẫu trả lời đầu file. Q11 recheck ĐẠT offline main63b4908b, chưa owner/GO. Bản cũ giữ nguyên SHA56131a56; chưa gửi owner, không commit điều phối/test/API/A06.

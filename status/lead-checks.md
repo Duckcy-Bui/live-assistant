@@ -1167,3 +1167,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:11 po M4 chữ ĐÚNG 1c30eb45; chờ qa M4.
 - 10-25 15:13 brain kế hoạch A5 tự quan sát 979f1a9a (6 lát O0–O5, 5 câu owner) → po rà + soạn AO1–AO5.
 - 10-25 15:15 cron: brain E01–E04, voice tool pin + review pin-time, frontend a11y, po rà A5 observe, qa chờ; A06 không nối; cand M4 chạy (giải xung đột copy 6.7/6.8).
+- 10-25 15:16 po rà A5 observe 641737c5 + AO1–AO5 (chưa gửi); 3 điểm → brain plan v2 sau E01–E04.
+- 10-25 15:16 watchdog: po → owner-pending v2 (+AO1–5); qa → APK main sau M4 + bảng cờ.
+- 10-25 15:22 GỘP T6.5c M4 tự viết ghi chú → main 5b225aea: frontend c11167bf/97ccbfee/020c007e/1a5cfc31, po copy a112039e (lead giải xung đột §6.7/§6.8 giữ cả hai, không mất dòng main) + rà 1c30eb45, qa 49d7d677. 6 bộ 0 FAILED; Gradle 444 JVM/lint OK, APK c38afa87. Cờ nhớ TẮT. po owner-pending v2 6a021648 (Q10–12, AM1–4, AO1–5).

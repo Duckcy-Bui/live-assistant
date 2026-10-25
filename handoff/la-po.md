@@ -1412,3 +1412,15 @@ Bước tiếp: lead duyệt/cậpnhật các hàng chờ kiểm-gộp và APK m
 2026-10-25T15:11:27+07:00 — XONG rà chữ M4 source-only: ĐÚNG trong phạm vi 1a3ee976..1a5cfc31, đối chiếu a112039e §6.8; 13 hằng + 4 mẫu câu khớp nguyên văn, không hứa tóm tắt/gửi. Báo cáo docs/spec/m4-copy-source-review.md, commit 1c30eb45c2133bc9b205cc0f86f9491a727169cc. Đã kiểm NFC, 3 SHA nguồn và diff sạch; không build/test/UI/A06/API/GPU. Không mở lại M3/M1, không sửa code/copy.
 
 Bước tiếp: báo lead hash để review/gộp; QA và lead giữ phần kiểm chức năng/Android thật. Không có lệnh runtime cần chạy. Kiểm tài liệu khi cần: git show --check --stat 1c30eb45c2133bc9b205cc0f86f9491a727169cc. Nhánh la-po-m4-copy-source-review-20261025 sạch.
+
+## 2026-10-25T15:16:06+07:00 — Rà kế hoạch A5 tự quan sát Android
+
+2026-10-25T15:16:06+07:00 — XONG rà A5 observe plan 979f1a9a: commit 641737c5d2900aabe7fb34dd54f46a26eaf29457, docs/spec/a5-observe-plan-review.md; AO1–AO5 nháp chưa gửi. Ba phép tính 17,16/20,28/27,30đ khớp, hai mẫu lớn không lọt hold20đ. Cần khép nguồn/ảnh nhạy cảm (M2 không che JPEG), thời hạn metadata và tách 40 ca khỏi phiên60phút vì quota12xem/giờ. Không duyệt thiết kế/GO, không sửa mã/cờ, không API/A06/GPU/build/test.
+
+Nhánh la-po-a5-observe-plan-review-20261025 từ main869e21df, sạch. Đã đọc đúng kế hoạch được giao, chính sách PC, quy tắc dự án; kiểm NFC, diff và phép tính Decimal, không chạy mã sản phẩm. Bước tiếp: lead gom AO1–AO5; brain sửa lịch40ca/bảng thời hạn, frontend/QA kiểm nguồn trước bật; chưa gửi owner. Kiểm tài liệu nếu cần: git show --check --stat 641737c5. Không có lệnh runtime được cấp từ handoff này.
+
+## 2026-10-25T15:17:59+07:00 — Bản câu hỏi owner mới
+
+2026-10-25T15:17:59+07:00 — XONG status/owner-pending-20261025-2.md: 33 dòng, SHA256 6a0216483d01bbd4657f5f6d341d0f7e2df0dd61a969eb8c08ed0e18bf51bee4; đủ Q10/Q11/Q12, AM1–AM4, AO1–AO5 và mẫu trả lời đầu file. Q11 recheck ĐẠT offline main63b4908b, chưa owner/GO. Bản cũ giữ nguyên SHA56131a56; chưa gửi owner, không commit điều phối/test/API/A06.
+
+Bước tiếp: lead kiểm và gửi khi phù hợp; không tự thay câu trả lời vào decisions hoặc bật cờ. Không commit sản phẩm mới. Kiểm lại bằng wc -l và sha256sum file ở cây chính; không có lệnh chạy ứng dụng.
