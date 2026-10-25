@@ -965,3 +965,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 09:05 cron: A4 đang chạy trên A06 (lead giữ máy, voice giữ /stt).
 - 10-25 09:08 bench/results/a4-run/ đưa vào .git/info/exclude: wer.json/conversation.json chứa lời owner thật — KHÔNG commit.
 - 10-25 09:15 cron: A06 nối; A4 GO đặt, chưa có phiên; voice giữ /stt.
+- 10-25 09:25 cron: A06 nối; A4 GO đặt, chưa có phiên (owner chưa bắt đầu); qa review e9d6bc5.
