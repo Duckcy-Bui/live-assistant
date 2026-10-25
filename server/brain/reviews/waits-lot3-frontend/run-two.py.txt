@@ -1,0 +1,13 @@
+import os,subprocess,sys
+from pathlib import Path
+root=Path('/home/duckcy/work/live-assistant/.worktrees/la-review-brain-waits-lot3')
+python='/home/duckcy/work/live-assistant/.venv/bin/python'
+env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1'}
+env.pop('PYTHONPATH',None)
+jobs=[('normal',[python,'-m','server.brain.reviews.check_t584c_offline','/tmp/la-frontend-review-lot3-normal']),('cpu',[python,'/tmp/la-frontend-review-lot3-cpu-controller.py'])]
+for label,command in jobs:
+ print('START '+label,flush=True)
+ with Path('/tmp/la-frontend-review-lot3-'+label+'-controller.log').open('x') as log:
+  result=subprocess.run(command,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1000)
+ print('DONE '+label+' '+str(result.returncode),flush=True)
+ if result.returncode:sys.exit(result.returncode)

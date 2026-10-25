@@ -1,0 +1,74 @@
+{
+  "candidate-checker.json": {
+    "bytes": 2271,
+    "sha256": "4e3c84febad5edcfab24663a921147a8b777b8337a78b19e4c9f01cb4368fac7"
+  },
+  "candidate-checker.log.gz": {
+    "bytes": 410,
+    "sha256": "9d1c4d1849c11991a6e10780a6aefb103281cf4c5392fc3ed534538cbecee895"
+  },
+  "cpu-audit.json": {
+    "bytes": 199,
+    "sha256": "93611a932cf6222276170fc42a2e189e5d98e5a9ae377263959d6b190276224d"
+  },
+  "cpu-controller.py.txt": {
+    "bytes": 1997,
+    "sha256": "88cabbfcfdedc9bf33512f4375ba371f6eeffa955b48854aa303e7be54416754"
+  },
+  "cpu-junit.xml.gz": {
+    "bytes": 19570,
+    "sha256": "04b9d742384bb608eb24b56b3cf35c262972071fe84144a273b37b9b220ccba8"
+  },
+  "cpu-load.json": {
+    "bytes": 264,
+    "sha256": "433131b3c2af7881b0f7cf6dd0b6d42b459a1899514b2262ddb2f24cadaa1bbe"
+  },
+  "cpu-stdout.log.gz": {
+    "bytes": 18446,
+    "sha256": "a0e60152fc0a3cab0979f88be4971c4e0444ca20a42162676dd31e3910535cda"
+  },
+  "focused-audit.json": {
+    "bytes": 278,
+    "sha256": "7a752c76cb46388e00dc92bbe7c83b7b8a91d1ee92ff6f59ecb45587c65babaf"
+  },
+  "focused-junit.xml.gz": {
+    "bytes": 1027,
+    "sha256": "bfed36b36147aae63a6a506c882f4cdfbff57bbdf661b44229038c41b7ce73b9"
+  },
+  "focused.log.gz": {
+    "bytes": 1471,
+    "sha256": "ddfca8df906433ecf110096673081634053cecb104712ffa3fd3dbcfa208a249"
+  },
+  "normal-audit.json": {
+    "bytes": 278,
+    "sha256": "7c192d265ca8cc26321ef3cb8110449d664eb705803233f42b43dc75fbe6c6df"
+  },
+  "normal-junit.xml.gz": {
+    "bytes": 19407,
+    "sha256": "416ea2816fb9c93db39bfe98884c7b18eba4c977d01658cb193060950ac897e5"
+  },
+  "normal-stdout.log.gz": {
+    "bytes": 18571,
+    "sha256": "dd9808f011901f56323767278b6c0fbaaea5561057d776de7f01cbcbb3be9c2b"
+  },
+  "run-pin.json": {
+    "bytes": 4496,
+    "sha256": "42b1dc7ed1785aad6159ad0dff9e0b1e1d896dc4cd1da7be6d44fbf1cd75c543"
+  },
+  "run-two.py.txt": {
+    "bytes": 830,
+    "sha256": "fea6fa56e79adedbf384ba064037b627a6f1cb33953615d56e09e9f1f2786eb3"
+  },
+  "runs.json": {
+    "bytes": 1412,
+    "sha256": "8fbc150528dc42808e110e7be0fabe6e96deaa1da8f7b60ff71ef6814e5f4ca8"
+  },
+  "source-check.json": {
+    "bytes": 4293,
+    "sha256": "48f0b3d92c223df2465c88e58fe1b3265a6297df66ed83965396cd79ebf9fab5"
+  },
+  "source-check.py.txt": {
+    "bytes": 3785,
+    "sha256": "f5a221f960c2d1f4fdce31f010627974f7b4aa6d72ebb14ed8927f086ce816c4"
+  }
+}

@@ -1,0 +1,70 @@
+"""Review độc lập: toàn AST ngoài đúng import/guard, không chạy runtime."""
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(sys.argv[1]).resolve()
+OUT = Path(sys.argv[2]).resolve()
+BASE = 'e0d76c9942ad1e8c1f25e2fe49ff82fb2fc604bd'
+CANDIDATE = 'e5a38810227fa069eaccf567f1585f54e0045ba5'
+MAIN = '2d360e3134bf0d5a1e7352e71cfb09eaa6f84fed'
+FILES = tuple('server/brain/'+p for p in (
+    'test_finish_reason.py', 'test_t4100_review.py', 'test_observe_cursor.py',
+    'test_tts_request_metadata.py', 'test_t570_stop.py'))
+
+
+class Guards(ast.NodeTransformer):
+    def __init__(self, new): self.new = new; self.rows = []
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        name = ast.unparse(node.func)
+        index = (1 if name == 'asyncio.wait_for' else 0 if name == 'finish.wait'
+                 else 1 if name == 'asyncio.to_thread' and ast.unparse(node.args[0]) == 'eof.wait' else None)
+        if index is None: return node
+        arg = node.args[index]
+        if self.new:
+            assert isinstance(arg, ast.Name) and arg.id == 'FIXTURE_TIMEOUT_S'
+        else:
+            assert isinstance(arg, ast.Constant) and arg.value in {1, 2, 5}
+        self.rows.append({'line': node.lineno, 'call': name,
+                          'guard': 10 if self.new else arg.value})
+        node.args[index] = ast.Constant('fixture_watchdog')
+        return node
+
+
+assert not OUT.exists()
+result = []
+for file in FILES:
+    before = ast.parse(subprocess.check_output(['git', 'show', BASE+':'+file], cwd=ROOT, text=True))
+    raw = (ROOT/file).read_bytes()
+    assert raw == subprocess.check_output(['git', 'show', CANDIDATE+':'+file], cwd=ROOT)
+    after = ast.parse(raw)
+    imports = [n for n in after.body if isinstance(n, ast.ImportFrom)
+               and n.module == 'server.brain.test_session' and len(n.names) == 1
+               and n.names[0].name == 'FIXTURE_TIMEOUT_S' and n.names[0].asname is None]
+    assert len(imports) == 1
+    after.body.remove(imports[0])
+    old, new = Guards(False), Guards(True)
+    assert ast.dump(old.visit(copy.deepcopy(before))) == ast.dump(new.visit(after)), file
+    assert len(old.rows) == len(new.rows)
+    assertions = sum(isinstance(n, ast.Assert) or (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                     and n.func.attr.startswith('assert')) for n in ast.walk(before))
+    result.append({'file': file, 'assertions': assertions, 'watchdogs': len(new.rows),
+                   'before': old.rows, 'after': new.rows, 'sha256': hashlib.sha256(raw).hexdigest()})
+assert [r['watchdogs'] for r in result] == [4, 3, 1, 1, 4]
+assert sum(r['assertions'] for r in result) == 108
+changed = subprocess.check_output(['git', 'diff', CANDIDATE+'^', CANDIDATE, '--name-only'], cwd=ROOT, text=True).splitlines()
+assert all(p in FILES or p.startswith('server/brain/reviews/') for p in changed)
+fixture = ast.parse((ROOT/'server/brain/test_session.py').read_bytes())
+assert any(isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'FIXTURE_TIMEOUT_S' for t in n.targets)
+           and isinstance(n.value, ast.Constant) and n.value.value == 10 for n in fixture.body)
+payload = {'base': BASE, 'candidate': CANDIDATE, 'main_at_review': MAIN,
+           'integration': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+           'files': result, 'assertions_preserved': 108, 'watchdogs': 13,
+           'scope': 'AST/files/git source only; no provider, store, session, network or timer execution'}
+with OUT.open('x') as out: json.dump(payload, out, ensure_ascii=False, indent=2); out.write('\n')
+print(json.dumps({'assertions_preserved': 108, 'watchdogs': 13, 'files': len(result)}))

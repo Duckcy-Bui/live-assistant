@@ -1,0 +1,191 @@
+{
+  "base": "e0d76c9942ad1e8c1f25e2fe49ff82fb2fc604bd",
+  "candidate": "e5a38810227fa069eaccf567f1585f54e0045ba5",
+  "main_at_review": "2d360e3134bf0d5a1e7352e71cfb09eaa6f84fed",
+  "integration": "8e7106cf0846fff3b63c6622ff5c43cda4acc5bd",
+  "files": [
+    {
+      "file": "server/brain/test_finish_reason.py",
+      "assertions": 18,
+      "watchdogs": 4,
+      "before": [
+        {
+          "line": 63,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        },
+        {
+          "line": 68,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        },
+        {
+          "line": 69,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        },
+        {
+          "line": 82,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        }
+      ],
+      "after": [
+        {
+          "line": 65,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 70,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 71,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 84,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        }
+      ],
+      "sha256": "931f2653d345aa0aeabbe89aa5038b7e6bd9b616201ddb595f29cce28594f3e8"
+    },
+    {
+      "file": "server/brain/test_t4100_review.py",
+      "assertions": 11,
+      "watchdogs": 3,
+      "before": [
+        {
+          "line": 43,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        },
+        {
+          "line": 51,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        },
+        {
+          "line": 64,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        }
+      ],
+      "after": [
+        {
+          "line": 45,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 53,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 66,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        }
+      ],
+      "sha256": "f0e505325340913937e496b1f8a40c8231a589383fe24bf4128c4dc9a215a8f1"
+    },
+    {
+      "file": "server/brain/test_observe_cursor.py",
+      "assertions": 34,
+      "watchdogs": 1,
+      "before": [
+        {
+          "line": 36,
+          "call": "asyncio.wait_for",
+          "guard": 1
+        }
+      ],
+      "after": [
+        {
+          "line": 38,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        }
+      ],
+      "sha256": "f93b3d2266ce7dafd49b49d12347e35ca6b5bcb3391bfd9d4ec90eccab99bc7e"
+    },
+    {
+      "file": "server/brain/test_tts_request_metadata.py",
+      "assertions": 29,
+      "watchdogs": 1,
+      "before": [
+        {
+          "line": 52,
+          "call": "asyncio.wait_for",
+          "guard": 5
+        }
+      ],
+      "after": [
+        {
+          "line": 54,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        }
+      ],
+      "sha256": "3bbea50236c53d08485b15c18089ce9165b3e4bbd9df962074a17fb3feeb3d65"
+    },
+    {
+      "file": "server/brain/test_t570_stop.py",
+      "assertions": 16,
+      "watchdogs": 4,
+      "before": [
+        {
+          "line": 42,
+          "call": "asyncio.wait_for",
+          "guard": 2
+        },
+        {
+          "line": 75,
+          "call": "finish.wait",
+          "guard": 5
+        },
+        {
+          "line": 99,
+          "call": "asyncio.wait_for",
+          "guard": 2
+        },
+        {
+          "line": 101,
+          "call": "asyncio.to_thread",
+          "guard": 2
+        }
+      ],
+      "after": [
+        {
+          "line": 44,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 77,
+          "call": "finish.wait",
+          "guard": 10
+        },
+        {
+          "line": 101,
+          "call": "asyncio.wait_for",
+          "guard": 10
+        },
+        {
+          "line": 103,
+          "call": "asyncio.to_thread",
+          "guard": 10
+        }
+      ],
+      "sha256": "5e4da15184ba8aeeff7ebc24efbe83a2613cf1897586e07807c1f9f2cd25e8ed"
+    }
+  ],
+  "assertions_preserved": 108,
+  "watchdogs": 13,
+  "scope": "AST/files/git source only; no provider, store, session, network or timer execution"
+}
